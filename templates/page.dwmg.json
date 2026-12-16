@@ -1,0 +1,270 @@
+{
+  "sections": {
+    "intro": {
+      "type": "label-hero",
+      "blocks": {
+        "f0": {
+          "type": "fact",
+          "settings": {
+            "label": "Founded",
+            "value": "2015, Brooklyn"
+          }
+        },
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Founders",
+            "value": "DJ Skizz & Tarik Thornton"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "First release",
+            "value": "Timeless Truth · Cold Wave (2016)"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Formats",
+            "value": "Vinyl, CD, cassette, digital"
+          }
+        }
+      },
+      "block_order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "text": "Founded by DJ Skizz and Tarik Thornton to put out raw, sample-based New York hip-hop the way it should be heard: on wax, in small runs, straight from the source.",
+        "btn2_link": "#releases"
+      }
+    },
+    "releases": {
+      "type": "discography",
+      "blocks": {
+        "r1": {
+          "type": "release",
+          "settings": {
+            "title": "Chopped Cheese",
+            "artist": "DJ Skizz",
+            "year": "2026",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "chopped-cheese.jpg",
+            "link": "/products/chopped-cheese"
+          }
+        },
+        "r2": {
+          "type": "release",
+          "settings": {
+            "title": "Rose Gold",
+            "artist": "CRIMEAPPLE & DJ Skizz",
+            "year": "2025",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "rose-gold.jpg",
+            "link": "/products/rose-gold"
+          }
+        },
+        "r3": {
+          "type": "release",
+          "settings": {
+            "title": "Cruise Control",
+            "artist": "Skizz",
+            "year": "2016",
+            "kind": "album",
+            "bg": "#B8452E",
+            "dark_text": true,
+            "asset": "",
+            "link": "/discography/#cruise-control"
+          }
+        },
+        "r4": {
+          "type": "release",
+          "settings": {
+            "title": "Cold Wave",
+            "artist": "Timeless Truth",
+            "year": "2016",
+            "kind": "album",
+            "bg": "#26343F",
+            "dark_text": false,
+            "asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "Releases",
+        "show_filters": false,
+        "intro": "<p>Selected DWMG releases. [Full catalog with catalog numbers to be supplied by the label.]</p>"
+      }
+    },
+    "roster": {
+      "type": "roster",
+      "blocks": {
+        "a0": {
+          "type": "artist",
+          "settings": {
+            "name": "CRIMEAPPLE"
+          }
+        },
+        "a1": {
+          "type": "artist",
+          "settings": {
+            "name": "The Musalini"
+          }
+        },
+        "a2": {
+          "type": "artist",
+          "settings": {
+            "name": "Adonis"
+          }
+        },
+        "a3": {
+          "type": "artist",
+          "settings": {
+            "name": "YL & Starker"
+          }
+        },
+        "a4": {
+          "type": "artist",
+          "settings": {
+            "name": "Big Twins"
+          }
+        },
+        "a5": {
+          "type": "artist",
+          "settings": {
+            "name": "Milano Constantine"
+          }
+        },
+        "a6": {
+          "type": "artist",
+          "settings": {
+            "name": "Da Villins"
+          }
+        },
+        "a7": {
+          "type": "artist",
+          "settings": {
+            "name": "Problemz"
+          }
+        },
+        "a8": {
+          "type": "artist",
+          "settings": {
+            "name": "Mick Jenkins"
+          }
+        },
+        "a9": {
+          "type": "artist",
+          "settings": {
+            "name": "Marlon Craft"
+          }
+        },
+        "a10": {
+          "type": "artist",
+          "settings": {
+            "name": "Timeless Truth"
+          }
+        },
+        "a11": {
+          "type": "artist",
+          "settings": {
+            "name": "Sean Price"
+          }
+        },
+        "a12": {
+          "type": "artist",
+          "settings": {
+            "name": "Roc Marciano"
+          }
+        },
+        "a13": {
+          "type": "artist",
+          "settings": {
+            "name": "Freeway"
+          }
+        },
+        "a14": {
+          "type": "artist",
+          "settings": {
+            "name": "Evidence"
+          }
+        },
+        "a15": {
+          "type": "artist",
+          "settings": {
+            "name": "Cormega"
+          }
+        },
+        "a16": {
+          "type": "artist",
+          "settings": {
+            "name": "Lil’ Fame"
+          }
+        }
+      },
+      "block_order": [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8",
+        "a9",
+        "a10",
+        "a11",
+        "a12",
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "image-text",
+      "settings": {
+        "asset": "dj-skizz-mpc.jpg",
+        "image_alt": "DJ Skizz working at his MPC",
+        "heading": "The story",
+        "text": "<p>DJ Skizz and Tarik Thornton started Different Worlds Music Group in 2015. The label’s first release was Timeless Truth’s Cold Wave in early 2016, followed that summer by Skizz’s second producer album, Cruise Control.</p><p>[A few lines from Skizz and Tarik on why they started the label and what ties the releases together.]</p>"
+      }
+    },
+    "contact": {
+      "type": "label-box",
+      "settings": {
+        "show_logo": false,
+        "eyebrow": "",
+        "heading": "Get in touch",
+        "text": "Licensing, press, distribution and wholesale enquiries.",
+        "btn2_label": "Email the label",
+        "btn2_link": "mailto:[label-email]",
+        "btn1_label": "Shop DWMG",
+        "btn1_link": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "releases",
+    "roster",
+    "story",
+    "contact"
+  ]
+}

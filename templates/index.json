@@ -1,0 +1,475 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "btn1_link": "/pages/discography",
+        "btn2_link": "/collections/all"
+      }
+    },
+    "pf": {
+      "type": "produced-for",
+      "settings": {}
+    },
+    "disco": {
+      "type": "discography",
+      "blocks": {
+        "r1": {
+          "type": "release",
+          "settings": {
+            "title": "Chopped Cheese",
+            "artist": "DJ Skizz",
+            "year": "2026",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "chopped-cheese.jpg"
+          }
+        },
+        "r2": {
+          "type": "release",
+          "settings": {
+            "title": "Rose Gold",
+            "artist": "CRIMEAPPLE & DJ Skizz",
+            "year": "2025",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "rose-gold.jpg",
+            "link": "/products/rose-gold"
+          }
+        },
+        "r3": {
+          "type": "release",
+          "settings": {
+            "title": "The Pierre Hotel",
+            "artist": "The Musalini & DJ Skizz",
+            "year": "2025",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "the-pierre-hotel.jpg"
+          }
+        },
+        "r4": {
+          "type": "release",
+          "settings": {
+            "title": "Permanent Ink b/w Wild Style",
+            "artist": "Mick Jenkins & Marlon Craft · prod. DJ Skizz",
+            "year": "",
+            "kind": "single",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "permanent-ink.jpg"
+          }
+        },
+        "r5": {
+          "type": "release",
+          "settings": {
+            "title": "Breakfast in Hradec",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "breakfast-in-hradec.jpg"
+          }
+        },
+        "r6": {
+          "type": "release",
+          "settings": {
+            "title": "Logan",
+            "artist": "Adonis x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "logan.jpg"
+          }
+        },
+        "r7": {
+          "type": "release",
+          "settings": {
+            "title": "Smoke",
+            "artist": "YL & Starker x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "smoke.jpg"
+          }
+        },
+        "r8": {
+          "type": "release",
+          "settings": {
+            "title": "Wet Dirt",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#5B4A35",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r9": {
+          "type": "release",
+          "settings": {
+            "title": "High-Powered",
+            "artist": "DJ Skizz",
+            "year": "2018",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "high-powered.jpg"
+          }
+        },
+        "r10": {
+          "type": "release",
+          "settings": {
+            "title": "Siegfried",
+            "artist": "CRIMEAPPLE · prod. DJ Skizz",
+            "year": "",
+            "kind": "single",
+            "bg": "#2E3A44",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r11": {
+          "type": "release",
+          "settings": {
+            "title": "Billy Ocean",
+            "artist": "Big Twins & DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#3F5A6E",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r12": {
+          "type": "release",
+          "settings": {
+            "title": "Cashmere Dice",
+            "artist": "Da Villins x Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#7A6A58",
+            "dark_text": true,
+            "asset": ""
+          }
+        },
+        "r13": {
+          "type": "release",
+          "settings": {
+            "title": "The Way We Were",
+            "artist": "Milano Constantine · prod. DJ Skizz & Marco Polo",
+            "year": "2017",
+            "kind": "collab",
+            "bg": "#4B3A2E",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r14": {
+          "type": "release",
+          "settings": {
+            "title": "Cruise Control",
+            "artist": "Skizz",
+            "year": "2016",
+            "kind": "album",
+            "bg": "#B8452E",
+            "dark_text": true,
+            "asset": ""
+          }
+        },
+        "r15": {
+          "type": "release",
+          "settings": {
+            "title": "B.Q.E. (The Brooklyn-Queens Experience)",
+            "artist": "DJ Skizz",
+            "year": "2013",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "bqe.jpg"
+          }
+        },
+        "r16": {
+          "type": "release",
+          "settings": {
+            "title": "Hot Breath b/w Hidden Persuader",
+            "artist": "DJ Skizz ft. Your Old Droog, Fame, Sean Price & Milano Constantine",
+            "year": "",
+            "kind": "single",
+            "bg": "#2A2420",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r17": {
+          "type": "release",
+          "settings": {
+            "title": "R.A.W. (Right Amount of Wrong)",
+            "artist": "Problemz & DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#5A2E2A",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r18": {
+          "type": "release",
+          "settings": {
+            "title": "B.Q.E. (The Instrumentals)",
+            "artist": "DJ Skizz",
+            "year": "",
+            "kind": "inst",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18"
+      ],
+      "settings": {
+        "limit": 12,
+        "button_label": "See all 18 releases",
+        "button_link": "/pages/discography"
+      }
+    },
+    "credits": {
+      "type": "credits",
+      "blocks": {
+        "c1": {
+          "type": "credit",
+          "settings": {
+            "year": "2017",
+            "artist": "Milano Constantine",
+            "song": "The Way We Were",
+            "note": "(full album, with Marco Polo)",
+            "release": "The Way We Were"
+          }
+        },
+        "c2": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Sean Price",
+            "song": "Rap Professor",
+            "note": "",
+            "release": "Single"
+          }
+        },
+        "c3": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Roc Marciano & Conway",
+            "song": "Bosses",
+            "note": "(co-prod. Frank Dukes)",
+            "release": "Cruise Control"
+          }
+        },
+        "c4": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Evidence",
+            "song": "Geppetto",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c5": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Big Twins & Rapper Noyd",
+            "song": "Infamous Minded",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c6": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Your Old Droog",
+            "song": "Listen to Jazz",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c7": {
+          "type": "credit",
+          "settings": {
+            "year": "2014",
+            "artist": "Your Old Droog",
+            "song": "Your Old Droog EP",
+            "note": "(with El RTNC)",
+            "release": "Your Old Droog EP"
+          }
+        },
+        "c8": {
+          "type": "credit",
+          "settings": {
+            "year": "2013",
+            "artist": "Roc Marciano",
+            "song": "Light Years",
+            "note": "",
+            "release": "B.Q.E."
+          }
+        },
+        "c9": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Mick Jenkins & Marlon Craft",
+            "song": "Permanent Ink",
+            "note": "",
+            "release": "Permanent Ink b/w Wild Style 7\""
+          }
+        },
+        "c10": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Big Twins ft. Conway",
+            "song": "Keith Sweat Murda Muzik",
+            "note": "",
+            "release": "Billy Ocean"
+          }
+        },
+        "c11": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "CRIMEAPPLE",
+            "song": "Siegfried",
+            "note": "",
+            "release": "Single"
+          }
+        },
+        "c12": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Your Old Droog",
+            "song": "Hidden Persuader",
+            "note": "",
+            "release": "B.Q.E. Collector’s Set 7\""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "settings": {
+        "limit": 8,
+        "button_label": "Full credits list",
+        "button_link": "/pages/credits"
+      }
+    },
+    "store": {
+      "type": "store-collection",
+      "settings": {
+        "limit": 9
+      }
+    },
+    "merch": {
+      "type": "merch-duo",
+      "settings": {}
+    },
+    "videos": {
+      "type": "videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "title": "Oro Rosa",
+            "subtitle": "CRIMEAPPLE & DJ Skizz · Rose Gold",
+            "asset": "video-oro-rosa.jpg"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "title": "Wild Cats ft. Milano Constantine & Nem$",
+            "subtitle": "DJ Skizz · High-Powered",
+            "asset": "video-wild-cats.jpg"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "title": "In Flight b/w The Count of Monte Cristo",
+            "subtitle": "CRIMEAPPLE & DJ Skizz",
+            "asset": "video-in-flight.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "eyebrow": "Videos",
+        "heading": "Watch",
+        "button_label": "All videos",
+        "button_link": "/pages/videos"
+      }
+    },
+    "about": {
+      "type": "image-text",
+      "settings": {
+        "eyebrow": "About",
+        "text": "<p>A Brooklyn and L.A. based DJ who started digging for records and never stopped. Since his 2013 debut B.Q.E. (The Brooklyn-Queens Experience), Skizz has built beats for some of the most respected names in New York rap, and in 2015 co-founded Different Worlds Music Group with Tarik Thornton.</p>",
+        "button_label": "Read more",
+        "button_link": "/pages/about"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "pf",
+    "disco",
+    "credits",
+    "store",
+    "merch",
+    "videos",
+    "about"
+  ]
+}

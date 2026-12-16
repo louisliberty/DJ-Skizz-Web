@@ -1,0 +1,15 @@
+<section class="wrap sec pg-top">
+  <h1 class="d h1">{{ 'collections.all' | t }}</h1>
+  <div class="grid-store">
+    {%- for collection in collections -%}
+      <a class="rel" href="{{ collection.url }}">
+        <span class="cov">{%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 600 | image_tag: alt: collection.title, loading: 'lazy' }}{%- else -%}<span class="d cov-t">{{ collection.title }}</span>{%- endif -%}</span>
+        <span class="rel-t">{{ collection.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collections list" }
+{% endschema %}

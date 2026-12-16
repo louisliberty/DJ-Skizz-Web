@@ -1,0 +1,253 @@
+{
+  "sections": {
+    "disco": {
+      "type": "discography",
+      "blocks": {
+        "r1": {
+          "type": "release",
+          "settings": {
+            "title": "Chopped Cheese",
+            "artist": "DJ Skizz",
+            "year": "2026",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "chopped-cheese.jpg"
+          }
+        },
+        "r2": {
+          "type": "release",
+          "settings": {
+            "title": "Rose Gold",
+            "artist": "CRIMEAPPLE & DJ Skizz",
+            "year": "2025",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "rose-gold.jpg",
+            "link": "/products/rose-gold"
+          }
+        },
+        "r3": {
+          "type": "release",
+          "settings": {
+            "title": "The Pierre Hotel",
+            "artist": "The Musalini & DJ Skizz",
+            "year": "2025",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "the-pierre-hotel.jpg"
+          }
+        },
+        "r4": {
+          "type": "release",
+          "settings": {
+            "title": "Permanent Ink b/w Wild Style",
+            "artist": "Mick Jenkins & Marlon Craft · prod. DJ Skizz",
+            "year": "",
+            "kind": "single",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "permanent-ink.jpg"
+          }
+        },
+        "r5": {
+          "type": "release",
+          "settings": {
+            "title": "Breakfast in Hradec",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "breakfast-in-hradec.jpg"
+          }
+        },
+        "r6": {
+          "type": "release",
+          "settings": {
+            "title": "Logan",
+            "artist": "Adonis x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "logan.jpg"
+          }
+        },
+        "r7": {
+          "type": "release",
+          "settings": {
+            "title": "Smoke",
+            "artist": "YL & Starker x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "smoke.jpg"
+          }
+        },
+        "r8": {
+          "type": "release",
+          "settings": {
+            "title": "Wet Dirt",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#5B4A35",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r9": {
+          "type": "release",
+          "settings": {
+            "title": "High-Powered",
+            "artist": "DJ Skizz",
+            "year": "2018",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "high-powered.jpg"
+          }
+        },
+        "r10": {
+          "type": "release",
+          "settings": {
+            "title": "Siegfried",
+            "artist": "CRIMEAPPLE · prod. DJ Skizz",
+            "year": "",
+            "kind": "single",
+            "bg": "#2E3A44",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r11": {
+          "type": "release",
+          "settings": {
+            "title": "Billy Ocean",
+            "artist": "Big Twins & DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#3F5A6E",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r12": {
+          "type": "release",
+          "settings": {
+            "title": "Cashmere Dice",
+            "artist": "Da Villins x Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#7A6A58",
+            "dark_text": true,
+            "asset": ""
+          }
+        },
+        "r13": {
+          "type": "release",
+          "settings": {
+            "title": "The Way We Were",
+            "artist": "Milano Constantine · prod. DJ Skizz & Marco Polo",
+            "year": "2017",
+            "kind": "collab",
+            "bg": "#4B3A2E",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r14": {
+          "type": "release",
+          "settings": {
+            "title": "Cruise Control",
+            "artist": "Skizz",
+            "year": "2016",
+            "kind": "album",
+            "bg": "#B8452E",
+            "dark_text": true,
+            "asset": ""
+          }
+        },
+        "r15": {
+          "type": "release",
+          "settings": {
+            "title": "B.Q.E. (The Brooklyn-Queens Experience)",
+            "artist": "DJ Skizz",
+            "year": "2013",
+            "kind": "album",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": "bqe.jpg"
+          }
+        },
+        "r16": {
+          "type": "release",
+          "settings": {
+            "title": "Hot Breath b/w Hidden Persuader",
+            "artist": "DJ Skizz ft. Your Old Droog, Fame, Sean Price & Milano Constantine",
+            "year": "",
+            "kind": "single",
+            "bg": "#2A2420",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r17": {
+          "type": "release",
+          "settings": {
+            "title": "R.A.W. (Right Amount of Wrong)",
+            "artist": "Problemz & DJ Skizz",
+            "year": "",
+            "kind": "collab",
+            "bg": "#5A2E2A",
+            "dark_text": false,
+            "asset": ""
+          }
+        },
+        "r18": {
+          "type": "release",
+          "settings": {
+            "title": "B.Q.E. (The Instrumentals)",
+            "artist": "DJ Skizz",
+            "year": "",
+            "kind": "inst",
+            "bg": "#1E1B19",
+            "dark_text": false,
+            "asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18"
+      ],
+      "settings": {
+        "page_top": true,
+        "intro": "<p>Albums, collaborations and singles produced by DJ Skizz. Looking to buy? Head to the <a href=\"/collections/all\">DWMG store</a>.</p>"
+      }
+    }
+  },
+  "order": [
+    "disco"
+  ]
+}

@@ -1,0 +1,83 @@
+{%- liquid
+  assign limit = section.settings.limit
+  if limit == 0
+    assign limit = 50
+  endif
+  if request.page_type == 'page'
+    assign htag = 'h1'
+  else
+    assign htag = 'h2'
+  endif
+-%}
+<section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}" id="videos">
+  <div class="{% unless section.settings.page_top %}rule-top{% endunless %}">
+    <div class="sec-h">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
+      </div>
+      {%- if section.settings.channel_label != blank -%}<a class="btn btn-s" href="{{ section.settings.channel_link }}">{{ section.settings.channel_label }}</a>{%- endif -%}
+    </div>
+    {%- assign start = 0 -%}
+    {%- if section.settings.feature_first and section.blocks.size > 0 -%}
+      {%- assign start = 1 -%}
+      {%- assign f = section.blocks.first -%}
+      <a class="vid feat" href="{{ f.settings.url | default: '#' }}" {{ f.shopify_attributes }}>
+        <span class="vid-i">
+          {% render 'img', image: f.settings.image, asset: f.settings.asset, alt: f.settings.title, width: 1200, sizes: '(max-width: 900px) 90vw, 800px' %}
+          <span class="vid-p" aria-hidden="true">{% render 'icon', name: 'play', size: 20 %}</span>
+        </span>
+        <span class="feat-txt"><span class="m lbl">{{ 'videos.latest' | t }}</span><span class="d feat-h">{{ f.settings.title }}</span><span class="rel-a">{{ f.settings.subtitle }}</span></span>
+      </a>
+    {%- endif -%}
+    <div class="vids">
+      {%- for block in section.blocks offset: start limit: limit -%}
+        <a class="vid" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+          <span class="vid-i">
+            {%- if block.settings.image != blank or block.settings.asset != blank -%}
+              {% render 'img', image: block.settings.image, asset: block.settings.asset, alt: block.settings.title, width: 900, sizes: '(max-width: 900px) 90vw, 400px' %}
+            {%- else -%}
+              <span class="d vid-t">{{ block.settings.title | split: ' ft.' | first }}</span>
+            {%- endif -%}
+            <span class="vid-p" aria-hidden="true">{% render 'icon', name: 'play' %}</span>
+          </span>
+          <span class="rel-t">{{ block.settings.title }}</span>
+          <span class="rel-a">{{ block.settings.subtitle }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}<a class="btn btn-s more" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Videos",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch" },
+    { "type": "checkbox", "id": "feature_first", "label": "Show first video large", "default": false },
+    { "type": "range", "id": "limit", "label": "Videos to show (0 = all)", "min": 0, "max": 48, "step": 1, "default": 0 },
+    { "type": "text", "id": "channel_label", "label": "Channel button label" },
+    { "type": "url", "id": "channel_link", "label": "Channel link" },
+    { "type": "text", "id": "button_label", "label": "Bottom button label" },
+    { "type": "url", "id": "button_link", "label": "Bottom button link" },
+    { "type": "checkbox", "id": "page_top", "label": "First section on the page", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Video title" },
+        { "type": "text", "id": "subtitle", "label": "Artist · release" },
+        { "type": "url", "id": "url", "label": "YouTube link" },
+        { "type": "image_picker", "id": "image", "label": "Thumbnail" },
+        { "type": "text", "id": "asset", "label": "Bundled thumbnail file", "info": "Theme file used until a thumbnail is uploaded. Leave as is." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Videos" }]
+}
+{% endschema %}

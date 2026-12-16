@@ -1,0 +1,36 @@
+{%- paginate collection.products by 24 -%}
+<section class="wrap sec pg-top" id="store">
+  <div class="sec-h">
+    <div class="store-h">
+      {%- if section.settings.show_logo -%}<img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="196" height="64">{%- endif -%}
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h1 class="d h1">{% if collection.handle == 'all' and section.settings.all_title != blank %}{{ section.settings.all_title }}{% else %}{{ collection.title }}{% endif %}</h1>
+      </div>
+    </div>
+    {%- if collection.description != blank -%}<div class="muted side">{{ collection.description }}</div>{%- elsif section.settings.text != blank -%}<p class="muted side">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  <div class="grid-store">
+    {%- for product in collection.products -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      <p class="muted">{{ 'collections.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}
+    <nav class="pager" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_logo", "label": "Show DWMG logo", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The DWMG store" },
+    { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Vinyl, CDs & merch" },
+    { "type": "text", "id": "text", "label": "Text when the collection has no description", "default": "Pressed in small runs and shipped straight from the label." }
+  ]
+}
+{% endschema %}

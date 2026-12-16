@@ -1,0 +1,51 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "s0": {
+          "type": "link",
+          "settings": {
+            "label": "Instagram"
+          }
+        },
+        "s1": {
+          "type": "link",
+          "settings": {
+            "label": "YouTube"
+          }
+        },
+        "s2": {
+          "type": "link",
+          "settings": {
+            "label": "Spotify"
+          }
+        },
+        "s3": {
+          "type": "link",
+          "settings": {
+            "label": "Bandcamp",
+            "url": "https://djskizz.bandcamp.com"
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer"
+  ]
+}

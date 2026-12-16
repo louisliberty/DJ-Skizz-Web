@@ -1,0 +1,91 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "page": "Page {{ page }}",
+    "label_name": "Different Worlds Music Group",
+    "menu": "Menu",
+    "main_nav": "Main",
+    "footer_nav": "Footer",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pagination",
+    "home": "Back to home",
+    "404_title": "Wrong stop",
+    "404_text": "That page isn’t here. Try the discography or the store."
+  },
+  "cart": {
+    "title": "Your cart",
+    "close": "Close cart",
+    "open": "Open cart",
+    "short": "Cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "view": "View cart",
+    "note": "Shipping and taxes are calculated at checkout.",
+    "remove": "Remove",
+    "added": "Added to cart",
+    "error": "Something went wrong. Please try again.",
+    "quantity": "Quantity",
+    "taxes": "Taxes and shipping calculated at checkout.",
+    "update": "Update",
+    "continue": "Shop the store"
+  },
+  "products": {
+    "sold_out": "Sold out",
+    "buy": "Buy",
+    "add": "Add to cart",
+    "choose": "Choose a size",
+    "pick_in_editor": "Pick a product for this block in the theme editor.",
+    "placeholder": "Your product",
+    "store": "Store",
+    "format": "Format"
+  },
+  "newsletter": {
+    "label": "Newsletter",
+    "email": "Email address",
+    "submit": "Sign up",
+    "success": "Thanks, you’re on the list."
+  },
+  "credits": {
+    "year": "Year",
+    "artist": "Artist",
+    "song": "Song",
+    "release": "Release"
+  },
+  "discography": {
+    "filter": "Filter releases",
+    "all": "All",
+    "albums": "Albums",
+    "collabs": "Collaborations",
+    "singles": "Singles & 7\"s",
+    "inst": "Instrumentals",
+    "kind_album": "Album",
+    "kind_collab": "Collab album",
+    "kind_single": "Single",
+    "kind_inst": "Instrumentals"
+  },
+  "videos": {
+    "latest": "Latest video"
+  },
+  "release": {
+    "released": "Released",
+    "label": "Label",
+    "producer": "Produced by",
+    "featuring": "Featuring",
+    "tracklist": "Tracklist"
+  },
+  "collections": {
+    "empty": "Nothing here yet. Check back soon.",
+    "all": "Collections"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search releases and merch",
+    "submit": "Search",
+    "none": "No results for “{{ terms }}”."
+  },
+  "password": {
+    "label": "Password",
+    "submit": "Enter"
+  }
+}

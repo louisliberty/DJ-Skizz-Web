@@ -1,0 +1,71 @@
+{%- liquid
+  assign limit = section.settings.limit
+  if limit == 0
+    assign limit = 50
+  endif
+  if request.page_type == 'page'
+    assign htag = 'h1'
+  else
+    assign htag = 'h2'
+  endif
+-%}
+<section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}" id="credits">
+  <div class="split">
+    <div class="split-a">
+      <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
+      {%- if section.settings.intro != blank -%}<p class="muted">{{ section.settings.intro }}</p>{%- endif -%}
+      {%- if section.settings.dj_text != blank -%}
+        <div class="dj"><p class="m lbl-g">{{ section.settings.dj_label }}</p><p>{{ section.settings.dj_text }}</p></div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}<a class="btn btn-s" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+    <div class="split-b">
+      <div class="tbl">
+        <table class="cr">
+          <thead><tr><th scope="col" style="width:10%">{{ 'credits.year' | t }}</th><th scope="col" style="width:30%">{{ 'credits.artist' | t }}</th><th scope="col" style="width:30%">{{ 'credits.song' | t }}</th><th scope="col" style="width:30%">{{ 'credits.release' | t }}</th></tr></thead>
+          <tbody>
+            {%- for block in section.blocks limit: limit -%}
+              <tr {{ block.shopify_attributes }}>
+                <td class="muted">{{ block.settings.year }}</td>
+                <th scope="row">{{ block.settings.artist }}</th>
+                <td>{{ block.settings.song }}{% if block.settings.note != blank %} <span class="muted">{{ block.settings.note }}</span>{% endif %}</td>
+                <td class="muted">{{ block.settings.release }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Production credits",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Production Credits" },
+    { "type": "text", "id": "intro", "label": "Intro", "default": "Selected beats for other artists." },
+    { "type": "text", "id": "dj_label", "label": "Side note label", "default": "Behind the turntables" },
+    { "type": "textarea", "id": "dj_text", "label": "Side note", "default": "Tour DJ for Evidence, Large Professor, Cormega, KRS-One, Group Home and Your Old Droog. Co-host and DJ of WNYU’s Halftime Radio Show, 2000–2015." },
+    { "type": "range", "id": "limit", "label": "Rows to show (0 = all)", "min": 0, "max": 48, "step": 2, "default": 0 },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "page_top", "label": "First section on the page", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "credit",
+      "name": "Credit",
+      "settings": [
+        { "type": "text", "id": "year", "label": "Year" },
+        { "type": "text", "id": "artist", "label": "Artist", "default": "Artist" },
+        { "type": "text", "id": "song", "label": "Song", "default": "Song" },
+        { "type": "text", "id": "note", "label": "Note", "info": "e.g. (co-prod. Frank Dukes)" },
+        { "type": "text", "id": "release", "label": "Release" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Production credits" }]
+}
+{% endschema %}

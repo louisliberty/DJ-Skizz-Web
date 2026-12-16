@@ -1,0 +1,48 @@
+{%- assign feat = section.settings.featured_product -%}
+<section class="wrap hero">
+  <div class="hero-txt">
+    {%- if section.settings.eyebrow != blank -%}<p class="m eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="d hero-h">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="ctas">
+      {%- if section.settings.btn1_label != blank -%}<a class="btn btn-p" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
+      {%- if section.settings.btn2_label != blank -%}<a class="btn btn-s" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="hero-img">
+    {% render 'img', image: section.settings.image, asset: 'dj-skizz-portrait.jpg', alt: section.settings.image_alt, width: 900, lazy: false, sizes: '(max-width: 900px) 90vw, 400px' %}
+    {%- if feat != blank -%}
+      <a class="latest" href="{{ feat.url }}">
+        {%- if feat.featured_media -%}{{ feat.featured_media | image_url: width: 128 | image_tag: alt: '', width: 64, height: 64 }}{%- endif -%}
+        <span>
+          <span class="m latest-l">{{ section.settings.featured_label }}</span>
+          <strong>{{ feat.title }}</strong>
+          {%- if section.settings.featured_sub != blank -%}<span class="rel-a">{{ section.settings.featured_sub }}</span>{%- endif -%}
+        </span>
+        <span class="latest-p">{{ feat.price | money_without_trailing_zeros }} →</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Producer · DJ · Brooklyn, NY · Co-founder of DWMG" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "DJ Skizz" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Brooklyn and L.A. based producer and DJ. Beats for Sean Price, Roc Marciano, M.O.P., Conway, Your Old Droog and CRIMEAPPLE, and the records on Different Worlds Music Group." },
+    { "type": "text", "id": "btn1_label", "label": "Main button label", "default": "Explore the discography" },
+    { "type": "url", "id": "btn1_link", "label": "Main button link", "default": "/collections/all" },
+    { "type": "text", "id": "btn2_label", "label": "Second button label", "default": "Shop DWMG" },
+    { "type": "url", "id": "btn2_link", "label": "Second button link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "image", "label": "Portrait", "info": "Leave empty to use the bundled portrait." },
+    { "type": "text", "id": "image_alt", "label": "Portrait description", "default": "DJ Skizz portrait" },
+    { "type": "header", "content": "Latest release card" },
+    { "type": "product", "id": "featured_product", "label": "Product" },
+    { "type": "text", "id": "featured_label", "label": "Label", "default": "Latest release · 2026" },
+    { "type": "text", "id": "featured_sub", "label": "Line under title", "default": "DJ Skizz ft. CRIMEAPPLE, Lil Fame & more" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+<section class="wrap sec" id="{{ section.settings.anchor | default: section.id }}">
+  <div class="label-box">
+    {%- if section.settings.show_logo -%}<img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="260" height="85" class="label-box-logo">{%- endif -%}
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="d h2s">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="muted2">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.btn2_label != blank -%}<a class="btn btn-s" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
+    {%- if section.settings.btn1_label != blank -%}<a class="btn {% if section.settings.btn2_label != blank %}btn-p{% else %}btn-s{% endif %}" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Label box",
+  "settings": [
+    { "type": "checkbox", "id": "show_logo", "label": "Show DWMG logo", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The label · Independent since 2015" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Different Worlds Music Group" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Started by DJ Skizz and Tarik Thornton." },
+    { "type": "text", "id": "btn1_label", "label": "Main button label", "default": "About the label" },
+    { "type": "url", "id": "btn1_link", "label": "Main button link" },
+    { "type": "text", "id": "btn2_label", "label": "Second button label" },
+    { "type": "url", "id": "btn2_link", "label": "Second button link" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "presets": [{ "name": "Label box" }]
+}
+{% endschema %}

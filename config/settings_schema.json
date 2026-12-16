@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "DJ Skizz",
+    "theme_version": "1.0.0",
+    "theme_author": "Louis Liberty",
+    "theme_documentation_url": "https://github.com/louisliberty/DJ-Skizz-Web",
+    "theme_support_url": "https://github.com/louisliberty/DJ-Skizz-Web"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social sharing image"
+      }
+    ]
+  }
+]

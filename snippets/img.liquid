@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders an uploaded image, or falls back to an image bundled with the theme.
+  Params: image (image object), asset (theme asset filename), alt, width (px), class, lazy (bool), sizes
+{%- endcomment -%}
+{%- liquid
+  assign w = width | default: 1200
+  assign lz = lazy | default: true
+  assign load = 'lazy'
+  if lz == false
+    assign load = 'eager'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: w | image_tag: alt: alt, class: class, loading: load, sizes: sizes, widths: '360, 540, 720, 900, 1200, 1600' }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ load }}" width="{{ w }}" height="{{ w }}">
+{%- else -%}
+  <span class="ph {{ class }}" aria-hidden="true">{{ 'image' | placeholder_svg_tag: 'ph-svg' }}</span>
+{%- endif -%}

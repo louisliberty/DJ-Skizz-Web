@@ -1,0 +1,28 @@
+<section class="wrap sec pg-top">
+  <h1 class="d h1">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="news-f search-f">
+    <label class="sr" for="SearchQ">{{ 'search.title' | t }}</label>
+    <input id="SearchQ" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    <button type="submit">{{ 'search.submit' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <div class="grid-store">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <article class="prod"><h3><a href="{{ item.url }}">{{ item.title }}</a></h3></article>
+          {%- endif -%}
+        {%- else -%}
+          <p class="muted">{{ 'search.none' | t: terms: search.terms }}</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="pager" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

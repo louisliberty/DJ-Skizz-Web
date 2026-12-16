@@ -1,0 +1,108 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign mf = product.metafields.custom
+  assign artist = mf.artist.value | default: product.vendor
+  assign tracklist = mf.tracklist.value
+-%}
+<section class="wrap pg-top rg">
+  <nav aria-label="{{ 'general.breadcrumb' | t }}" class="m crumbs">
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a>{%- else -%}<a href="{{ routes.all_products_collection_url }}">{{ 'products.store' | t }}</a>{%- endif -%}
+    <span aria-hidden="true">/</span><span>{{ product.title }}</span>
+  </nav>
+  <div class="rg-grid">
+    <div>
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'rg-cover', alt: product.featured_media.alt | default: product.title, loading: 'eager', widths: '540, 720, 900, 1200', sizes: '(max-width: 900px) 90vw, 600px' }}
+      {%- else -%}
+        <span class="cov rg-cover">{{ 'product-1' | placeholder_svg_tag: 'ph-svg' }}</span>
+      {%- endif -%}
+      {%- if product.media.size > 1 -%}
+        <div class="rg-thumbs">
+          {%- for media in product.media offset: 1 limit: 4 -%}
+            {%- if media.media_type == 'image' -%}
+              {{ media | image_url: width: 600 | image_tag: alt: media.alt | default: product.title, loading: 'lazy' }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if mf.released != blank or mf.label != blank or mf.producer != blank or mf.featuring != blank -%}
+        <dl class="facts">
+          {%- if mf.released != blank -%}<div><dt class="m">{{ 'release.released' | t }}</dt><dd>{{ mf.released.value }}</dd></div>{%- endif -%}
+          {%- if mf.label != blank -%}<div><dt class="m">{{ 'release.label' | t }}</dt><dd>{{ mf.label.value }}</dd></div>{%- endif -%}
+          {%- if mf.producer != blank -%}<div><dt class="m">{{ 'release.producer' | t }}</dt><dd>{{ mf.producer.value }}</dd></div>{%- endif -%}
+          {%- if mf.featuring != blank -%}<div><dt class="m">{{ 'release.featuring' | t }}</dt><dd>{{ mf.featuring.value }}</dd></div>{%- endif -%}
+        </dl>
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if artist != blank -%}<p class="m lbl">{{ artist }}</p>{%- endif -%}
+      <h1 class="d rg-h">{{ product.title }}</h1>
+      <div class="body rte">{{ product.description }}</div>
+
+      {%- form 'product', product, class: 'pform', data-product-form: '', novalidate: 'novalidate' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current.id }}">
+          <p class="d price big">{{ current.price | money }}</p>
+        {%- else -%}
+          <fieldset class="opts">
+            <legend class="sr">{{ 'products.format' | t }}</legend>
+            {%- for variant in product.variants -%}
+              <label class="opt{% unless variant.available %} opt-off{% endunless %}">
+                <input type="radio" name="id" value="{{ variant.id }}" {% if variant.id == current.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                <span>{{ variant.title }}{% unless variant.available %} · {{ 'products.sold_out' | t }}{% endunless %}</span>
+                <span class="d">{{ variant.price | money_without_trailing_zeros }}</span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+        <button type="submit" class="btn btn-p wide" {% unless product.available %}disabled{% endunless %}>
+          {%- if product.available -%}{{ 'products.add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+        </button>
+        <p class="form-msg small" data-form-msg role="status"></p>
+      {%- endform -%}
+      {%- if section.settings.shipping_note != blank -%}<p class="muted small">{{ section.settings.shipping_note }}</p>{%- endif -%}
+
+      {%- if mf.spotify != blank or mf.apple_music != blank or mf.bandcamp != blank or mf.youtube != blank -%}
+        <div class="links m">
+          {%- if mf.spotify != blank -%}<a href="{{ mf.spotify.value }}">Spotify</a>{%- endif -%}
+          {%- if mf.apple_music != blank -%}<a href="{{ mf.apple_music.value }}">Apple Music</a>{%- endif -%}
+          {%- if mf.bandcamp != blank -%}<a href="{{ mf.bandcamp.value }}">Bandcamp</a>{%- endif -%}
+          {%- if mf.youtube != blank -%}<a href="{{ mf.youtube.value }}">YouTube</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if tracklist != blank -%}
+        <h2 class="d h3 mt">{{ 'release.tracklist' | t }}</h2>
+        <ol class="trks">
+          {%- assign lines = tracklist | newline_to_br | split: '<br />' -%}
+          {%- for line in lines -%}
+            {%- assign l = line | strip -%}
+            {%- if l != blank -%}
+              {%- assign parts = l | split: '|' -%}
+              <li class="trk">
+                {%- if parts.size > 1 -%}
+                  <span class="m trk-n">{{ parts[0] | strip }}</span><span class="trk-name">{{ parts[1] | strip }}</span><span class="m trk-n">{{ parts[2] | strip }}</span>
+                {%- else -%}
+                  <span class="m trk-n">{{ forloop.index }}</span><span class="trk-name">{{ l }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Release / product",
+  "settings": [
+    { "type": "text", "id": "shipping_note", "label": "Note under the button", "default": "Ships from Brooklyn, NY." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,158 @@
+{
+  "sections": {
+    "credits": {
+      "type": "credits",
+      "blocks": {
+        "c1": {
+          "type": "credit",
+          "settings": {
+            "year": "2017",
+            "artist": "Milano Constantine",
+            "song": "The Way We Were",
+            "note": "(full album, with Marco Polo)",
+            "release": "The Way We Were"
+          }
+        },
+        "c2": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Sean Price",
+            "song": "Rap Professor",
+            "note": "",
+            "release": "Single"
+          }
+        },
+        "c3": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Roc Marciano & Conway",
+            "song": "Bosses",
+            "note": "(co-prod. Frank Dukes)",
+            "release": "Cruise Control"
+          }
+        },
+        "c4": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Evidence",
+            "song": "Geppetto",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c5": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Big Twins & Rapper Noyd",
+            "song": "Infamous Minded",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c6": {
+          "type": "credit",
+          "settings": {
+            "year": "2016",
+            "artist": "Your Old Droog",
+            "song": "Listen to Jazz",
+            "note": "",
+            "release": "Cruise Control"
+          }
+        },
+        "c7": {
+          "type": "credit",
+          "settings": {
+            "year": "2014",
+            "artist": "Your Old Droog",
+            "song": "Your Old Droog EP",
+            "note": "(with El RTNC)",
+            "release": "Your Old Droog EP"
+          }
+        },
+        "c8": {
+          "type": "credit",
+          "settings": {
+            "year": "2013",
+            "artist": "Roc Marciano",
+            "song": "Light Years",
+            "note": "",
+            "release": "B.Q.E."
+          }
+        },
+        "c9": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Mick Jenkins & Marlon Craft",
+            "song": "Permanent Ink",
+            "note": "",
+            "release": "Permanent Ink b/w Wild Style 7\""
+          }
+        },
+        "c10": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Big Twins ft. Conway",
+            "song": "Keith Sweat Murda Muzik",
+            "note": "",
+            "release": "Billy Ocean"
+          }
+        },
+        "c11": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "CRIMEAPPLE",
+            "song": "Siegfried",
+            "note": "",
+            "release": "Single"
+          }
+        },
+        "c12": {
+          "type": "credit",
+          "settings": {
+            "year": "[year]",
+            "artist": "Your Old Droog",
+            "song": "Hidden Persuader",
+            "note": "",
+            "release": "B.Q.E. Collector’s Set 7\""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "settings": {
+        "page_top": true
+      }
+    },
+    "more": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "",
+        "rule": true,
+        "text": "<p><strong>Tour DJ:</strong> Evidence · Large Professor · Cormega · KRS-One · Group Home · Your Old Droog</p><p><strong>Radio:</strong> Co-host and DJ, WNYU Halftime Radio Show, 2000–2015</p><p><strong>Label:</strong> Co-founder, Different Worlds Music Group (2015)</p>"
+      }
+    }
+  },
+  "order": [
+    "credits",
+    "more"
+  ]
+}

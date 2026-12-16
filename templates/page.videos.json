@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "videos": {
+      "type": "videos",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "title": "Oro Rosa",
+            "subtitle": "CRIMEAPPLE & DJ Skizz · Rose Gold",
+            "asset": "video-oro-rosa.jpg"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "title": "Wild Cats ft. Milano Constantine & Nem$",
+            "subtitle": "DJ Skizz · High-Powered",
+            "asset": "video-wild-cats.jpg"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "title": "In Flight b/w The Count of Monte Cristo",
+            "subtitle": "CRIMEAPPLE & DJ Skizz",
+            "asset": "video-in-flight.jpg"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "title": "Big Leagues ft. YL",
+            "subtitle": "The Musalini & DJ Skizz · The Pierre Hotel",
+            "asset": "the-pierre-hotel.jpg"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "title": "Keith Sweat Murda Muzik ft. Conway",
+            "subtitle": "Big Twins & DJ Skizz · Billy Ocean",
+            "asset": ""
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "title": "Triboro Thoro ft. Hannibal Stax, Big Noyd & Panchi",
+            "subtitle": "DJ Skizz",
+            "asset": ""
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "title": "Hot Breath ft. Your Old Droog, Sean Price, Fame & Milano Constantine",
+            "subtitle": "DJ Skizz",
+            "asset": ""
+          }
+        },
+        "v8": {
+          "type": "video",
+          "settings": {
+            "title": "Bosses ft. Roc Marciano & Conway",
+            "subtitle": "Skizz · Cruise Control",
+            "asset": ""
+          }
+        },
+        "v9": {
+          "type": "video",
+          "settings": {
+            "title": "Smoke (full album)",
+            "subtitle": "YL & Starker & DJ Skizz",
+            "asset": "smoke.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "settings": {
+        "heading": "Videos",
+        "feature_first": true,
+        "page_top": true,
+        "channel_label": "Subscribe on YouTube"
+      }
+    }
+  },
+  "order": [
+    "videos"
+  ]
+}

@@ -1,0 +1,17 @@
+<section class="pf" aria-label="{{ section.settings.label | escape }}">
+  <div class="wrap pf-in">
+    <span class="m pf-l">{{ section.settings.label }}</span>
+    <span class="pf-t">{{ section.settings.names }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Credits strip",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Produced for" },
+    { "type": "textarea", "id": "names", "label": "Names", "default": "Sean Price · Roc Marciano · Conway · M.O.P. · Masta Ace · Cormega · Evidence · Your Old Droog · Freeway · Big Twins · Milano Constantine · CRIMEAPPLE" }
+  ],
+  "presets": [{ "name": "Credits strip" }]
+}
+{% endschema %}

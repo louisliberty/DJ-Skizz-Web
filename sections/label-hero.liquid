@@ -1,0 +1,49 @@
+<section class="wrap pg-top label-hero">
+  {%- if section.settings.logo != blank -%}
+    {{ section.settings.logo | image_url: width: 840 | image_tag: alt: section.settings.heading, class: 'label-logo' }}
+  {%- else -%}
+    <img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="600" height="196" class="label-logo">
+  {%- endif -%}
+  <div class="label-hero-txt">
+    {%- if section.settings.eyebrow != blank -%}<p class="m eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="d h1">{{ section.settings.heading }}</h1>
+    {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="ctas">
+      {%- if section.settings.btn1_label != blank -%}<a class="btn btn-p" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
+      {%- if section.settings.btn2_label != blank -%}<a class="btn btn-s" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+  <div class="wrap">
+    <dl class="facts4">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}><dt class="m">{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
+      {%- endfor -%}
+    </dl>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Label intro",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to use the bundled DWMG logo." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Independent hip-hop label · Brooklyn, NY · Est. 2015" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Different Worlds Music Group" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "btn1_label", "label": "Main button label", "default": "Shop the DWMG store" },
+    { "type": "url", "id": "btn1_link", "label": "Main button link", "default": "/collections/all" },
+    { "type": "text", "id": "btn2_label", "label": "Second button label", "default": "Releases" },
+    { "type": "url", "id": "btn2_link", "label": "Second button link" }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Fact", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Founded" },
+      { "type": "text", "id": "value", "label": "Value", "default": "2015, Brooklyn" }
+    ] }
+  ],
+  "presets": [{ "name": "Label intro" }]
+}
+{% endschema %}

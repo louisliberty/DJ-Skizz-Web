@@ -1,0 +1,19 @@
+<section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}">
+  <div class="{% if section.settings.rule %}rule-top{% endif %}">
+    {%- if section.settings.heading != blank -%}<h2 class="d h2">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="body rte narrow">{{ section.settings.text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add text here.</p>" },
+    { "type": "checkbox", "id": "rule", "label": "Divider line above", "default": false },
+    { "type": "checkbox", "id": "page_top", "label": "First section on the page", "default": false }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

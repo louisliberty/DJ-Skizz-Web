@@ -1,0 +1,50 @@
+{%- liquid
+  assign coll = section.settings.collection
+  if coll == blank
+    assign coll = collections.all
+  endif
+  if request.page_type == 'collection' or request.page_type == 'page'
+    assign htag = 'h1'
+  else
+    assign htag = 'h2'
+  endif
+-%}
+<section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}" id="store">
+  <div class="{% unless section.settings.page_top %}rule-top {% endunless %}sec-h">
+    <div class="store-h">
+      {%- if section.settings.show_logo -%}<img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="196" height="64">{%- endif -%}
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
+      </div>
+    </div>
+    {%- if section.settings.text != blank -%}<p class="muted side">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  <div class="grid-store">
+    {%- for product in coll.products limit: section.settings.limit -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <article class="prod"><span class="cov">{{ 'product-1' | placeholder_svg_tag: 'ph-svg' }}</span><h3>{{ 'products.placeholder' | t }}</h3></article>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.button_label != blank -%}<a class="btn btn-s more" href="{{ coll.url }}">{{ section.settings.button_label }}</a>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Store products",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to show all products." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 48, "step": 1, "default": 12 },
+    { "type": "checkbox", "id": "show_logo", "label": "Show DWMG logo", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The DWMG store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Vinyl, CDs & merch" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Pressed in small runs and shipped straight from the label." },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "checkbox", "id": "page_top", "label": "First section on the page", "default": false }
+  ],
+  "presets": [{ "name": "Store products" }]
+}
+{% endschema %}

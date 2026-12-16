@@ -1,0 +1,34 @@
+{%- comment -%}
+  Store card: cover, title, artist, one add-to-cart button per format (variant).
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign artist = product.metafields.custom.artist.value | default: product.vendor
+-%}
+<article class="prod">
+  <a href="{{ product.url }}" class="cov">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 45vw, 220px' }}
+    {%- else -%}
+      <span class="cov-t d">{{ product.title }}</span>
+    {%- endif -%}
+  </a>
+  <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  {%- if artist != blank -%}<p class="rel-a">{{ artist }}</p>{%- endif -%}
+  <div class="fmts">
+    {%- for variant in product.variants -%}
+      {%- liquid
+        if product.has_only_default_variant
+          assign label = 'products.buy' | t
+        else
+          assign label = variant.title
+        endif
+      -%}
+      {%- if variant.available -%}
+        <button type="button" class="fmt" data-add="{{ variant.id }}">{{ label }} · {{ variant.price | money_without_trailing_zeros }}</button>
+      {%- else -%}
+        <button type="button" class="fmt" disabled>{{ label }} · {{ 'products.sold_out' | t }}</button>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</article>

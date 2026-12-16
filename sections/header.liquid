@@ -1,0 +1,45 @@
+{%- if section.settings.announcement != blank -%}
+  <div class="bar">{{ section.settings.announcement }}</div>
+{%- endif -%}
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <div class="brand">
+      <a href="{{ routes.root_url }}" class="d brand-name">{{ section.settings.wordmark | default: shop.name }}</a>
+      {%- if section.settings.show_label_logo -%}
+        <span class="vr" aria-hidden="true"></span>
+        <a href="{{ section.settings.label_link | default: routes.root_url }}" aria-label="{{ 'general.label_name' | t }}">
+          {%- if section.settings.label_logo != blank -%}
+            {{ section.settings.label_logo | image_url: width: 200 | image_tag: alt: '', height: 28, class: 'brand-logo' }}
+          {%- else -%}
+            <img src="{{ 'dwmg-logo.png' | asset_url }}" alt="" width="86" height="28" class="brand-logo">
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="SiteNav" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <nav id="SiteNav" class="nav" aria-label="{{ 'general.main_nav' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- else -%}
+        <a href="/pages/discography">Discography</a><a href="/pages/credits">Credits</a><a href="{{ routes.all_products_collection_url }}">Store</a><a href="/pages/videos">Videos</a><a href="/pages/about">About</a><a href="/pages/dwmg">DWMG</a>
+      {%- endfor -%}
+    </nav>
+    <a class="cart-btn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.open' | t }}">{% render 'icon', name: 'bag' %}<span><span class="cart-word">{{ 'cart.short' | t }} · </span><span data-cart-count>{{ cart.item_count }}</span></span></a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "inline_richtext", "id": "announcement", "label": "Announcement bar", "default": "New on DWMG: <strong>Chopped Cheese</strong> on CD · <a href=\"/collections/all\">Shop now</a>" },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "DJ Skizz" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_label_logo", "label": "Show label logo", "default": true },
+    { "type": "image_picker", "id": "label_logo", "label": "Label logo", "info": "Leave empty to use the bundled DWMG logo." },
+    { "type": "url", "id": "label_link", "label": "Label logo link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{%- liquid
+  if section.settings.as_page_title
+    assign htag = 'h1'
+  else
+    assign htag = 'h2'
+  endif
+-%}
+<section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}" id="{{ section.settings.anchor | default: section.id }}">
+  <div class="{% if section.settings.rule %}rule-top {% endif %}about">
+    {% render 'img', image: section.settings.image, asset: section.settings.asset, alt: section.settings.image_alt, width: 1200, class: 'about-img', sizes: '(max-width: 900px) 90vw, 600px' %}
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
+      <div class="body rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button_label != blank -%}<a class="btn btn-s" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+      {%- if section.settings.image_2 != blank or section.settings.show_bundled_pair -%}
+        <div class="pair">
+          {% render 'img', image: section.settings.image_2, asset: 'dj-skizz-mpc.jpg', alt: 'DJ Skizz at his MPC', width: 900 %}
+          {% render 'img', image: section.settings.image_3, asset: 'dj-skizz-mpc-hands.jpg', alt: 'Hands on the MPC pads', width: 900 %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Bundled image file", "default": "dj-skizz-digging.jpg", "info": "Theme file used until an image is uploaded." },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "DJ Skizz digging through a crate of records" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crate digger turned producer" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A Brooklyn and L.A. based DJ who started digging for records and never stopped.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_bundled_pair", "label": "Show two studio photos under the text", "default": false },
+    { "type": "image_picker", "id": "image_2", "label": "Studio photo 1" },
+    { "type": "image_picker", "id": "image_3", "label": "Studio photo 2" },
+    { "type": "checkbox", "id": "rule", "label": "Divider line above", "default": true },
+    { "type": "checkbox", "id": "as_page_title", "label": "Heading is the page title", "default": false },
+    { "type": "checkbox", "id": "page_top", "label": "First section on the page", "default": false },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "info": "Optional, for links like #about" }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

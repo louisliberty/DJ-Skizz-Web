@@ -1,0 +1,17 @@
+<div class="drawer" data-cart hidden>
+  <div class="drawer-bg" data-cart-close></div>
+  <aside class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="CartDrawerHeading">
+    <div class="drawer-top">
+      <h2 id="CartDrawerHeading" class="d">{{ 'cart.title' | t }}</h2>
+      <button type="button" class="x" data-cart-close aria-label="{{ 'cart.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <ul class="cart-list" data-cart-list></ul>
+    <p class="cart-empty" data-cart-empty>{{ 'cart.empty' | t }}</p>
+    <div class="drawer-foot">
+      <p class="cart-sub"><span>{{ 'cart.subtotal' | t }}</span><strong data-cart-subtotal>{{ cart.total_price | money }}</strong></p>
+      <a class="btn btn-p" href="/checkout" data-checkout>{{ 'cart.checkout' | t }}</a>
+      <a class="small" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+      <p class="muted small">{{ 'cart.note' | t }}</p>
+    </div>
+  </aside>
+</div>

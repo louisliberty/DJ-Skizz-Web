@@ -1,0 +1,10 @@
+<article class="wrap sec pg-top">
+  <p class="m lbl">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <h1 class="d h1">{{ article.title }}</h1>
+  {%- if article.image -%}<div class="art-img">{{ article.image | image_url: width: 1400 | image_tag: alt: article.title }}</div>{%- endif -%}
+  <div class="body rte narrow">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{ "name": "Article" }
+{% endschema %}
