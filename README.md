@@ -1,5 +1,9 @@
 # DJ Skizz · official website
 
+> **Which branch is which?**
+> - `shopify-theme` is the real site: a Shopify theme with real products, cart and checkout. **Make changes there first.**
+> - `main` (this branch) is the static design preview on GitHub Pages: https://louisliberty.github.io/DJ-Skizz-Web/. Keep it in sync with the theme.
+
 Static website for DJ Skizz and the Different Worlds Music Group (DWMG) store. Plain HTML, CSS and a small amount of JavaScript. There's no build step or framework.
 
 ## Pages
