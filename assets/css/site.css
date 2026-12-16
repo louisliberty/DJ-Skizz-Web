@@ -258,3 +258,12 @@ a{color:var(--cream)}a:hover{color:var(--red2)}
 .roster li{padding:10px 16px;border:1px solid var(--line2);border-radius:999px;font-weight:600;font-size:15px}
 .label-box>div:first-child{flex:1 1 320px}
 @media (max-width:900px){.label-hero{gap:28px;padding-bottom:40px}.label-logo{max-width:280px}}
+
+/* videos page */
+.feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:end;margin:36px 0 48px;text-decoration:none}
+.feat .vid-p{width:76px;height:76px}
+.feat-txt{display:flex;flex-direction:column;gap:8px}
+.feat-h{font-size:clamp(36px,4vw,56px);line-height:.95}
+.vid-t{position:absolute;left:16px;right:16px;bottom:14px;font-size:26px;line-height:.95;color:var(--txt2)}
+.vid-i:has(.vid-t){background:linear-gradient(135deg,#221d1a,#15120f)}
+@media (max-width:900px){.feat{grid-template-columns:1fr;gap:16px}}
