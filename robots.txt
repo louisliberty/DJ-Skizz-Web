@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://djskizzbeats.com/sitemap.xml
