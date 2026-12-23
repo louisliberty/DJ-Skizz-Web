@@ -36,19 +36,19 @@
           <span class="muted small">{{ 'products.pick_in_editor' | t }}</span>
         {%- endif -%}
       </div>
+      {%- if section.settings.stats != blank -%}
+        <dl class="pads" aria-label="{{ 'products.kit_contents' | t }}">
+          {%- for line in stats -%}
+            {%- assign l = line | strip -%}
+            {%- if l != blank -%}
+              {%- assign num = l | split: ' ' | first -%}
+              {%- assign lab = l | remove_first: num | strip -%}
+              <div class="pad"><dt class="m">{{ lab }}</dt><dd class="d">{{ num }}</dd></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
     </div>
-    {%- if section.settings.stats != blank -%}
-      <dl class="pads" aria-label="{{ 'products.kit_contents' | t }}">
-        {%- for line in stats -%}
-          {%- assign l = line | strip -%}
-          {%- if l != blank -%}
-            {%- assign num = l | split: ' ' | first -%}
-            {%- assign lab = l | remove_first: num | strip -%}
-            <div class="pad"><dt class="m">{{ lab }}</dt><dd class="d">{{ num }}</dd></div>
-          {%- endif -%}
-        {%- endfor -%}
-      </dl>
-    {%- endif -%}
   </div>
 </section>
 
