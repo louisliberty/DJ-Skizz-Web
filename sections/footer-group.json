@@ -34,13 +34,21 @@
             "label": "Bandcamp",
             "url": "https://djskizz.bandcamp.com"
           }
+        },
+        "s4": {
+          "type": "link",
+          "settings": {
+            "label": "SHOOSH",
+            "url": "https://shooshaudio.com/"
+          }
         }
       },
       "block_order": [
         "s0",
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4"
       ],
       "settings": {}
     }

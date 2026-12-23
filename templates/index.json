@@ -462,6 +462,12 @@
         "button_label": "Read more",
         "button_link": "/pages/about"
       }
+    },
+    "shoosh": {
+      "type": "promo-strip",
+      "settings": {
+        "button_link": "https://shooshaudio.com/"
+      }
     }
   },
   "order": [
@@ -469,6 +475,7 @@
     "pf",
     "disco",
     "credits",
+    "shoosh",
     "store",
     "merch",
     "videos",

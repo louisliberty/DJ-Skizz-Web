@@ -1,0 +1,44 @@
+{%- comment -%}
+  Small promo strip for another project (used for SHOOSH on the homepage).
+{%- endcomment -%}
+{%- assign link = section.settings.button_link -%}
+<section class="wrap promo-sec">
+  <div class="promo">
+    <a class="promo-logo" href="{{ link | default: '#' }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 480 | image_tag: alt: section.settings.name, loading: 'lazy', widths: '240, 480' }}
+      {%- else -%}
+        <img src="{{ section.settings.logo_asset | asset_url }}" alt="{{ section.settings.name | escape }}" width="480" height="182" loading="lazy">
+      {%- endif -%}
+    </a>
+    <div class="promo-txt">
+      {%- if section.settings.label != blank -%}<p class="m lbl promo-lbl">{{ section.settings.label }}</p>{%- endif -%}
+      <p class="d promo-h">
+        {%- assign words = section.settings.heading | escape | split: ' ' -%}
+        {%- for w in words -%}{% if w contains '-' %}<span class="nw">{{ w }}</span>{% else %}{{ w }}{% endif %}{% unless forloop.last %} {% endunless %}{%- endfor -%}
+      </p>
+      {%- if section.settings.text != blank -%}<p class="muted2">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="btn btn-s promo-btn" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <span aria-hidden="true">↗</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo strip",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "Also from Skizz" },
+    { "type": "text", "id": "name", "label": "Name (logo alt text)", "default": "SHOOSH" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Optional. If empty, the bundled SHOOSH logo is used." },
+    { "type": "text", "id": "logo_asset", "label": "Bundled logo file", "default": "shoosh-logo.png", "info": "Leave as is." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Keep the music. Lose the f-bombs." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Clean edits of any song, in seconds." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Try SHOOSH free" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": true }
+  ],
+  "presets": [{ "name": "Promo strip" }]
+}
+{% endschema %}

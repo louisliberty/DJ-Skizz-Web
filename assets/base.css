@@ -133,6 +133,15 @@ img.brand-logo{height:28px;width:auto}
 .prod h3{margin:14px 0 0;font-size:16px}
 .prod .rel-a{margin:2px 0 0}
 .fmts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Promo strip (homepage: SHOOSH) */
+.promo-sec{padding-top:56px}
+.promo{border:1px solid var(--line);background:var(--panel);padding:24px 32px;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:32px;align-items:center}
+.promo-logo{display:block}.promo-logo img{display:block;width:100%;height:auto}
+.promo-lbl{margin:0}.promo-h .nw{white-space:nowrap}
+.promo-h{margin:8px 0 0;font-size:32px;line-height:1}
+.promo .promo-txt .muted2{margin:6px 0 0;font-size:15px}
+@media (max-width:760px){.promo{grid-template-columns:130px minmax(0,1fr);gap:16px 20px;padding:20px}.promo-btn{grid-column:1/-1;justify-self:start}.promo-h{font-size:24px}}
+@media (max-width:560px){.promo{grid-template-columns:1fr}.promo-logo{width:170px}.promo-h{font-size:28px}}
 /* Drum kit (home): artwork left; copy, buy button and MPC-style pads right */
 .kit{margin-top:56px;border:1px solid var(--line);background:var(--panel);padding:32px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center}
 .kit-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -162,6 +171,7 @@ a.vid-i{text-decoration:none;color:inherit}
 .vid-i iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* Video pop-up player */
 .vm-open{overflow:hidden}
+.vmodal:focus{outline:none}
 .vmodal{position:fixed;inset:0;z-index:200;background:rgba(10,8,8,.96);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:64px 24px 24px}
 .vmodal-in{position:relative;width:min(1100px,100%,calc((100vh - 200px) * 16 / 9))}
 .vmodal-v{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.6)}
@@ -226,8 +236,8 @@ a.vid-i{text-decoration:none;color:inherit}
 .news{background:var(--red);color:var(--bg);padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
 .news-h{margin:0;font-size:clamp(36px,4.4vw,52px);line-height:.92}
 .news p{margin:10px 0 0}
-.news-f{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 380px;max-width:520px}
-.news-f input{flex:1 1 220px;min-height:52px;border:1.5px solid var(--bg);background:var(--cream);color:var(--bg);padding:0 18px;font:16px Inter,sans-serif;border-radius:2px}
+.news-f{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 380px;max-width:520px;min-width:0}
+.news-f input{flex:1 1 220px;min-width:0;min-height:52px;border:1.5px solid var(--bg);background:var(--cream);color:var(--bg);padding:0 18px;font:16px Inter,sans-serif;border-radius:2px}
 .news-f button{min-height:52px;padding:0 26px;border:none;background:var(--bg);color:var(--cream);font:700 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
 .ftr{border-top:1px solid var(--line);margin-top:96px}
 .ftr-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;padding-top:40px;padding-bottom:16px}
