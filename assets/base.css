@@ -166,6 +166,7 @@ a.chip[aria-current=page]{background:var(--cream);color:var(--bg);border-color:v
 .promo-sec{padding-top:56px}
 .promo{border:1px solid var(--line);background:var(--panel);padding:24px 32px;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:32px;align-items:center}
 .promo-logo{display:block}.promo-logo img{display:block;width:100%;height:auto}
+.promo-btn{background:var(--promo-c,#8048DF);border-color:var(--promo-c,#8048DF);color:#fff}.promo-btn:hover{background:color-mix(in srgb,var(--promo-c,#8048DF) 82%,#000);border-color:color-mix(in srgb,var(--promo-c,#8048DF) 82%,#000);color:#fff}
 .promo-lbl{margin:0}.promo-h .nw{white-space:nowrap}
 .promo-h{margin:8px 0 0;font-size:32px;line-height:1}
 .promo .promo-txt .muted2{margin:6px 0 0;font-size:15px}
