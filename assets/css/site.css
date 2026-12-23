@@ -159,6 +159,21 @@ a{color:var(--cream)}a:hover{color:var(--red2)}
 .vid-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 a.vid-i{text-decoration:none;color:inherit}
 .vid-i iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Video pop-up player */
+.vm-open{overflow:hidden}
+.vmodal{position:fixed;inset:0;z-index:200;background:rgba(10,8,8,.96);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:64px 24px 24px}
+.vmodal-in{position:relative;width:min(1100px,100%,calc((100vh - 200px) * 16 / 9))}
+.vmodal-v{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.vmodal-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmodal-x{position:absolute;right:0;top:-52px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid #5A524B;border-radius:2px;color:var(--cream);cursor:pointer}
+.vmodal-x:hover{border-color:var(--cream)}
+.vmodal-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:14px}
+.vmodal-cap p{margin:0}
+.vmodal-yt{flex:none;font-size:12px;color:var(--txt2);text-decoration:none;padding-top:3px}
+.vmodal-yt:hover{color:var(--cream)}
+@media (max-width:560px){.vmodal{padding:64px 12px 12px}.vmodal-cap{flex-direction:column;gap:8px}}
+/* YouTube subscribe button */
+.btn-yt svg{flex:none}
 .vid-p{position:relative;width:56px;height:56px;border-radius:50%;background:rgba(18,16,16,.75);border:1px solid var(--cream);display:flex;align-items:center;justify-content:center;color:var(--cream)}
 .vid:hover .vid-p{background:var(--red);border-color:var(--red);color:var(--bg)}
 
