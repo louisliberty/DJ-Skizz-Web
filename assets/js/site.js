@@ -26,6 +26,28 @@
     });
   });
 
+  // shop categories (store page): chips filter the grid; ?c=music etc. from the menu
+  var shop = $('[data-shop]'), shopGrid = $('[data-shop-grid]'), shopTitle = $('[data-shop-title]');
+  if (shop && shopGrid) {
+    var setCat = function (cat, push) {
+      var btn = shop.querySelector('[data-cat="' + cat + '"]') || shop.querySelector('[data-cat="all"]');
+      cat = btn.getAttribute('data-cat');
+      $$('[data-cat]', shop).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      $$('.pc', shopGrid).forEach(function (c) {
+        c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1);
+      });
+      if (shopTitle) shopTitle.textContent = cat === 'all' ? 'Everything' : btn.textContent;
+      if (push && window.history.replaceState) {
+        var u = new URL(window.location.href);
+        if (cat === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', cat);
+        window.history.replaceState(null, '', u.toString());
+      }
+    };
+    shop.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setCat(b.getAttribute('data-cat'), true); });
+    var q = new URLSearchParams(window.location.search).get('c');
+    if (q) setCat(q, false);
+  }
+
   // cart (stored per browser)
   var KEY = 'djskizz-cart';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }

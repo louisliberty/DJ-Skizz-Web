@@ -10,10 +10,10 @@ Static website for DJ Skizz and the Different Worlds Music Group (DWMG) store. P
 
 | Path | What it is |
 |---|---|
-| `/` | Home: hero, "Produced for" strip, discography preview, production credits, DWMG store, videos, about |
+| `/` | Shop-first homepage: hero, New & available, Heavy Artillery drum kit, merch, videos, SHOOSH, newsletter |
 | `/discography/` | Every release, filterable by Albums / Collaborations / Singles & 7"s / Instrumentals |
 | `/credits/` | Production credits table, plus DJ, radio and label credits |
-| `/store/` | DWMG store: vinyl, CDs, the Wet Dirt hoodie and the Heavy Artillery drum kit |
+| `/store/` | Shop: every product with category chips (All · Vinyl & CDs · Test pressings · Drum kits · Merch). The menu links open it filtered with `?c=music`, `?c=drum-kits` or `?c=merch`. Sold-out titles stay listed after the available ones |
 | `/releases/rose-gold/` | Release page template (cover, formats, tracklist, credits, streaming links) |
 | `/videos/` | Featured video plus a grid of videos |
 | `/dwmg/` | DWMG label page: intro, facts, releases, artists, story, contact |
