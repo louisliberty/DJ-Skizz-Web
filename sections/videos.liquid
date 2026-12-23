@@ -22,28 +22,18 @@
     {%- if section.settings.feature_first and section.blocks.size > 0 -%}
       {%- assign start = 1 -%}
       {%- assign f = section.blocks.first -%}
-      <a class="vid feat" href="{{ f.settings.url | default: '#' }}" {{ f.shopify_attributes }}>
-        <span class="vid-i">
-          {% render 'img', image: f.settings.image, asset: f.settings.asset, alt: f.settings.title, width: 1200, sizes: '(max-width: 900px) 90vw, 800px' %}
-          <span class="vid-p" aria-hidden="true">{% render 'icon', name: 'play', size: 20 %}</span>
-        </span>
-        <span class="feat-txt"><span class="m lbl">{{ 'videos.latest' | t }}</span><span class="d feat-h">{{ f.settings.title }}</span><span class="rel-a">{{ f.settings.subtitle }}</span></span>
-      </a>
+      <div class="vid feat" {{ f.shopify_attributes }}>
+        {% render 'video-thumb', block: f, width: 1200, sizes: '(max-width: 900px) 90vw, 800px', eager: true %}
+        <div class="feat-txt"><span class="m lbl">{{ 'videos.latest' | t }}</span><span class="d feat-h">{{ f.settings.title }}</span><span class="rel-a">{{ f.settings.subtitle }}</span></div>
+      </div>
     {%- endif -%}
     <div class="vids">
       {%- for block in section.blocks offset: start limit: limit -%}
-        <a class="vid" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
-          <span class="vid-i">
-            {%- if block.settings.image != blank or block.settings.asset != blank -%}
-              {% render 'img', image: block.settings.image, asset: block.settings.asset, alt: block.settings.title, width: 900, sizes: '(max-width: 900px) 90vw, 400px' %}
-            {%- else -%}
-              <span class="d vid-t">{{ block.settings.title | split: ' ft.' | first }}</span>
-            {%- endif -%}
-            <span class="vid-p" aria-hidden="true">{% render 'icon', name: 'play' %}</span>
-          </span>
+        <div class="vid" {{ block.shopify_attributes }}>
+          {% render 'video-thumb', block: block, width: 900, sizes: '(max-width: 900px) 90vw, 400px' %}
           <span class="rel-t">{{ block.settings.title }}</span>
           <span class="rel-a">{{ block.settings.subtitle }}</span>
-        </a>
+        </div>
       {%- endfor -%}
     </div>
     {%- if section.settings.button_label != blank -%}<a class="btn btn-s more" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
@@ -72,8 +62,8 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Video title" },
         { "type": "text", "id": "subtitle", "label": "Artist · release" },
-        { "type": "url", "id": "url", "label": "YouTube link" },
-        { "type": "image_picker", "id": "image", "label": "Thumbnail" },
+        { "type": "video_url", "id": "url", "label": "YouTube link", "accept": ["youtube"], "info": "Paste the video link. The thumbnail comes from YouTube unless you upload one below." },
+        { "type": "image_picker", "id": "image", "label": "Custom thumbnail (optional)" },
         { "type": "text", "id": "asset", "label": "Bundled thumbnail file", "info": "Theme file used until a thumbnail is uploaded. Leave as is." }
       ]
     }

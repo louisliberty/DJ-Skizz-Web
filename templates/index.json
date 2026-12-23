@@ -418,25 +418,25 @@
         "v1": {
           "type": "video",
           "settings": {
-            "title": "Oro Rosa",
-            "subtitle": "CRIMEAPPLE & DJ Skizz · Rose Gold",
-            "asset": "video-oro-rosa.jpg"
+            "title": "Permanent Ink ft. Mick Jenkins & Marlon Craft",
+            "subtitle": "DJ Skizz · Permanent Ink b/w Wild Style",
+            "url": "https://www.youtube.com/watch?v=S7cAWeGbUtI"
           }
         },
         "v2": {
           "type": "video",
           "settings": {
-            "title": "Wild Cats ft. Milano Constantine & Nem$",
-            "subtitle": "DJ Skizz · High-Powered",
-            "asset": "video-wild-cats.jpg"
+            "title": "The Plot ft. Silent Snipers",
+            "subtitle": "The Musalini x DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=OK4nW5Zbcs8"
           }
         },
         "v3": {
           "type": "video",
           "settings": {
-            "title": "In Flight b/w The Count of Monte Cristo",
-            "subtitle": "CRIMEAPPLE & DJ Skizz",
-            "asset": "video-in-flight.jpg"
+            "title": "Big Leagues ft. YL",
+            "subtitle": "The Musalini x DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=Ix9JYY84AIo"
           }
         }
       },

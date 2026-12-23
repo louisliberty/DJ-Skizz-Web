@@ -1,0 +1,28 @@
+{%- comment -%}
+  Video thumbnail that plays the YouTube video in place when clicked (theme.js).
+  Thumbnail: uploaded image > bundled asset > YouTube's own thumbnail > title tile.
+  Params: block, width, sizes, eager (bool)
+{%- endcomment -%}
+{%- liquid
+  assign v = block.settings.url
+  assign yt = ''
+  if v.type == 'youtube'
+    assign yt = v.id
+  endif
+  assign load = 'lazy'
+  assign lz = true
+  if eager
+    assign load = 'eager'
+    assign lz = false
+  endif
+-%}
+<a class="vid-i" href="{{ v | default: '#' }}"{% if yt != '' %} data-yt="{{ yt }}"{% endif %} aria-label="{{ 'videos.play' | t: title: block.settings.title | escape }}">
+  {%- if block.settings.image != blank or block.settings.asset != blank -%}
+    {% render 'img', image: block.settings.image, asset: block.settings.asset, alt: '', width: width, sizes: sizes, lazy: lz %}
+  {%- elsif yt != '' -%}
+    <img src="https://i.ytimg.com/vi/{{ yt }}/maxresdefault.jpg" alt="" width="1280" height="720" loading="{{ load }}" data-yt-thumb>
+  {%- else -%}
+    <span class="d vid-t">{{ block.settings.title | split: ' ft.' | first }}</span>
+  {%- endif -%}
+  <span class="vid-p" aria-hidden="true">{% if eager %}{% render 'icon', name: 'play', size: 20 %}{% else %}{% render 'icon', name: 'play' %}{% endif %}</span>
+</a>

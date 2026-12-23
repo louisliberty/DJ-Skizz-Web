@@ -6,73 +6,107 @@
         "v1": {
           "type": "video",
           "settings": {
-            "title": "Oro Rosa",
-            "subtitle": "CRIMEAPPLE & DJ Skizz · Rose Gold",
-            "asset": "video-oro-rosa.jpg"
+            "title": "Permanent Ink ft. Mick Jenkins & Marlon Craft",
+            "subtitle": "DJ Skizz · Permanent Ink b/w Wild Style",
+            "url": "https://www.youtube.com/watch?v=S7cAWeGbUtI"
           }
         },
         "v2": {
           "type": "video",
           "settings": {
-            "title": "Wild Cats ft. Milano Constantine & Nem$",
-            "subtitle": "DJ Skizz · High-Powered",
-            "asset": "video-wild-cats.jpg"
+            "title": "The Plot ft. Silent Snipers",
+            "subtitle": "The Musalini x DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=OK4nW5Zbcs8"
           }
         },
         "v3": {
           "type": "video",
           "settings": {
-            "title": "In Flight b/w The Count of Monte Cristo",
-            "subtitle": "CRIMEAPPLE & DJ Skizz",
-            "asset": "video-in-flight.jpg"
+            "title": "Big Leagues ft. YL",
+            "subtitle": "The Musalini x DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=Ix9JYY84AIo"
           }
         },
         "v4": {
           "type": "video",
           "settings": {
-            "title": "Big Leagues ft. YL",
-            "subtitle": "The Musalini & DJ Skizz · The Pierre Hotel",
-            "asset": "the-pierre-hotel.jpg"
+            "title": "In Flight b/w The Count of Monte Cristo",
+            "subtitle": "CRIMEAPPLE & DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=JFMNkWfz7Ms",
+            "asset": "video-in-flight.jpg"
           }
         },
         "v5": {
           "type": "video",
           "settings": {
-            "title": "Keith Sweat Murda Muzik ft. Conway",
-            "subtitle": "Big Twins & DJ Skizz · Billy Ocean",
-            "asset": ""
+            "title": "Smoke ft. Lil Fame (M.O.P.)",
+            "subtitle": "YL & Starker x DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=htHzlgYrjk0"
           }
         },
         "v6": {
           "type": "video",
           "settings": {
-            "title": "Triboro Thoro ft. Hannibal Stax, Big Noyd & Panchi",
-            "subtitle": "DJ Skizz",
-            "asset": ""
+            "title": "Wild Cats ft. Milano Constantine & Nems",
+            "subtitle": "DJ Skizz · High-Powered",
+            "url": "https://www.youtube.com/watch?v=-08NerH6Gjw",
+            "asset": "video-wild-cats.jpg"
           }
         },
         "v7": {
           "type": "video",
           "settings": {
-            "title": "Hot Breath ft. Your Old Droog, Sean Price, Fame & Milano Constantine",
-            "subtitle": "DJ Skizz",
-            "asset": ""
+            "title": "Wild! ft. Chinky",
+            "subtitle": "Big Twins & DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=14CwiNbZyV0"
           }
         },
         "v8": {
           "type": "video",
           "settings": {
-            "title": "Bosses ft. Roc Marciano & Conway",
-            "subtitle": "Skizz · Cruise Control",
-            "asset": ""
+            "title": "Keith Sweat Murda Muzik ft. Conway the Machine",
+            "subtitle": "Big Twins & DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=3Clad5w-IY0"
           }
         },
         "v9": {
           "type": "video",
           "settings": {
-            "title": "Smoke (full album)",
-            "subtitle": "YL & Starker & DJ Skizz",
-            "asset": "smoke.jpg"
+            "title": "38 Snub Nose (Adrian Younge Freestyle)",
+            "subtitle": "Milano Constantine",
+            "url": "https://www.youtube.com/watch?v=YzCjr2LVV78"
+          }
+        },
+        "v10": {
+          "type": "video",
+          "settings": {
+            "title": "Metal Bars ft. Masta Ace & Nature",
+            "subtitle": "DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=qQre-6SvRec"
+          }
+        },
+        "v11": {
+          "type": "video",
+          "settings": {
+            "title": "Day in the Life ft. Reks, Maffew Ragazino, Rasheed Chappell & Liza Colby",
+            "subtitle": "DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=malo7b7OfT4"
+          }
+        },
+        "v12": {
+          "type": "video",
+          "settings": {
+            "title": "Vio-Lence ft. Lil' Fame (M.O.P.) & ILL BILL",
+            "subtitle": "DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=hYHHbdgIqmQ"
+          }
+        },
+        "v13": {
+          "type": "video",
+          "settings": {
+            "title": "Triboro Thoro ft. H. Stax, Big Noyd & Panchi",
+            "subtitle": "DJ Skizz",
+            "url": "https://www.youtube.com/watch?v=VE4zYjIzHkM"
           }
         }
       },
@@ -85,7 +119,11 @@
         "v6",
         "v7",
         "v8",
-        "v9"
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13"
       ],
       "settings": {
         "heading": "Videos",

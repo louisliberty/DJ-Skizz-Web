@@ -71,7 +71,8 @@
     "kind_inst": "Instrumentals"
   },
   "videos": {
-    "latest": "Latest video"
+    "latest": "Latest video",
+    "play": "Play {{ title }}"
   },
   "release": {
     "released": "Released",
