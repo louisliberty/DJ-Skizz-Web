@@ -118,6 +118,7 @@
     vm.setAttribute('role', 'dialog');
     vm.setAttribute('aria-modal', 'true');
     vm.setAttribute('aria-label', title);
+    vm.tabIndex = -1;
     vm.innerHTML =
       '<div class="vmodal-in">' +
         '<button type="button" class="vmodal-x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
@@ -158,4 +159,13 @@
     openVideo(a);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vm) closeVideo(); });
+  // A click in the YouTube player moves keyboard focus into it, and then Esc never
+  // reaches the page. Take focus back right away (clicks in the player still work).
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (vm && !document.fullscreenElement && document.activeElement && document.activeElement.tagName === 'IFRAME') {
+        vm.focus({ preventScroll: true });
+      }
+    }, 0);
+  });
 })();
