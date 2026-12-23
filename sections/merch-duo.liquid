@@ -1,61 +1,22 @@
-{%- assign p1 = section.settings.product_1 -%}
-{%- assign p2 = section.settings.product_2 -%}
+{%- assign kit = section.settings.product -%}
+{%- assign stats = section.settings.stats | newline_to_br | split: '<br />' -%}
+{%- assign total = 0 -%}
+{%- for line in stats -%}
+  {%- assign n = line | strip | split: ' ' | first | plus: 0 -%}
+  {%- assign total = total | plus: n -%}
+{%- endfor -%}
 <section class="wrap merch-sec">
-  <div class="duo">
-    <div class="hoodie">
-      <div class="hoodie-img">
-        {%- if p1.featured_media -%}
-          {{ p1.featured_media | image_url: width: 600 | image_tag: alt: p1.title, loading: 'lazy' }}
-        {%- else -%}
-          <img src="{{ 'wet-dirt-hoodie.jpg' | asset_url }}" alt="{{ section.settings.heading_1 | escape }}" loading="lazy" width="600" height="600">
-        {%- endif -%}
-      </div>
-      <div class="hoodie-txt">
-        <p class="m lbl-dk">{{ section.settings.label_1 }}</p>
-        <h3 class="d h3">{{ p1.title | default: section.settings.heading_1 }}</h3>
-        <p>{{ section.settings.text_1 }}</p>
-        <div class="buy">
-          {%- if p1 != blank -%}
-            <span class="d price">{{ p1.price | money_without_trailing_zeros }}</span>
-            {%- if p1.available -%}
-              {%- if p1.has_only_default_variant -%}
-                <button type="button" class="btn btn-p" data-add="{{ p1.selected_or_first_available_variant.id }}">{{ 'products.add' | t }}</button>
-              {%- else -%}
-                <a class="btn btn-p" href="{{ p1.url }}">{{ 'products.choose' | t }}</a>
-              {%- endif -%}
-            {%- else -%}
-              <button type="button" class="btn btn-p" disabled>{{ 'products.sold_out' | t }}</button>
-            {%- endif -%}
-          {%- else -%}
-            <span class="muted small">{{ 'products.pick_in_editor' | t }}</span>
-          {%- endif -%}
-        </div>
-      </div>
-    </div>
-    <div class="kit">
-      <div>
-        <p class="m lbl">{{ section.settings.label_2 }}</p>
-        <h3 class="d h3">{{ p2.title | default: section.settings.heading_2 }}</h3>
-        <p class="muted2">{{ section.settings.text_2 }}</p>
-      </div>
-      {%- assign stats = section.settings.stats | newline_to_br | split: '<br />' -%}
-      {%- if section.settings.stats != blank -%}
-        <dl class="stats">
-          {%- for line in stats -%}
-            {%- assign l = line | strip -%}
-            {%- if l != blank -%}
-              {%- assign num = l | split: ' ' | first -%}
-              {%- assign lab = l | remove_first: num | strip -%}
-              <div><dt class="m">{{ lab }}</dt><dd class="d">{{ num }}</dd></div>
-            {%- endif -%}
-          {%- endfor -%}
-        </dl>
-      {%- endif -%}
+  <div class="kit" id="drum-kit">
+    <div class="kit-txt">
+      {%- if section.settings.label != blank -%}<p class="m kit-badge">{{ section.settings.label }}</p>{%- endif -%}
+      <h3 class="d kit-h">{{ kit.title | default: section.settings.heading }}</h3>
+      <p class="m kit-sub">{{ 'products.drum_kit' | t }}{% if total > 0 %} · {{ 'products.sounds' | t: count: total }}{% endif %}</p>
+      <p class="muted2">{{ section.settings.text }}</p>
       <div class="buy">
-        {%- if p2 != blank -%}
-          <span class="d price">{{ p2.price | money_without_trailing_zeros }}</span>
-          {%- if p2.available -%}
-            <button type="button" class="btn btn-p" data-add="{{ p2.selected_or_first_available_variant.id }}">{{ section.settings.button_2 }}</button>
+        {%- if kit != blank -%}
+          <span class="d price">{{ kit.price | money_without_trailing_zeros }}</span>
+          {%- if kit.available -%}
+            <button type="button" class="btn btn-p" data-add="{{ kit.selected_or_first_available_variant.id }}">{{ section.settings.button }}</button>
           {%- else -%}
             <button type="button" class="btn btn-p" disabled>{{ 'products.sold_out' | t }}</button>
           {%- endif -%}
@@ -64,26 +25,32 @@
         {%- endif -%}
       </div>
     </div>
+    {%- if section.settings.stats != blank -%}
+      <dl class="pads" aria-label="{{ 'products.kit_contents' | t }}">
+        {%- for line in stats -%}
+          {%- assign l = line | strip -%}
+          {%- if l != blank -%}
+            {%- assign num = l | split: ' ' | first -%}
+            {%- assign lab = l | remove_first: num | strip -%}
+            <div class="pad"><dt class="m">{{ lab }}</dt><dd class="d">{{ num }}</dd></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Merch + drum kit",
+  "name": "Drum kit",
   "settings": [
-    { "type": "header", "content": "Left: merch" },
-    { "type": "product", "id": "product_1", "label": "Product" },
-    { "type": "text", "id": "label_1", "label": "Small label", "default": "Limited merch" },
-    { "type": "text", "id": "heading_1", "label": "Heading (if no product)", "default": "Wet Dirt Champion hoodie" },
-    { "type": "textarea", "id": "text_1", "label": "Text", "default": "Made for the CRIMEAPPLE x DJ Skizz single “Wet Dirt.”" },
-    { "type": "header", "content": "Right: drum kit" },
-    { "type": "product", "id": "product_2", "label": "Product" },
-    { "type": "text", "id": "label_2", "label": "Small label", "default": "For producers · Official drum kit" },
-    { "type": "text", "id": "heading_2", "label": "Heading (if no product)", "default": "Heavy Artillery Vol. 1" },
-    { "type": "textarea", "id": "text_2", "label": "Text", "default": "DJ Skizz’s sounds plus 109 vocal one-shots and phrases from Lil’ Fame of M.O.P., the voice J Dilla, Madlib and DJ Premier have sampled." },
-    { "type": "textarea", "id": "stats", "label": "Stats", "info": "One per line: number then label, e.g. 96 Snares", "default": "109 Fame vocals\n96 Snares\n69 Hi-hats\n40 Kicks\n32 War sound FX\n31 Percussion\n24 Drum breaks\n24 Toms + bass" },
-    { "type": "text", "id": "button_2", "label": "Button label", "default": "Buy the kit" }
+    { "type": "product", "id": "product", "label": "Drum kit product" },
+    { "type": "text", "id": "label", "label": "Badge", "default": "Official drum kit for producers" },
+    { "type": "text", "id": "heading", "label": "Heading (if no product)", "default": "Heavy Artillery Vol. 1" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "DJ Skizz’s sounds plus 109 vocal one-shots and phrases from Lil’ Fame of M.O.P., the voice J Dilla, Madlib and DJ Premier have sampled." },
+    { "type": "textarea", "id": "stats", "label": "Kit contents (drum pads)", "info": "One per line: number then label, e.g. 96 Snares. The numbers are added up for the \"sounds\" total.", "default": "109 Fame vocals\n96 Snares\n69 Hi-hats\n40 Kicks\n32 War sound FX\n31 Percussion\n24 Drum breaks\n24 Toms + bass" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Buy the kit" }
   ],
-  "presets": [{ "name": "Merch + drum kit" }]
+  "presets": [{ "name": "Drum kit" }]
 }
 {% endschema %}

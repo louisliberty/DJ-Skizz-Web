@@ -38,7 +38,13 @@
     "pick_in_editor": "Pick a product for this block in the theme editor.",
     "placeholder": "Your product",
     "store": "Store",
-    "format": "Format"
+    "format": "Format",
+    "drum_kit": "Drum kit",
+    "sounds": {
+      "one": "{{ count }} sound",
+      "other": "{{ count }} sounds"
+    },
+    "kit_contents": "What’s in the kit"
   },
   "newsletter": {
     "label": "Newsletter",

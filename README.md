@@ -10,7 +10,7 @@ This is the `shopify-theme` branch: the production version of the DJ Skizz site,
 
 | Page | Template | How to edit |
 |---|---|---|
-| Home | `index.json` | Theme editor: hero, credits strip, discography, credits, store, merch + drum kit, videos, about |
+| Home | `index.json` | Theme editor: hero, credits strip, discography, credits, store, drum kit, videos, about |
 | Discography | `page.discography.json` | Theme editor: one block per release |
 | Production credits | `page.credits.json` | Theme editor: one block per credit |
 | Videos | `page.videos.json` | Theme editor: one block per video (YouTube link and thumbnail) |
@@ -79,7 +79,7 @@ Fill these in on each product page in the admin. Any field left empty is simply 
 Set these once:
 
 - **Hero:** pick the "Latest release" product, for example Chopped Cheese.
-- **Merch + drum kit:** pick the hoodie and Heavy Artillery products.
+- **Drum kit:** pick the Heavy Artillery product. The kit contents (one per line, e.g. `96 Snares`) show as drum pads, and the numbers are added up for the "sounds" total.
 - **Store products:** pick a collection, or leave it empty to show everything.
 - **Footer:** add Instagram, YouTube and Spotify links.
 - **Videos:** paste each YouTube link and upload thumbnails.
