@@ -7,6 +7,18 @@
 {%- endfor -%}
 <section class="wrap merch-sec">
   <div class="kit" id="drum-kit">
+    <div class="kit-art">
+      {%- capture art_alt -%}{{ kit.title | default: section.settings.heading }} – {{ 'products.drum_kit' | t }}{%- endcapture -%}
+      {%- if kit != blank -%}<a href="{{ kit.url }}">{%- endif -%}
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: art_alt, loading: 'lazy', sizes: '(max-width: 900px) 90vw, 480px', widths: '400, 600, 800, 1200' }}
+      {%- elsif kit.featured_media != blank -%}
+        {{ kit.featured_media | image_url: width: 1200 | image_tag: alt: art_alt, loading: 'lazy', sizes: '(max-width: 900px) 90vw, 480px', widths: '400, 600, 800, 1200' }}
+      {%- else -%}
+        <img src="{{ 'heavy-artillery-vol-1.jpg' | asset_url }}" alt="{{ art_alt | escape }}" width="600" height="600" loading="lazy">
+      {%- endif -%}
+      {%- if kit != blank -%}</a>{%- endif -%}
+    </div>
     <div class="kit-txt">
       {%- if section.settings.label != blank -%}<p class="m kit-badge">{{ section.settings.label }}</p>{%- endif -%}
       <h3 class="d kit-h">{{ kit.title | default: section.settings.heading }}</h3>
@@ -45,6 +57,7 @@
   "name": "Drum kit",
   "settings": [
     { "type": "product", "id": "product", "label": "Drum kit product" },
+    { "type": "image_picker", "id": "image", "label": "Artwork", "info": "Optional. If empty, the product's main image is used, then the built-in Heavy Artillery cover." },
     { "type": "text", "id": "label", "label": "Badge", "default": "Official drum kit for producers" },
     { "type": "text", "id": "heading", "label": "Heading (if no product)", "default": "Heavy Artillery Vol. 1" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "DJ Skizz’s sounds plus 109 vocal one-shots and phrases from Lil’ Fame of M.O.P., the voice J Dilla, Madlib and DJ Premier have sampled." },
