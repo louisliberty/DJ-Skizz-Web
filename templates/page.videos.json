@@ -129,7 +129,8 @@
         "heading": "Videos",
         "feature_first": true,
         "page_top": true,
-        "channel_label": "Subscribe on YouTube"
+        "channel_label": "Subscribe on YouTube",
+        "channel_link": "https://www.youtube.com/@DjSkizz?sub_confirmation=1"
       }
     }
   },

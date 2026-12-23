@@ -449,7 +449,9 @@
         "eyebrow": "Videos",
         "heading": "Watch",
         "button_label": "All videos",
-        "button_link": "/pages/videos"
+        "button_link": "/pages/videos",
+        "channel_label": "Subscribe on YouTube",
+        "channel_link": "https://www.youtube.com/@DjSkizz?sub_confirmation=1"
       }
     },
     "about": {

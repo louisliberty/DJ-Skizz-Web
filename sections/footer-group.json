@@ -18,7 +18,8 @@
         "s1": {
           "type": "link",
           "settings": {
-            "label": "YouTube"
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@DjSkizz"
           }
         },
         "s2": {
