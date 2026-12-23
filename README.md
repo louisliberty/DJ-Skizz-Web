@@ -15,10 +15,14 @@ Static website for DJ Skizz and the Different Worlds Music Group (DWMG) store. P
 | `/credits/` | Production credits table, plus DJ, radio and label credits |
 | `/store/` | DWMG store: vinyl, CDs, the Wet Dirt hoodie and the Heavy Artillery drum kit |
 | `/releases/rose-gold/` | Release page template (cover, formats, tracklist, credits, streaming links) |
+| `/videos/` | Featured video plus a grid of videos |
+| `/dwmg/` | DWMG label page: intro, facts, releases, artists, story, contact |
 | `/about/` | Bio and the DWMG label |
 | `404.html` | Not-found page |
 
 Shared files live in `assets/`: `css/site.css`, `js/site.js` and `img/`.
+
+The DWMG logo is inline SVG (the letters) plus real text ("Different Worlds Music Group"), so the label name is crawlable. It's the same markup as the theme's `snippets/dwmg-logo.liquid`. The name is shown under the letters when the logo is 240px wide or more, and visually hidden (still in the page) when it's smaller.
 
 ## Run it locally
 
