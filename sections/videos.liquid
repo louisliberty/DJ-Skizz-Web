@@ -16,7 +16,7 @@
         {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
         <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
       </div>
-      {%- if section.settings.channel_label != blank -%}<a class="btn btn-s" href="{{ section.settings.channel_link }}">{{ section.settings.channel_label }}</a>{%- endif -%}
+      {%- if section.settings.channel_label != blank -%}<a class="btn btn-p btn-yt" href="{{ section.settings.channel_link }}">{% render 'icon', name: 'youtube' %}{{ section.settings.channel_label }}</a>{%- endif -%}
     </div>
     {%- assign start = 0 -%}
     {%- if section.settings.feature_first and section.blocks.size > 0 -%}

@@ -94,7 +94,6 @@
   });
 
   // videos: YouTube thumbnails (fall back to the standard size if there's no HD one)
-  // and play in place on click, with the privacy-enhanced player
   var hq = function (img) {
     if (img.dataset.ytThumb === 'hq') return;
     img.dataset.ytThumb = 'hq';
@@ -106,22 +105,68 @@
     img.addEventListener('load', check);
     img.addEventListener('error', function () { hq(img); });
   });
+  // videos: open in a large pop-up player (privacy-enhanced YouTube embed)
+  var S = (window.theme && window.theme.strings) || {};
+  var vm = null, vmFrom = null;
+  var closeVideo = function () {
+    if (!vm) return;
+    vm.parentNode.removeChild(vm);
+    vm = null;
+    document.documentElement.classList.remove('vm-open');
+    if (vmFrom) vmFrom.focus();
+  };
+  var openVideo = function (a) {
+    var id = a.getAttribute('data-yt');
+    var card = a.closest('.vid');
+    var tEl = card && (card.querySelector('.feat-h') || card.querySelector('.rel-t'));
+    var sEl = card && card.querySelector('.rel-a');
+    var title = tEl ? tEl.textContent : (a.getAttribute('aria-label') || '');
+    vmFrom = a;
+    vm = document.createElement('div');
+    vm.className = 'vmodal';
+    vm.setAttribute('role', 'dialog');
+    vm.setAttribute('aria-modal', 'true');
+    vm.setAttribute('aria-label', title);
+    vm.innerHTML =
+      '<div class="vmodal-in">' +
+        '<button type="button" class="vmodal-x"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '<div class="vmodal-v"></div>' +
+        '<div class="vmodal-cap"><div><p class="rel-t"></p><p class="rel-a"></p></div>' +
+        '<a class="m vmodal-yt" target="_blank" rel="noopener"></a></div>' +
+      '</div>';
+    var x = vm.querySelector('.vmodal-x');
+    x.setAttribute('aria-label', S.closeVideo || 'Close video');
+    vm.querySelector('.rel-t').textContent = title;
+    vm.querySelector('.rel-a').textContent = sEl ? sEl.textContent : '';
+    var yt = vm.querySelector('.vmodal-yt');
+    yt.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+    yt.textContent = (S.watchOnYoutube || 'Watch on YouTube') + ' \u2197';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+    f.title = title;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    vm.querySelector('.vmodal-v').appendChild(f);
+    vm.addEventListener('click', function (e) { if (e.target === vm || e.target.closest('.vmodal-x')) closeVideo(); });
+    vm.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeVideo(); return; }
+      if (e.key !== 'Tab') return;
+      var first = x, last = yt;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.body.appendChild(vm);
+    document.documentElement.classList.add('vm-open');
+    x.focus();
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.vid-i[data-yt]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    var box = document.createElement('div');
-    box.className = 'vid-i';
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.getAttribute('data-yt')) + '?autoplay=1&rel=0';
-    f.title = a.getAttribute('aria-label') || 'YouTube video';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.allowFullscreen = true;
-    box.appendChild(f);
-    a.parentNode.replaceChild(box, a);
-    f.focus();
+    openVideo(a);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vm) closeVideo(); });
 
   refresh();
 })();

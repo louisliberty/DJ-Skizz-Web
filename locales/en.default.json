@@ -72,7 +72,9 @@
   },
   "videos": {
     "latest": "Latest video",
-    "play": "Play {{ title }}"
+    "play": "Play {{ title }}",
+    "close": "Close video",
+    "watch_on_youtube": "Watch on YouTube"
   },
   "release": {
     "released": "Released",
