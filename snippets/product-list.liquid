@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders product cards with available products first, then sold-out ones.
+  Params: products (array), limit (number, optional), sold_out (bool, default true)
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 1000
+  assign shown = 0
+-%}
+{%- for product in products -%}
+  {%- if product.available and shown < max -%}
+    {%- assign shown = shown | plus: 1 -%}
+    {% render 'product-card', product: product %}
+  {%- endif -%}
+{%- endfor -%}
+{%- unless sold_out == false -%}
+  {%- for product in products -%}
+    {%- unless product.available -%}
+      {%- if shown < max -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {% render 'product-card', product: product %}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endunless -%}

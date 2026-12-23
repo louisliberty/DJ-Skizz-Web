@@ -3,8 +3,11 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "btn1_link": "/pages/discography",
-        "btn2_link": "/collections/all"
+        "btn1_link": "/collections/music",
+        "btn2_link": "/collections/drum-kits",
+        "eyebrow": "Producer · DJ · Brooklyn, NY",
+        "btn1_label": "Shop vinyl & CDs",
+        "btn2_label": "Shop drum kits"
       }
     },
     "pf": {
@@ -257,7 +260,8 @@
         "limit": 12,
         "button_label": "See all 18 releases",
         "button_link": "/pages/discography"
-      }
+      },
+      "disabled": true
     },
     "credits": {
       "type": "credits",
@@ -401,12 +405,18 @@
         "limit": 8,
         "button_label": "Full credits list",
         "button_link": "/pages/credits"
-      }
+      },
+      "disabled": true
     },
     "store": {
       "type": "store-collection",
       "settings": {
-        "limit": 9
+        "heading": "New & available",
+        "limit": 8,
+        "show_sold_out": true,
+        "button_label": "Shop all",
+        "anchor": "shop",
+        "close_to_top": true
       }
     },
     "merch": {
@@ -462,24 +472,38 @@
         "text": "<p>A Brooklyn and L.A. based DJ who started digging for records and never stopped. Since his 2013 debut B.Q.E. (The Brooklyn-Queens Experience), Skizz has built beats for some of the most respected names in New York rap, and in 2015 co-founded Different Worlds Music Group with Tarik Thornton.</p>",
         "button_label": "Read more",
         "button_link": "/pages/about"
-      }
+      },
+      "disabled": true
     },
     "shoosh": {
       "type": "promo-strip",
       "settings": {
         "button_link": "https://shooshaudio.com/"
       }
+    },
+    "merch_row": {
+      "type": "store-collection",
+      "settings": {
+        "heading": "Merch",
+        "collection": "merch",
+        "all_if_empty": false,
+        "limit": 4,
+        "show_sold_out": true,
+        "button_label": "All merch",
+        "anchor": "merch"
+      }
     }
   },
   "order": [
     "hero",
-    "pf",
-    "disco",
-    "credits",
-    "shoosh",
     "store",
     "merch",
+    "merch_row",
     "videos",
-    "about"
+    "shoosh",
+    "disco",
+    "credits",
+    "about",
+    "pf"
   ]
 }

@@ -34,7 +34,7 @@
     "sold_out": "Sold out",
     "buy": "Buy",
     "add": "Add to cart",
-    "choose": "Choose a size",
+    "choose": "Choose",
     "pick_in_editor": "Pick a product for this block in the theme editor.",
     "placeholder": "Your product",
     "store": "Store",
@@ -44,7 +44,12 @@
       "one": "{{ count }} sound",
       "other": "{{ count }} sounds"
     },
-    "kit_contents": "What’s in the kit"
+    "kit_contents": "What’s in the kit",
+    "test_pressing": "Test pressing",
+    "from": "From {{ price }}",
+    "add_short": "Add",
+    "add_named": "Add {{ title }} to cart",
+    "pick_collection": "choose a collection in the theme editor (hidden until it has products)."
   },
   "newsletter": {
     "label": "Newsletter",
@@ -85,7 +90,13 @@
   },
   "collections": {
     "empty": "Nothing here yet. Check back soon.",
-    "all": "Collections"
+    "all": "Collections",
+    "shop_all": "All",
+    "music": "Vinyl & CDs",
+    "test_pressings": "Test pressings",
+    "drum_kits": "Drum kits",
+    "merch": "Merch",
+    "categories": "Shop categories"
   },
   "search": {
     "title": "Search",

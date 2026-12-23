@@ -10,13 +10,13 @@ This is the `shopify-theme` branch: the production version of the DJ Skizz site,
 
 | Page | Template | How to edit |
 |---|---|---|
-| Home | `index.json` | Theme editor: hero, credits strip, discography, credits, store, drum kit, videos, about |
+| Home | `index.json` | Theme editor: hero, New & available (product grid), drum kit, merch row, videos, SHOOSH strip. Discography, credits and about sections are switched off on the homepage (still in the editor) |
 | Discography | `page.discography.json` | Theme editor: one block per release |
 | Production credits | `page.credits.json` | Theme editor: one block per credit |
 | Videos | `page.videos.json` | Theme editor: one block per video (YouTube link and thumbnail) |
 | About | `page.about.json` | Theme editor |
 | DWMG (label) | `page.dwmg.json` | Theme editor: intro, facts, releases, artists, story, contact |
-| Store | `collection.json` | Shopify products and collections |
+| Shop pages | `collection.json` | Shopify products and collections, with category chips (All · Vinyl & CDs · Test pressings · Drum kits · Merch) |
 | Release / product | `product.json` | Product details plus metafields (see below) |
 | Cart, search, 404, blog, password, gift card | Standard templates | |
 
@@ -44,18 +44,47 @@ Go to **Online Store → Pages**. Create each page below and pick its template i
 | About | `about` | `page.about` |
 | DWMG | `dwmg` | `page.dwmg` |
 
-### 3. Set up the menu
+### 3. Set up the shop: product types and collections
+
+The site is built around selling. Each product's **Product type** (on the product page in the admin) decides how its card looks and which shop page it lands on:
+
+| Product type | Card look | Example title |
+|---|---|---|
+| `Vinyl` | Cover with a record sliding out (the label shows the cover art) | Rose Gold LP |
+| `Test Pressing` | Cover with a white-label record and a "Test pressing" badge | Rose Gold LP Test Pressing |
+| `CD` | Cover with a shadow | Chopped Cheese CD |
+| `Drum Kit` | Cover with a shadow | Heavy Artillery Vol. 1 |
+| `Merch` | The product photo as is | Wet Dirt Champion Hoodie |
+
+Put the format in the product title (like ALC: "… LP", "… CD", "… 7\""). If a product's main image is already a styled product shot, add the tag `photo` and the card shows the image as is.
+
+Sold-out products stay listed (with a "Sold out" badge) so visitors can see the catalog. Available products always come first. To list an old release as sold out, set its inventory to 0 with "Continue selling when out of stock" off.
+
+Then create these **automated collections** (Products → Collections → Create collection → Automated):
+
+| Collection | Handle | Condition |
+|---|---|---|
+| Vinyl & CDs | `music` | Product type is equal to Vinyl **or** CD **or** Test Pressing |
+| Test pressings | `test-pressings` | Product type is equal to Test Pressing |
+| Drum kits | `drum-kits` | Product type is equal to Drum Kit |
+| Merch | `merch` | Product type is equal to Merch |
+
+The category chips on the shop pages appear automatically for these handles (a chip is hidden while its collection is empty). To use other collections, add **Category link** blocks to the Collection template in the theme editor.
+
+### 4. Set up the menu
 
 Go to **Online Store → Navigation → Main menu** and add these links:
 
-- Discography → `/pages/discography`
-- Credits → `/pages/credits`
-- Store → `/collections/all`
+- Vinyl & CDs → `/collections/music`
+- Drum Kits → `/collections/drum-kits`
+- Merch → `/collections/merch`
 - Videos → `/pages/videos`
-- About → `/pages/about`
 - DWMG → `/pages/dwmg`
+- About → `/pages/about`
 
-### 4. Add product metafields (optional, for release pages)
+Discography and Credits are linked from the footer (Customize → Footer).
+
+### 5. Add product metafields (optional, for release pages)
 
 Go to **Settings → Custom data → Products → Add definition**. Use namespace `custom` for each:
 
@@ -74,13 +103,14 @@ Go to **Settings → Custom data → Products → Add definition**. Use namespac
 
 Fill these in on each product page in the admin. Any field left empty is simply hidden on the site.
 
-### 5. Theme editor (Online Store → Customize)
+### 6. Theme editor (Online Store → Customize)
 
 Set these once:
 
 - **Hero:** pick the "Latest release" product, for example Chopped Cheese.
 - **Drum kit:** pick the Heavy Artillery product. The kit contents (one per line, e.g. `96 Snares`) show as drum pads, and the numbers are added up for the "sounds" total.
-- **Store products:** pick a collection, or leave it empty to show everything.
+- **New & available:** leave the collection empty to show everything (available first, then sold out), or pick one.
+- **Merch row:** uses the `merch` collection and stays hidden until it has products.
 - **Footer:** add Instagram, YouTube and Spotify links.
 - **Videos:** paste each YouTube link and upload thumbnails.
 - **Discography and Videos:** release covers and video thumbnails can be uploaded per block. Until they are, the theme uses the images bundled in `assets/`.
@@ -89,7 +119,7 @@ Set these once:
 
 Skizz can do all of this without code:
 
-- **New release in the store:** Products → Add product, using variants for formats (LP, CD, 7") and filling in the metafields above.
+- **New release in the store:** Products → Add product. Set the product type (see the table above), put the format in the title, and fill in the metafields. A release on LP and CD can be two products (each card gets a quick "Add" button) or one product with variants (the card shows "From $…" and a "Choose" button).
 - **Add it to the discography:** Customize → Discography page → Add block → Release.
 - **New production credit:** Customize → Credits page → Add block → Credit.
 - **New video:** Customize → Videos page → Add block → Video.

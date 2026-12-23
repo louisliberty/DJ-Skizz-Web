@@ -1,34 +1,77 @@
 {%- comment -%}
-  Store card: cover, title, artist, one add-to-cart button per format (variant).
+  Shop card (ALC / Marco Polo style): product art on a light tile, artist,
+  title, price, and a quick "Add" button (or "Choose" when there are several
+  formats). Sold-out items keep their card with a badge so the catalog shows.
+
+  The art follows the product type (set in the Shopify admin):
+  - "Vinyl"          cover with a record sliding out (label = cover art)
+  - "Test Pressing"  cover with a white-label record + "Test pressing" badge
+  - "CD", "Drum Kit" cover with a shadow
+  - anything else    the photo as is (merch)
+  Tag a product "photo" if its main image is already a styled product shot:
+  the image is then shown as is, without the record.
+
   Params: product
 {%- endcomment -%}
 {%- liquid
   assign artist = product.metafields.custom.artist.value | default: product.vendor
+  assign ptype = product.type | downcase
+  assign kind = 'plain'
+  if ptype contains 'test'
+    assign kind = 'test'
+  elsif ptype contains 'vinyl' or ptype contains 'lp' or ptype contains '7"' or ptype contains '12"'
+    assign kind = 'vinyl'
+  elsif ptype contains 'cd' or ptype contains 'cassette' or ptype contains 'kit' or ptype contains 'sample'
+    assign kind = 'cover'
+  endif
+  if product.tags contains 'photo'
+    if kind == 'test'
+      assign kind = 'test-photo'
+    else
+      assign kind = 'plain'
+    endif
+  endif
+  assign img = product.featured_media
+  assign v = product.selected_or_first_available_variant
 -%}
-<article class="prod">
-  <a href="{{ product.url }}" class="cov">
-    {%- if product.featured_media -%}
-      {{ product.featured_media | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 45vw, 220px' }}
+<article class="pc{% unless product.available %} pc-so{% endunless %}">
+  <a class="pc-i" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if kind contains 'test' -%}<span class="m pc-badge">{{ 'products.test_pressing' | t }}</span>{%- endif -%}
+    {%- unless product.available -%}<span class="m so">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+    {%- if img == blank -%}
+      <span class="d pc-ph">{{ product.title }}</span>
+    {%- elsif kind == 'vinyl' or kind == 'test' -%}
+      <span class="rec">
+        <span class="disc">
+          {%- if kind == 'test' -%}
+            <span class="lab lab-w"></span>
+          {%- else -%}
+            <span class="lab" style="background-image:url('{{ img | image_url: width: 200 }}')"></span>
+          {%- endif -%}
+        </span>
+        {{ img | image_url: width: 600 | image_tag: alt: '', class: 'sleeve', loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 40vw, 260px' }}
+      </span>
+    {%- elsif kind == 'cover' -%}
+      {{ img | image_url: width: 600 | image_tag: alt: '', class: 'cdc', loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 35vw, 220px' }}
     {%- else -%}
-      <span class="cov-t d">{{ product.title }}</span>
+      {{ img | image_url: width: 700 | image_tag: alt: '', class: 'pc-photo', loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 900px) 45vw, 300px' }}
     {%- endif -%}
   </a>
-  <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
-  {%- if artist != blank -%}<p class="rel-a">{{ artist }}</p>{%- endif -%}
-  <div class="fmts">
-    {%- for variant in product.variants -%}
-      {%- liquid
-        if product.has_only_default_variant
-          assign label = 'products.buy' | t
-        else
-          assign label = variant.title
-        endif
-      -%}
-      {%- if variant.available -%}
-        <button type="button" class="fmt" data-add="{{ variant.id }}">{{ label }} · {{ variant.price | money_without_trailing_zeros }}</button>
+  {%- if artist != blank -%}<p class="m pc-a">{{ artist }}</p>{%- endif -%}
+  <h3 class="pc-t"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  <div class="pc-b">
+    <span class="pc-p">
+      {%- if product.price_varies -%}{%- assign pmin = product.price_min | money_without_trailing_zeros -%}{{ 'products.from' | t: price: pmin }}{%- else -%}{{ product.price | money_without_trailing_zeros }}{%- endif -%}
+      {%- if product.compare_at_price > product.price -%} <s class="pc-was">{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+    </span>
+    {%- if product.available -%}
+      {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+        <button type="button" class="btn btn-s add" data-add="{{ v.id }}" aria-label="{{ 'products.add_named' | t: title: product.title | escape }}">{{ 'products.add_short' | t }}</button>
       {%- else -%}
-        <button type="button" class="fmt" disabled>{{ label }} · {{ 'products.sold_out' | t }}</button>
+        <a class="btn btn-s add" href="{{ product.url }}">{{ 'products.choose' | t }}</a>
       {%- endif -%}
-    {%- endfor -%}
+    {%- else -%}
+      <span class="m soldtxt">{{ 'products.sold_out' | t }}</span>
+    {%- endif -%}
   </div>
 </article>

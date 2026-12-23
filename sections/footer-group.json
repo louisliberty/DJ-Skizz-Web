@@ -41,9 +41,25 @@
             "label": "SHOOSH",
             "url": "https://shooshaudio.com/"
           }
+        },
+        "d1": {
+          "type": "link",
+          "settings": {
+            "label": "Discography",
+            "url": "/pages/discography"
+          }
+        },
+        "d2": {
+          "type": "link",
+          "settings": {
+            "label": "Credits",
+            "url": "/pages/credits"
+          }
         }
       },
       "block_order": [
+        "d1",
+        "d2",
         "s0",
         "s1",
         "s2",
