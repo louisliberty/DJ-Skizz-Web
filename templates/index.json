@@ -9,7 +9,8 @@
     },
     "pf": {
       "type": "produced-for",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "disco": {
       "type": "discography",

@@ -87,6 +87,8 @@ img.brand-logo{height:28px;width:auto}
 
 /* sections */
 .sec{padding-top:96px}
+/* first section right after the hero sits closer to it */
+.hero + .sec,.shopify-section:has(> .hero) + .shopify-section > .sec{padding-top:24px}
 .pg-top{padding-top:56px}
 .rule-top{border-top:1px solid var(--line);padding-top:56px}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
