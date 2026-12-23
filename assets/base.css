@@ -44,8 +44,19 @@ a{color:var(--cream)}a:hover{color:var(--red2)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:16px}
 .brand-name{font-size:34px;line-height:1;text-decoration:none}
-.brand-logo{height:28px;width:auto}
+img.brand-logo{height:28px;width:auto}
 .vr{width:1px;height:26px;background:#3A3430}
+/* DWMG logo (snippets/dwmg-logo.liquid): SVG letters + the label name as real text.
+   The name is sized from the logo's width, so it always spans the letters. */
+.dwmg-logo{display:inline-block;vertical-align:middle;container-type:inline-size;color:var(--cream);line-height:0;width:260px;max-width:100%}
+.dwmg-mark{display:block;width:100%;height:auto;fill:currentColor}
+.dwmg-tag{display:block;margin:1.5cqi -.12em 0 0;font:600 4.73cqi/1 Rajdhani,'Arial Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.dwmg-logo--mark .dwmg-tag{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+@container (max-width:239px){.dwmg-tag{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}}
+.dwmg-logo.brand-logo{width:108px;height:auto}
+.ftr .dwmg-logo.brand-logo{width:120px}
+.store-logo{width:260px}
+
 .nav{display:flex;gap:26px;flex-wrap:wrap}
 .nav a{text-decoration:none;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
 .nav a:hover,.nav a[aria-current=page]{color:var(--cream)}
@@ -196,7 +207,7 @@ a{color:var(--cream)}a:hover{color:var(--red2)}
 .news-f button{min-height:52px;padding:0 26px;border:none;background:var(--bg);color:var(--cream);font:700 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
 .ftr{border-top:1px solid var(--line);margin-top:96px}
 .ftr-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;padding-top:40px;padding-bottom:16px}
-.ftr .brand-logo{height:30px}
+.ftr img.brand-logo{height:30px}
 .ftr-c{font-size:13px;color:var(--faint);padding-bottom:28px;margin:0 auto}
 
 /* cart drawer */

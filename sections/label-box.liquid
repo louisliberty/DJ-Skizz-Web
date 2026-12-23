@@ -1,6 +1,6 @@
 <section class="wrap sec" id="{{ section.settings.anchor | default: section.id }}">
   <div class="label-box">
-    {%- if section.settings.show_logo -%}<img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="260" height="85" class="label-box-logo">{%- endif -%}
+    {%- if section.settings.show_logo -%}{%- render 'dwmg-logo', class: 'label-box-logo' -%}{%- endif -%}
     <div>
       {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
       <h2 class="d h2s">{{ section.settings.heading }}</h2>

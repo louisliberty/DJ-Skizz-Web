@@ -2,7 +2,7 @@
   {%- if section.settings.logo != blank -%}
     {{ section.settings.logo | image_url: width: 840 | image_tag: alt: section.settings.heading, class: 'label-logo' }}
   {%- else -%}
-    <img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="600" height="196" class="label-logo">
+    {%- render 'dwmg-logo', class: 'label-logo' -%}
   {%- endif -%}
   <div class="label-hero-txt">
     {%- if section.settings.eyebrow != blank -%}<p class="m eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}

@@ -7,11 +7,12 @@
       <a href="{{ routes.root_url }}" class="d brand-name">{{ section.settings.wordmark | default: shop.name }}</a>
       {%- if section.settings.show_label_logo -%}
         <span class="vr" aria-hidden="true"></span>
-        <a href="{{ section.settings.label_link | default: routes.root_url }}" aria-label="{{ 'general.label_name' | t }}">
+        <a href="{{ section.settings.label_link | default: routes.root_url }}" class="brand-label">
           {%- if section.settings.label_logo != blank -%}
-            {{ section.settings.label_logo | image_url: width: 200 | image_tag: alt: '', height: 28, class: 'brand-logo' }}
+            {%- assign label_alt = 'general.label_name' | t -%}
+            {{ section.settings.label_logo | image_url: width: 200 | image_tag: alt: label_alt, height: 28, class: 'brand-logo' }}
           {%- else -%}
-            <img src="{{ 'dwmg-logo.png' | asset_url }}" alt="" width="86" height="28" class="brand-logo">
+            {%- render 'dwmg-logo', class: 'brand-logo', tagline: false -%}
           {%- endif -%}
         </a>
       {%- endif -%}

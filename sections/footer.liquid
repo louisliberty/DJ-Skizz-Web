@@ -2,7 +2,7 @@
   <div class="wrap ftr-in">
     <div class="brand">
       <span class="d brand-name">{{ section.settings.wordmark | default: shop.name }}</span>
-      <img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="92" height="30" class="brand-logo">
+      {%- render 'dwmg-logo', class: 'brand-logo', tagline: false -%}
     </div>
     <nav class="nav" aria-label="{{ 'general.footer_nav' | t }}">
       {%- for link in section.settings.menu.links -%}

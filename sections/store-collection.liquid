@@ -12,7 +12,7 @@
 <section class="wrap sec{% if section.settings.page_top %} pg-top{% endif %}" id="store">
   <div class="{% unless section.settings.page_top %}rule-top {% endunless %}sec-h">
     <div class="store-h">
-      {%- if section.settings.show_logo -%}<img src="{{ 'dwmg-logo.png' | asset_url }}" alt="{{ 'general.label_name' | t }}" width="196" height="64">{%- endif -%}
+      {%- if section.settings.show_logo -%}{%- render 'dwmg-logo', class: 'store-logo' -%}{%- endif -%}
       <div>
         {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
         <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
