@@ -285,6 +285,8 @@ a.vid-i{text-decoration:none;color:inherit}
 .ftr{border-top:1px solid var(--line);margin-top:96px}
 .ftr-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;padding-top:40px;padding-bottom:16px}
 .ftr img.brand-logo{height:30px}
+.ftr-links{display:flex;flex-direction:column;gap:14px}
+.ftr-info a{color:var(--txt2)}
 .ftr-c{font-size:13px;color:var(--faint);padding-bottom:28px;margin:0 auto}
 
 /* cart drawer */
@@ -312,9 +314,10 @@ a.vid-i{text-decoration:none;color:inherit}
   .brand{flex:1}
   .brand-name{font-size:28px}
   .vr,.hdr .brand-logo{display:none}
-  .nav{display:none;order:5;width:100%;flex-direction:column;gap:0;padding:8px 0}
-  .nav.open{display:flex}
-  .nav a{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .hdr .nav{display:none;order:5;width:100%;flex-direction:column;gap:0;padding:8px 0}
+  .hdr .nav.open{display:flex}
+  .hdr .nav a{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .ftr .nav{gap:10px 18px}.ftr .nav a{font-size:13px}.ftr-links{gap:22px}
   .hdr .cart-word{display:none}
   .hero{padding-top:24px;gap:28px}
   .hero{gap:32px}

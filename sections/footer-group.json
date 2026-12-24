@@ -10,35 +10,35 @@
       "type": "footer",
       "blocks": {
         "s0": {
-          "type": "link",
+          "type": "social",
           "settings": {
             "label": "Instagram",
             "url": "https://www.instagram.com/djskizz/"
           }
         },
         "s1": {
-          "type": "link",
+          "type": "social",
           "settings": {
             "label": "YouTube",
             "url": "https://www.youtube.com/@DjSkizz"
           }
         },
         "s2": {
-          "type": "link",
+          "type": "social",
           "settings": {
             "label": "Spotify",
             "url": "https://open.spotify.com/artist/1uD648fAShu4AT1hO43EFf"
           }
         },
         "s3": {
-          "type": "link",
+          "type": "social",
           "settings": {
             "label": "Bandcamp",
             "url": "https://djskizz.bandcamp.com"
           }
         },
         "s4": {
-          "type": "link",
+          "type": "social",
           "settings": {
             "label": "SHOOSH",
             "url": "https://shooshaudio.com/"
@@ -64,17 +64,41 @@
             "label": "Contact",
             "url": "/pages/contact"
           }
+        },
+        "r1": {
+          "type": "link",
+          "settings": {
+            "label": "Returns",
+            "url": "/policies/refund-policy"
+          }
+        },
+        "t1": {
+          "type": "link",
+          "settings": {
+            "label": "Terms",
+            "url": "/policies/terms-of-service"
+          }
+        },
+        "p1": {
+          "type": "link",
+          "settings": {
+            "label": "Privacy",
+            "url": "/policies/privacy-policy"
+          }
         }
       },
       "block_order": [
-        "d1",
-        "d2",
         "s0",
         "s1",
         "s2",
         "s3",
         "s4",
-        "c1"
+        "d1",
+        "d2",
+        "c1",
+        "r1",
+        "t1",
+        "p1"
       ],
       "settings": {}
     }

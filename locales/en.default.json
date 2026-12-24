@@ -10,7 +10,8 @@
     "pagination": "Pagination",
     "home": "Back to home",
     "404_title": "Wrong stop",
-    "404_text": "That page isn’t here. Try the discography or the store."
+    "404_text": "That page isn’t here. Try the discography or the store.",
+    "footer_social": "Social links"
   },
   "cart": {
     "title": "Your cart",

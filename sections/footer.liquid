@@ -4,14 +4,25 @@
       <span class="d brand-name">{{ section.settings.wordmark | default: shop.name }}</span>
       {%- render 'dwmg-logo', class: 'brand-logo', tagline: false -%}
     </div>
-    <nav class="nav" aria-label="{{ 'general.footer_nav' | t }}">
-      {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a>
-      {%- endfor -%}
-      {%- for block in section.blocks -%}
-        <a href="{{ block.settings.url }}"{% if block.settings.url contains '://' %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
-      {%- endfor -%}
-    </nav>
+    <div class="ftr-links">
+      <nav class="nav ftr-social" aria-label="{{ 'general.footer_social' | t }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'social' -%}
+            <a href="{{ block.settings.url }}"{% if block.settings.url contains '://' %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+      <nav class="nav ftr-info" aria-label="{{ 'general.footer_nav' | t }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' -%}
+            <a href="{{ block.settings.url }}"{% if block.settings.url contains '://' %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    </div>
   </div>
   <p class="wrap ftr-c">{{ section.settings.copyright }} · &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
 </footer>
@@ -22,15 +33,23 @@
   "enabled_on": { "groups": ["footer"] },
   "settings": [
     { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "DJ Skizz" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. Policy and contact links." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Optional. Its links are added to the bottom row." },
     { "type": "text", "id": "copyright", "label": "Line before copyright", "default": "Brooklyn, NY · Different Worlds Music Group" }
   ],
   "blocks": [
     {
-      "type": "link",
-      "name": "Social or extra link",
+      "type": "social",
+      "name": "Social link (top row)",
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "default": "Instagram" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Info link (bottom row)",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Contact" },
         { "type": "url", "id": "url", "label": "Link" }
       ]
     }
