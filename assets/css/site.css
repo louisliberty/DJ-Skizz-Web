@@ -265,8 +265,7 @@ a.vid-i{text-decoration:none;color:inherit}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;font-size:12px}
 .links a{padding:10px 14px;border:1px solid var(--line2);text-decoration:none}
 .trks{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
-.trk{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0 16px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--cream);font:500 16px Inter,sans-serif;cursor:pointer;text-align:left}
-.trk[aria-pressed=true]{background:#241612;color:var(--red2)}
+.trk{display:flex;align-items:center;gap:16px;width:100%;min-height:40px;padding:0 16px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--cream);font:500 15px Inter,sans-serif;cursor:default;text-align:left}
 .trk-dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--bg);display:flex;align-items:center;justify-content:center}
 .trk[aria-pressed=true] .trk-dot{background:var(--red)}
 .trk-n{font-size:12px;color:var(--muted);min-width:24px}

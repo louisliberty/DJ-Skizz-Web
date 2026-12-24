@@ -116,19 +116,6 @@
   });
   render();
 
-  // tracklist play state (wire real audio previews here)
-  var np = $('[data-np]');
-  $$('.trk').forEach(function (t) {
-    t.addEventListener('click', function () {
-      var on = t.getAttribute('aria-pressed') !== 'true';
-      $$('.trk').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (np) { np.hidden = !on; $('[data-np-name]').textContent = t.getAttribute('data-track') + ' · CRIMEAPPLE & DJ Skizz'; }
-    });
-  });
-  var npb = $('[data-np-buy]');
-  if (npb) npb.addEventListener('click', function () { var b = $('[data-add-fmt]'); if (b) b.click(); });
-
   // release page: the chosen format decides the button (add to cart, or buy on Bandcamp)
   $$('[data-formats]').forEach(function (fs) {
     var box = fs.parentNode, cartBtn = $('[data-buy-cart]', box), dig = $('[data-buy-digital]', box), note = $('[data-buy-note]', box);
