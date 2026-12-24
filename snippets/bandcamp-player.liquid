@@ -22,10 +22,10 @@
       assign tl = 'true'
     endif
   -%}
-  <div class="listen">
+  <div class="listen" id="listen">
     <p class="m lbl">{{ 'release.listen' | t }}</p>
     <h2 class="d h2">{% if kind == 'Single' %}{{ 'release.play_single' | t }}{% else %}{{ 'release.play_album' | t }}{% endif %}</h2>
     <iframe class="bc-player" style="height:{{ h }}px" loading="lazy" title="{{ release.title.value | escape }} – Bandcamp player"
-      src="https://bandcamp.com/EmbeddedPlayer/{{ emb }}/size=large/bgcol=333333/linkcol=ff6a50/tracklist={{ tl }}/artwork=small/transparent=true/" seamless></iframe>
+      src="https://bandcamp.com/EmbeddedPlayer/{{ emb }}/size=large/bgcol=ffffff/linkcol=151311/tracklist={{ tl }}/artwork=small/transparent=true/" seamless></iframe>
   </div>
 {%- endif -%}

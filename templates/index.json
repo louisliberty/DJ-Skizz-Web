@@ -8,7 +8,8 @@
         "eyebrow": "Producer · DJ · Brooklyn, NY",
         "btn1_label": "Shop music",
         "btn2_label": "Shop drum kits"
-      }
+      },
+      "disabled": true
     },
     "pf": {
       "type": "produced-for",
@@ -417,11 +418,13 @@
         "button_label": "Shop all",
         "anchor": "shop",
         "close_to_top": true
-      }
+      },
+      "disabled": true
     },
     "merch": {
       "type": "merch-duo",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "videos": {
       "type": "videos",
@@ -463,7 +466,8 @@
         "button_link": "/pages/videos",
         "channel_label": "Subscribe on YouTube",
         "channel_link": "https://www.youtube.com/@DjSkizz?sub_confirmation=1"
-      }
+      },
+      "disabled": true
     },
     "about": {
       "type": "image-text",
@@ -491,15 +495,112 @@
         "show_sold_out": true,
         "button_label": "All merch",
         "anchor": "merch"
+      },
+      "disabled": true
+    },
+    "latest": {
+      "type": "home-release",
+      "settings": {
+        "product": "chopped-cheese",
+        "title": "Chopped Cheese",
+        "artist": "DJ Skizz",
+        "meta": "EP · 8 tracks · 2026",
+        "digital_row": "Digital EP | $20",
+        "button_link": "/products/chopped-cheese"
       }
+    },
+    "catalog": {
+      "type": "home-catalog",
+      "blocks": {
+        "b1": {
+          "type": "release",
+          "settings": {
+            "product": "rose-gold",
+            "asset": "rose-gold.jpg",
+            "title": "Rose Gold",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "2025",
+            "link": "/products/rose-gold",
+            "price_line": "Digital $20 · vinyl sold out"
+          }
+        },
+        "b2": {
+          "type": "release",
+          "settings": {
+            "product": "breakfast-in-hradec",
+            "asset": "breakfast-in-hradec.jpg",
+            "title": "Breakfast in Hradec",
+            "artist": "CRIMEAPPLE x DJ Skizz",
+            "year": "2022",
+            "link": "/products/breakfast-in-hradec"
+          }
+        },
+        "b3": {
+          "type": "release",
+          "settings": {
+            "product": "the-pierre-hotel",
+            "asset": "the-pierre-hotel.jpg",
+            "title": "The Pierre Hotel",
+            "artist": "The Musalini x DJ Skizz",
+            "year": "2025",
+            "link": "/products/the-pierre-hotel"
+          }
+        },
+        "b4": {
+          "type": "release",
+          "settings": {
+            "product": "high-powered",
+            "asset": "high-powered.jpg",
+            "title": "High-Powered",
+            "artist": "DJ Skizz",
+            "year": "2018",
+            "link": "/products/high-powered"
+          }
+        },
+        "b5": {
+          "type": "release",
+          "settings": {
+            "product": "permanent-ink-wild-style",
+            "asset": "permanent-ink.jpg",
+            "title": "Permanent Ink b/w Wild Style",
+            "artist": "DJ Skizz",
+            "year": "2025",
+            "link": "/products/permanent-ink-wild-style"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "link_label": "All 18 releases"
+      }
+    },
+    "kits": {
+      "type": "home-kits",
+      "settings": {
+        "limit": 2
+      }
+    },
+    "about_strip": {
+      "type": "home-about",
+      "settings": {}
     }
   },
   "order": [
+    "latest",
+    "catalog",
+    "kits",
+    "about_strip",
+    "shoosh",
     "hero",
     "store",
     "merch",
     "merch_row",
-    "shoosh",
     "videos",
     "disco",
     "credits",

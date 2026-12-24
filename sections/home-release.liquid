@@ -1,0 +1,89 @@
+{%- comment -%}
+  Homepage [01] Latest release: big cover left; title, artist, meta line, featuring line,
+  a price row per available format (+ the digital price from the Release entry) and two buttons.
+  Pick the product (the album with its format variants) and, optionally, its Release entry.
+  Empty fields fall back to the settings below, so the section works before products exist.
+{%- endcomment -%}
+{%- liquid
+  assign p = section.settings.product
+  assign rel = section.settings.release
+  assign title = section.settings.title
+  if title == blank
+    assign title = p.title | default: rel.title.value
+  endif
+  assign artist = section.settings.artist
+  if artist == blank and p != blank
+    assign artist = p.metafields.custom.artist.value | default: p.vendor
+  endif
+  assign url = p.url | default: section.settings.button_link
+  assign meta = section.settings.meta
+  if meta == blank and rel != blank
+    assign meta = rel.kind.value
+    if rel.track_count != blank
+      assign meta = meta | append: ' · ' | append: rel.track_count.value | append: ' tracks'
+    endif
+    if rel.release_date != blank
+      assign meta = meta | append: ' · ' | append: rel.release_date.value | date: '%Y'
+    endif
+  endif
+-%}
+<section class="wrap lr">
+  <a class="lr-cov" href="{{ url }}">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: alt: title, loading: 'eager', widths: '600, 900, 1200', sizes: '(max-width: 900px) 92vw, 640px' }}
+    {%- elsif p.featured_media != blank -%}
+      {{ p.featured_media | image_url: width: 1200 | image_tag: alt: title, loading: 'eager', widths: '600, 900, 1200', sizes: '(max-width: 900px) 92vw, 640px' }}
+    {%- else -%}
+      <img src="{{ section.settings.asset | asset_url }}" alt="{{ title | escape }}" width="900" height="900">
+    {%- endif -%}
+  </a>
+  <div class="lr-t">
+    <p class="m idx">[01] / {{ 'home.latest' | t }}</p>
+    <h1 class="d lr-h">{{ title | escape | replace: ' ', '<br>' }}</h1>
+    {%- if artist != blank -%}<p class="lr-a">{{ artist }}</p>{%- endif -%}
+    {%- if meta != blank -%}<p class="m lr-meta">{{ meta }}</p>{%- endif -%}
+    {%- if section.settings.featuring != blank -%}<p class="lr-ft">{{ section.settings.featuring }}</p>{%- endif -%}
+    <div class="lr-fmts">
+      {%- if p != blank -%}
+        {%- for v in p.variants -%}
+          {%- if v.available -%}<div><span>{% if p.has_only_default_variant %}{{ p.metafields.custom.format_label.value | default: p.type }}{% else %}{{ v.title }}{% endif %}</span><span>{{ v.price | money_without_trailing_zeros }}</span></div>{%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- if section.settings.fallback_formats != blank -%}
+          {%- assign rows = section.settings.fallback_formats | newline_to_br | split: '<br />' -%}
+          {%- for row in rows -%}{%- assign cells = row | strip | split: '|' -%}<div><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}</span></div>{%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if rel != blank and rel.digital_price != blank -%}
+        <div><span>{{ 'shop.digital_kind' | t: kind: rel.kind.value }}</span><span>${{ rel.digital_price.value | remove: '$' }}</span></div>
+      {%- elsif section.settings.digital_row != blank -%}
+        {%- assign cells = section.settings.digital_row | split: '|' -%}<div><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}</span></div>
+      {%- endif -%}
+    </div>
+    <div class="ctas">
+      <a class="btn btn-p" href="{{ url }}">{{ 'home.shop_release' | t }}</a>
+      <a class="btn btn-s" href="{{ url }}#listen">{{ 'home.listen' | t }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latest release",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (the album, with its formats)" },
+    { "type": "metaobject", "metaobject_type": "release", "id": "release", "label": "Release entry", "info": "Adds the digital price and the meta line (kind · tracks · year)." },
+    { "type": "image_picker", "id": "image", "label": "Cover (optional)", "info": "Defaults to the product's main image." },
+    { "type": "text", "id": "title", "label": "Title (optional)" },
+    { "type": "text", "id": "artist", "label": "Artist (optional)", "default": "DJ Skizz" },
+    { "type": "text", "id": "meta", "label": "Meta line (optional)", "info": "e.g. EP · 8 tracks · 2026" },
+    { "type": "textarea", "id": "featuring", "label": "Featuring line", "default": "ft. YL & Starker, StreetGz & Big Twins, BIG LETO & Royal Flush, Rome Streetz, CRIMEAPPLE, Lil Fame & iFresh, Milano Constantine, The Musalini & Silent Snipers" },
+    { "type": "header", "content": "Before the product exists" },
+    { "type": "text", "id": "asset", "label": "Bundled cover file", "default": "chopped-cheese.jpg" },
+    { "type": "textarea", "id": "fallback_formats", "label": "Format rows", "info": "One per line: Format | Price", "default": "CD | $25" },
+    { "type": "text", "id": "digital_row", "label": "Digital row (when no Release entry is picked)", "info": "Format | Price", "default": "Digital EP | $20" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/products/chopped-cheese" }
+  ],
+  "presets": [{ "name": "Latest release" }]
+}
+{% endschema %}

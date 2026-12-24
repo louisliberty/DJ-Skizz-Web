@@ -1,26 +1,12 @@
 {%- comment -%}
-  Small promo strip for another project (used for SHOOSH on the homepage).
+  Slim promo line for another project (SHOOSH on the homepage). Logo, text and button color settings are kept for later use.
 {%- endcomment -%}
 {%- assign link = section.settings.button_link -%}
-<section class="wrap promo-sec">
-  <div class="promo">
-    <a class="promo-logo" href="{{ link | default: '#' }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 480 | image_tag: alt: section.settings.name, loading: 'lazy', widths: '240, 480' }}
-      {%- else -%}
-        <img src="{{ section.settings.logo_asset | asset_url }}" alt="{{ section.settings.name | escape }}" width="480" height="182" loading="lazy">
-      {%- endif -%}
-    </a>
-    <div class="promo-txt">
-      {%- if section.settings.label != blank -%}<p class="m lbl promo-lbl">{{ section.settings.label }}</p>{%- endif -%}
-      <p class="d promo-h">
-        {%- assign words = section.settings.heading | escape | split: ' ' -%}
-        {%- for w in words -%}{% if w contains '-' %}<span class="nw">{{ w }}</span>{% else %}{{ w }}{% endif %}{% unless forloop.last %} {% endunless %}{%- endfor -%}
-      </p>
-      {%- if section.settings.text != blank -%}<p class="muted2">{{ section.settings.text }}</p>{%- endif -%}
-    </div>
+<section class="wrap promo-sec" aria-label="{{ section.settings.name | escape }}">
+  <div class="shoosh">
+    <span>{%- if section.settings.label != blank -%}<span class="m">{{ section.settings.label }}</span>{%- endif -%}<b>{{ section.settings.name }}</b> — {{ section.settings.heading }}</span>
     {%- if section.settings.button_label != blank -%}
-      <a class="btn promo-btn" style="--promo-c:{{ section.settings.button_color }}" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <span aria-hidden="true">↗</span></a>
+      <a class="lnk" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <span aria-hidden="true">↗</span></a>
     {%- endif -%}
   </div>
 </section>

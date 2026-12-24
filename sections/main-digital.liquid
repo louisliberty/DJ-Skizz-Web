@@ -7,16 +7,16 @@
   <div class="sec-h">
     <div>
       {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
-      {%- assign t_dig = page.title | default: 'Digital' -%}
-      <h1 class="d h1" data-shop-h data-h-physical="{{ section.settings.physical_title | escape }}" data-h-digital="{{ t_dig | escape }}">{{ t_dig }}</h1>
+      {%- assign t_dig = section.settings.heading | default: page.title -%}
+      <h1 class="d h1" data-shop-h data-h-physical="{{ t_dig | escape }}" data-h-digital="{{ t_dig | escape }}">{{ t_dig }}</h1>
     </div>
-    {%- if page.content != blank -%}<div class="muted side">{{ page.content }}</div>{%- endif -%}
   </div>
   {% render 'shop-mode', active: 'digital' %}
   <div data-panel="physical" hidden>
     <div class="chips-row">
       {%- render 'shop-chips' -%}
       {%- render 'shop-note', text: section.settings.physical_note -%}
+        {%- render 'shop-sort' -%}
     </div>
     <div class="grid-store" data-chips-grid>
       {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
@@ -32,8 +32,8 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
     { "type": "collection", "id": "kits", "label": "Drum kits collection", "info": "Defaults to the collection with the handle drum-kits." },
-    { "type": "text", "id": "physical_title", "label": "Title when switched to Physical", "default": "Physical" },
-    { "type": "text", "id": "physical_note", "label": "Note beside the Physical filters", "default": "Small runs. Sold-out titles stay listed so you can see the catalog." }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+    { "type": "text", "id": "physical_note", "label": "Note beside the Physical filters", "default": "Small runs · sold-out titles stay listed" }
   ]
 }
 {% endschema %}

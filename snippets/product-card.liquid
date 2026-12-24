@@ -1,17 +1,11 @@
 {%- comment -%}
-  Shop card (ALC / Marco Polo style): product art on a light tile, artist,
-  title, price, and a quick "Add" button (or "Choose" when there are several
-  formats). Sold-out items keep their card with a badge so the catalog shows.
-
-  The art follows the product type (set in the Shopify admin):
-  - "Vinyl"          cover with a record sliding out (label = cover art)
-  - "Test Pressing"  cover with a white-label record + "Test pressing" badge
-  - anything else    the main image as is (CDs, cassettes, kits, merch);
-                     white backgrounds blend into the light tile
-  Tag a product "photo" if its main image is already a styled product shot:
-  the image is then shown as is, without the record.
-
-  Params: product, digital (optional ",handle," list: adds a "+ Digital" tag)
+  Shop card (light design): the cover on a light tile, then title, artist and a
+  mono line with the formats and price. No buy button: formats are chosen on the page.
+  Music products show their featured image (the album cover) inset with a shadow;
+  merch and drum kits show the photo as is (white backgrounds blend into the tile).
+  Tags: "New" for products tagged "new", "Sold out" when nothing is available,
+  "Test pressing" for product type Test Pressing.
+  Params: product, digital (optional ",handle," list: adds "Digital" to the formats)
 {%- endcomment -%}
 {%- liquid
   assign artist = product.metafields.custom.artist.value | default: product.vendor
@@ -30,7 +24,6 @@
     endif
   endif
   assign img = product.featured_media
-  assign v = product.selected_or_first_available_variant
 
   # shop filter categories: merch, or every format the product comes in (vinyl / cd / cassette)
   assign ch = product.collections | map: 'handle'
@@ -64,46 +57,53 @@
       assign cats = 'music' | append: cats
     endif
   endif
+  assign hk = ',' | append: product.handle | append: ','
+  assign fmts = ''
+  if cats contains 'vinyl'
+    assign fmts = fmts | append: ' · Vinyl'
+  endif
+  if cats contains 'cd'
+    assign fmts = fmts | append: ' · CD'
+  endif
+  if cats contains 'cassette'
+    assign fmts = fmts | append: ' · Cassette'
+  endif
+  if digital != blank and digital contains hk
+    assign fmts = fmts | append: ' · Digital'
+  endif
+  if kind contains 'test'
+    assign fmts = ' · Test pressing'
+  elsif ch contains 'drum-kits'
+    assign fmts = ' · Drum kit'
+  elsif cats == 'merch'
+    assign fmts = ' · Merch'
+  endif
+  assign fmts = fmts | remove_first: ' · '
+  assign is_music = false
+  if cats contains 'music'
+    assign is_music = true
+  endif
 -%}
-<article class="pc{% unless product.available %} pc-so{% endunless %}" data-cats="{{ cats | strip }}">
+<article class="pc{% unless product.available %} pc-so{% endunless %}" data-cats="{{ cats | strip }}" data-price="{{ product.price_min | divided_by: 100.0 }}">
   <a class="pc-i" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if kind contains 'test' -%}<span class="m pc-badge">{{ 'products.test_pressing' | t }}</span>{%- endif -%}
-    {%- unless product.available -%}<span class="m so">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
-    {%- if digital != blank -%}{%- assign hk = ',' | append: product.handle | append: ',' -%}{%- if digital contains hk -%}<span class="m pc-tag">{{ 'shop.plus_digital' | t }}</span>{%- endif -%}{%- endif -%}
+    {%- if product.available == false -%}<span class="m so">{{ 'products.sold_out' | t }}</span>
+    {%- elsif product.tags contains 'new' -%}<span class="m pc-new">{{ 'products.new' | t }}</span>{%- endif -%}
     {%- if img == blank -%}
       <span class="d pc-ph">{{ product.title }}</span>
-    {%- elsif kind == 'vinyl' or kind == 'test' -%}
-      <span class="rec">
-        <span class="disc">
-          {%- if kind == 'test' -%}
-            <span class="lab lab-w"></span>
-          {%- else -%}
-            <span class="lab" style="background-image:url('{{ img | image_url: width: 200 }}')"></span>
-          {%- endif -%}
-        </span>
-        {{ img | image_url: width: 600 | image_tag: alt: '', class: 'sleeve', loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 40vw, 260px' }}
-      </span>
-    {%- elsif kind == 'cover' -%}
-      {{ img | image_url: width: 600 | image_tag: alt: '', class: 'cdc', loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 900px) 35vw, 220px' }}
+    {%- elsif is_music -%}
+      {{ img | image_url: width: 700 | image_tag: alt: '', class: 'pc-cover', loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 900px) 40vw, 260px' }}
     {%- else -%}
       {{ img | image_url: width: 700 | image_tag: alt: '', class: 'pc-photo', loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 900px) 45vw, 300px' }}
     {%- endif -%}
   </a>
-  {%- if artist != blank -%}<p class="m pc-a">{{ artist }}</p>{%- endif -%}
   <h3 class="pc-t"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+  {%- if artist != blank -%}<p class="pc-a">{{ artist }}</p>{%- endif -%}
   <div class="pc-b">
+    <span class="pc-f">{{ fmts }}</span>
     <span class="pc-p">
       {%- if product.price_varies -%}{%- assign pmin = product.price_min | money_without_trailing_zeros -%}{{ 'products.from' | t: price: pmin }}{%- else -%}{{ product.price | money_without_trailing_zeros }}{%- endif -%}
       {%- if product.compare_at_price > product.price -%} <s class="pc-was">{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
     </span>
-    {%- if product.available -%}
-      {%- if product.has_only_default_variant or product.variants.size == 1 -%}
-        <button type="button" class="btn btn-s add" data-add="{{ v.id }}" aria-label="{{ 'products.add_named' | t: title: product.title | escape }}">{{ 'products.add_short' | t }}</button>
-      {%- else -%}
-        <a class="btn btn-s add" href="{{ product.url }}">{{ 'products.choose' | t }}</a>
-      {%- endif -%}
-    {%- else -%}
-      <span class="m soldtxt">{{ 'products.sold_out' | t }}</span>
-    {%- endif -%}
   </div>
 </article>

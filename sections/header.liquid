@@ -10,22 +10,23 @@
         <a href="{{ section.settings.label_link | default: routes.root_url }}" class="brand-label">
           {%- if section.settings.label_logo != blank -%}
             {%- assign label_alt = 'general.label_name' | t -%}
-            {{ section.settings.label_logo | image_url: width: 200 | image_tag: alt: label_alt, height: 28, class: 'brand-logo' }}
+            {{ section.settings.label_logo | image_url: width: 240 | image_tag: alt: label_alt, height: 23, class: 'brand-logo' }}
           {%- else -%}
             {%- render 'dwmg-logo', class: 'brand-logo', tagline: false -%}
           {%- endif -%}
         </a>
       {%- endif -%}
     </div>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="SiteNav" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="SiteNav"><span>{{ 'general.menu' | t }}</span></button>
+    {%- comment -%} The first four links sit left of the wordmark, the rest on the right (CSS: 5th link starts the right side). {%- endcomment -%}
     <nav id="SiteNav" class="nav" aria-label="{{ 'general.main_nav' | t }}">
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {%- else -%}
-        <a href="{{ routes.all_products_collection_url }}?c=music">Music</a><a href="{% if pages['digital'] != blank %}{{ pages['digital'].url }}?c=kits{% else %}{{ routes.collections_url }}/drum-kits{% endif %}">Drum Kits</a><a href="{{ routes.collections_url }}/merch">Merch</a><a href="/pages/videos">Videos</a><a href="/pages/dwmg">DWMG</a><a href="/pages/about">About</a>
+        <a href="{{ routes.all_products_collection_url }}?c=music">Music</a><a href="{% if pages['digital'] != blank %}{{ pages['digital'].url }}?c=kits{% else %}{{ routes.collections_url }}/drum-kits{% endif %}">Drum Kits</a><a href="{{ routes.collections_url }}/merch">Merch</a><a href="/pages/videos">Videos</a><a href="/pages/about">About</a><a href="/pages/dwmg">DWMG</a>
       {%- endfor -%}
     </nav>
-    <a class="cart-btn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.open' | t }}">{% render 'icon', name: 'bag' %}<span><span class="cart-word">{{ 'cart.short' | t }} · </span><span data-cart-count>{{ cart.item_count }}</span></span></a>
+    <a class="cart-btn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.open' | t }}"><span>{{ 'cart.bag' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</span></a>
   </div>
 </header>
 
@@ -37,7 +38,7 @@
   "settings": [
     { "type": "inline_richtext", "id": "announcement", "label": "Announcement bar", "default": "New on DWMG: <strong>Chopped Cheese</strong> on CD · <a href=\"/collections/all\">Shop now</a>" },
     { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "DJ Skizz" },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Six links work best: the first four go left of the wordmark, the rest go right (e.g. Music, Drum Kits, Merch, Videos | About, DWMG)." },
     { "type": "checkbox", "id": "show_label_logo", "label": "Show label logo", "default": true },
     { "type": "image_picker", "id": "label_logo", "label": "Label logo", "info": "Leave empty to use the bundled DWMG logo." },
     { "type": "url", "id": "label_link", "label": "Label logo link" }

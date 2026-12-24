@@ -1,0 +1,30 @@
+{%- comment -%} Homepage [04] About: studio photo left, one-paragraph lead and two links right. {%- endcomment -%}
+<section class="wrap sec ab">
+  {% render 'img', image: section.settings.image, asset: section.settings.asset, alt: section.settings.image_alt, width: 1000, class: 'ab-img', sizes: '(max-width: 900px) 92vw, 760px' %}
+  <div>
+    <p class="m idx">[04] / {{ section.settings.eyebrow }}</p>
+    <p class="ab-lead">{{ section.settings.text }}</p>
+    <div class="ab-ln">
+      {%- if section.settings.link1_label != blank -%}<a class="lnk" href="{{ section.settings.link1 }}">{{ section.settings.link1_label }}</a>{%- endif -%}
+      {%- if section.settings.link2_label != blank -%}<a class="lnk" href="{{ section.settings.link2 }}">{{ section.settings.link2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About strip",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "asset", "label": "Bundled photo file", "default": "dj-skizz-studio.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "DJ Skizz at his MPC in his Brooklyn studio" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "About" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Brooklyn-based producer and DJ behind beats for Sean Price, Roc Marciano, M.O.P., Griselda and CRIMEAPPLE. Co-founder of Different Worlds Music Group." },
+    { "type": "text", "id": "link1_label", "label": "Link 1 label", "default": "About Skizz" },
+    { "type": "url", "id": "link1", "label": "Link 1", "default": "/pages/about" },
+    { "type": "text", "id": "link2_label", "label": "Link 2 label", "default": "DWMG" },
+    { "type": "url", "id": "link2", "label": "Link 2", "default": "/pages/dwmg" }
+  ],
+  "presets": [{ "name": "About strip" }]
+}
+{% endschema %}

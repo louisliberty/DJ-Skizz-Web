@@ -80,8 +80,10 @@ Go to **Online Store → Navigation → Main menu** and add these links:
 - Drum Kits → `/pages/digital?c=kits` (or `/collections/drum-kits` until the Digital page exists)
 - Merch → `/collections/merch`
 - Videos → `/pages/videos`
-- DWMG → `/pages/dwmg`
 - About → `/pages/about`
+- DWMG → `/pages/dwmg`
+
+Keep this order: the first four links sit left of the centered wordmark, the last two on the right (next to Bag).
 
 Discography and Credits are linked from the footer (Customize → Footer).
 
@@ -101,17 +103,22 @@ Go to **Settings → Custom data → Products → Add definition**. Use namespac
 | Apple Music | `custom.apple_music` | URL | |
 | Bandcamp | `custom.bandcamp` | URL | |
 | YouTube | `custom.youtube` | URL | |
+| Short title (drum kits) | `custom.short_title` | Single line text | Heavy Artillery Vol. 1 |
+| Short description (drum kits) | `custom.summary` | Single line text | DJ Skizz’s sounds plus 109 vocal one-shots from Lil Fame of M.O.P. |
+| Sounds line (drum kits) | `custom.sounds_line` | Single line text | 438 sounds · drums, breaks, war sounds, bass |
 
 Fill these in on each product page in the admin. Any field left empty is simply hidden on the site.
 
 ### 6. Theme editor (Online Store → Customize)
 
-Set these once:
+Set these once (homepage, top to bottom):
 
-- **Hero:** pick the "Latest release" product, for example Chopped Cheese.
-- **Drum kit:** pick the Heavy Artillery product. The kit contents (one per line, e.g. `96 Snares`) show as drum pads, and the numbers are added up for the "sounds" total.
-- **New & available:** leave the collection empty to show everything (available first, then sold out), or pick one.
-- **Merch row:** uses the `merch` collection and stays hidden until it has products.
+- **Latest release:** pick the album product (e.g. Chopped Cheese) and its Release entry. The entry adds the digital price and the "EP · 8 tracks · 2026" line. Edit the featuring line by hand.
+- **Catalog:** five blocks, the first one big. Each picks a product; set the year, and use "Price line" for special cases such as "Digital $20 · vinyl sold out".
+- **Drum kits:** shows the `drum-kits` collection as horizontal cards. Fill the three drum-kit metafields above for a clean title, one-line description and sounds line.
+- **About strip** and **Promo strip (SHOOSH):** text and links only.
+- **Shop cards** use each product's main image as the cover, so keep the album cover as image 1 (the merged CSV already does this). Tag a product `new` to show the "New" label.
+- The old Hero, New & available, Drum kit, Merch row and Videos sections are still in the template but turned off. Turn them back on in the editor if needed.
 - **Footer:** add Instagram, YouTube and Spotify links.
 - **Videos:** paste each YouTube link and upload thumbnails.
 - **Discography and Videos:** release covers and video thumbnails can be uploaded per block. Until they are, the theme uses the images bundled in `assets/`.

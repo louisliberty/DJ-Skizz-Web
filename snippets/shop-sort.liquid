@@ -1,0 +1,9 @@
+{%- comment -%}
+  Sort menu beside the shop filters. theme.js reorders the grid in the same panel:
+  Newest keeps the page order, price sorts read data-price on each card.
+{%- endcomment -%}
+<label class="shop-sort">{{ 'shop.sort' | t }} <select data-sort aria-label="{{ 'shop.sort_label' | t }}">
+  <option value="new">{{ 'shop.sort_new' | t }}</option>
+  <option value="lo">{{ 'shop.sort_lo' | t }}</option>
+  <option value="hi">{{ 'shop.sort_hi' | t }}</option>
+</select></label>

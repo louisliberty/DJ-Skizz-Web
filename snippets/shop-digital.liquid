@@ -14,6 +14,7 @@
   endfor
   assign order = keys | split: ',' | sort | reverse
 -%}
+<div class="chips-row">
 <nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}" data-chips>
   <button type="button" class="chip" data-cat="all" aria-pressed="true">{{ 'collections.shop_all' | t }}</button>
   <button type="button" class="chip" data-cat="album" aria-pressed="false">{{ 'collections.albums' | t }}</button>
@@ -21,6 +22,8 @@
   <button type="button" class="chip" data-cat="single" aria-pressed="false">{{ 'collections.singles' | t }}</button>
   <button type="button" class="chip" data-cat="kits" aria-pressed="false">{{ 'collections.drum_kits' | t }}</button>
 </nav>
+{%- render 'shop-sort' -%}
+</div>
 <div class="grid-store" data-chips-grid>
   {%- for product in kits.products -%}
     <div class="dc-wrap" data-cats="kits">{% render 'product-card', product: product %}</div>

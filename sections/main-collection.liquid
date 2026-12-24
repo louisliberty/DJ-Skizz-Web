@@ -4,7 +4,7 @@
     <div>
       {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
       {%- capture t_phys -%}{% if collection.handle == 'all' and section.settings.all_title != blank %}{{ section.settings.all_title }}{% else %}{{ collection.title }}{% endif %}{%- endcapture -%}
-      <h1 class="d h1" data-shop-h data-h-physical="{{ t_phys | escape }}" data-h-digital="{{ pages['digital'].title | default: 'Digital' | escape }}">{{ t_phys }}</h1>
+      <h1 class="d h1" data-shop-h data-h-physical="{{ t_phys | escape }}" data-h-digital="{{ t_phys | escape }}">{{ t_phys }}</h1>
     </div>
   </div>
   {% render 'shop-mode', active: 'physical' %}
@@ -23,6 +23,7 @@
         {%- render 'shop-chips' -%}
         {%- assign note = collection.description | default: section.settings.text -%}
         {%- render 'shop-note', text: note -%}
+        {%- render 'shop-sort' -%}
       </div>
     {%- endif -%}
   <div class="grid-store" data-chips-grid>
@@ -54,8 +55,8 @@
   "name": "Collection",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
-    { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Physical" },
-    { "type": "text", "id": "text", "label": "Note beside the filters (when the collection has no description)", "default": "Small runs. Sold-out titles stay listed so you can see the catalog." }
+    { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Shop" },
+    { "type": "text", "id": "text", "label": "Note beside the filters (when the collection has no description)", "default": "Small runs · sold-out titles stay listed" }
   ],
   "blocks": [
     {

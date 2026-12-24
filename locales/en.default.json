@@ -11,7 +11,10 @@
     "home": "Back to home",
     "404_title": "Wrong stop",
     "404_text": "That page isn’t here. Try the discography or the store.",
-    "footer_social": "Social links"
+    "footer_social": "Social links",
+    "footer_shop": "Shop",
+    "footer_listen": "Listen",
+    "footer_info": "Info"
   },
   "cart": {
     "title": "Your cart",
@@ -29,7 +32,8 @@
     "quantity": "Quantity",
     "taxes": "Taxes and shipping calculated at checkout.",
     "update": "Update",
-    "continue": "Shop the store"
+    "continue": "Shop the store",
+    "bag": "Bag"
   },
   "products": {
     "sold_out": "Sold out",
@@ -56,7 +60,8 @@
     "callout_preorder": "Pre-order",
     "callout_limited": "Limited pressing",
     "callout_shipping": "Shipping",
-    "callout_note": "Note"
+    "callout_note": "Note",
+    "new": "New"
   },
   "newsletter": {
     "label": "Newsletter",
@@ -165,6 +170,21 @@
     "also_on": "Also on {{ formats }}",
     "albums_singles": "Albums & singles",
     "buy_on_bandcamp_named": "Buy {{ title }} on Bandcamp",
-    "no_releases": "No releases yet: add entries under Settings > Custom data > Metaobjects > Release."
+    "no_releases": "No releases yet: add entries under Settings > Custom data > Metaobjects > Release.",
+    "sort": "Sort:",
+    "sort_label": "Sort products",
+    "sort_new": "Newest",
+    "sort_lo": "Price: low to high",
+    "sort_hi": "Price: high to low",
+    "also": "also {{ formats }}"
+  },
+  "home": {
+    "latest": "Latest release",
+    "shop_release": "Shop the release",
+    "listen": "Listen",
+    "catalog": "Catalog",
+    "all_releases": "All {{ count }} releases",
+    "add_to_cart": "Add to cart",
+    "newsletter": "Newsletter"
   }
 }
