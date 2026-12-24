@@ -131,7 +131,14 @@
     try { modeY = sessionStorage.getItem(MODE_KEY); sessionStorage.removeItem(MODE_KEY); } catch (e) {}
     if (modeY !== null) {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      window.scrollTo(0, Math.max(0, modeNav.getBoundingClientRect().top + window.pageYOffset - Number(modeY)));
+      var placeMode = function () { window.scrollTo(0, Math.max(0, modeNav.getBoundingClientRect().top + window.pageYOffset - Number(modeY))); };
+      var modeMoved = false, stopMode = function () { modeMoved = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopMode, { once: true, passive: true }); });
+      var replaceMode = function () { if (!modeMoved) placeMode(); };
+      placeMode();
+      // web fonts and images can shift the page after the first jump: settle again unless the visitor has scrolled
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(replaceMode);
+      window.addEventListener('load', replaceMode);
     }
   }
 
