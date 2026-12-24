@@ -42,6 +42,7 @@
       </a>
     {%- endfor -%}
   </div>
+  {%- if section.settings.link_label != blank -%}<a class="btn btn-s cat-all" href="{{ section.settings.link }}">{{ section.settings.mobile_link_label | default: section.settings.link_label }}</a>{%- endif -%}
 </section>
 
 {% schema %}
@@ -52,7 +53,8 @@
     { "type": "text", "id": "eyebrow", "label": "Small label (optional)" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Selected Releases" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "All 18 releases" },
-    { "type": "url", "id": "link", "label": "Link", "default": "/pages/discography" }
+    { "type": "url", "id": "link", "label": "Link", "default": "/pages/discography" },
+    { "type": "text", "id": "mobile_link_label", "label": "Button label on phones", "info": "Phones show the link as a button under the grid.", "default": "See all 18 releases" }
   ],
   "blocks": [
     {

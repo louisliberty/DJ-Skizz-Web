@@ -590,7 +590,8 @@
       ],
       "settings": {
         "link_label": "All 18 releases",
-        "heading": "Selected Releases"
+        "heading": "Selected Releases",
+        "mobile_link_label": "See all 18 releases"
       }
     },
     "kits": {

@@ -11,7 +11,8 @@
     <p class="m idx">{{ section.settings.eyebrow }}</p>
     <h2 class="d h2">{{ section.settings.heading }}</h2>
     {%- if section.settings.text != blank -%}<p class="dk-tx">{{ section.settings.text }}</p>{%- endif -%}
-    {%- if section.settings.link_label != blank -%}<a class="lnk" href="{{ section.settings.link | default: kits.url }}">{{ section.settings.link_label }}</a>{%- endif -%}
+    {%- comment -%} The category link only shows when the collection has more kits than this section shows. {%- endcomment -%}
+    {%- if section.settings.link_label != blank and kits.products_count > section.settings.limit -%}<a class="lnk" href="{{ section.settings.link | default: kits.url }}">{{ section.settings.link_label }}</a>{%- endif -%}
   </div>
   <div class="dk-list">
     {%- for p in kits.products limit: section.settings.limit -%}
