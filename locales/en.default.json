@@ -108,5 +108,18 @@
   "password": {
     "label": "Password",
     "submit": "Enter"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "topic": "What's it about?",
+    "choose": "Choose one",
+    "message": "Message",
+    "optional": "(optional)",
+    "send": "Send message",
+    "sent_title": "Message sent",
+    "sent_text": "Thanks for reaching out. We'll get back to you soon.",
+    "error": "Please check the form:"
   }
 }

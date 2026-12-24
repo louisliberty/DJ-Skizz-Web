@@ -57,6 +57,13 @@
             "label": "Credits",
             "url": "/pages/credits"
           }
+        },
+        "c1": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "url": "/pages/contact"
+          }
         }
       },
       "block_order": [
@@ -66,7 +73,8 @@
         "s1",
         "s2",
         "s3",
-        "s4"
+        "s4",
+        "c1"
       ],
       "settings": {}
     }

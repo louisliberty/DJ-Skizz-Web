@@ -16,6 +16,7 @@ This is the `shopify-theme` branch: the production version of the DJ Skizz site,
 | Videos | `page.videos.json` | Theme editor: one block per video (YouTube link and thumbnail) |
 | About | `page.about.json` | Theme editor |
 | DWMG (label) | `page.dwmg.json` | Theme editor: intro, facts, releases, artists, story, contact |
+| Contact | `page.contact.json` | Contact form (name, email, phone, topic, message). Messages go to the store's sender email |
 | Shop pages | `collection.json` | Shopify products and collections, with category chips (All · Vinyl & CDs · Test pressings · Drum kits · Merch) |
 | Release / product | `product.json` | Product details plus metafields (see below) |
 | Cart, search, 404, blog, password, gift card | Standard templates | |
@@ -68,6 +69,8 @@ Then create these **automated collections** (Products → Collections → Create
 | Merch | `merch` | Product type is equal to Merch |
 
 The category chips on the shop pages appear automatically for these handles (a chip is hidden while its collection is empty). To use other collections, add **Category link** blocks to the Collection template in the theme editor.
+
+**Contact page:** his store already has a page with the handle `contact`. In Online Store → Pages → Contact, set the theme template to `page.contact`. Messages from the form arrive at the email set in Settings → Notifications (sender email). The "What's it about?" topics and the side note can be edited in the theme editor.
 
 ### 4. Set up the menu
 

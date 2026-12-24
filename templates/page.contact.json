@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "blocks": {
+        "orders": { "type": "note", "settings": { "title": "Orders", "text": "Include your order number so we can find it fast." } }
+      },
+      "block_order": ["orders"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
