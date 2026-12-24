@@ -21,7 +21,7 @@
       {%- assign imgs = product.media | where: 'media_type', 'image' -%}
       {%- if imgs.size > 1 -%}
         <div class="rg-thumbs" data-gallery>
-          {%- for media in imgs limit: 8 -%}
+          {%- for media in imgs limit: 16 -%}
             <button type="button" class="rg-th" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'products.show_image' | t: n: forloop.index, total: forloop.length }}"
               data-src="{{ media | image_url: width: 1200 }}" data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1200 }} 1200w" data-alt="{{ media.alt | default: product.title | escape }}">
               {{ media | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}
