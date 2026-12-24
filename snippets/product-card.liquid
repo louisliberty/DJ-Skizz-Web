@@ -6,8 +6,8 @@
   The art follows the product type (set in the Shopify admin):
   - "Vinyl"          cover with a record sliding out (label = cover art)
   - "Test Pressing"  cover with a white-label record + "Test pressing" badge
-  - "CD", "Drum Kit" cover with a shadow
-  - anything else    the photo as is (merch)
+  - anything else    the main image as is (CDs, cassettes, kits, merch);
+                     white backgrounds blend into the light tile
   Tag a product "photo" if its main image is already a styled product shot:
   the image is then shown as is, without the record.
 
@@ -19,10 +19,8 @@
   assign kind = 'plain'
   if ptype contains 'test'
     assign kind = 'test'
-  elsif ptype contains 'vinyl' or ptype contains 'lp' or ptype contains '7"' or ptype contains '12"'
+  elsif ptype contains 'vinyl' or ptype contains 'lp' or ptype contains '7"' or ptype contains '12"' or ptype contains 'record'
     assign kind = 'vinyl'
-  elsif ptype contains 'cd' or ptype contains 'cassette' or ptype contains 'kit' or ptype contains 'sample'
-    assign kind = 'cover'
   endif
   if product.tags contains 'photo'
     if kind == 'test'

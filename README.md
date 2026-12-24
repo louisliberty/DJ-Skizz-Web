@@ -48,15 +48,13 @@ Go to **Online Store → Pages**. Create each page below and pick its template i
 
 The site is built around selling. Each product's **Product type** (on the product page in the admin) decides how its card looks and which shop page it lands on:
 
-| Product type | Card look | Example title |
+| Product type (as in his store) | Card look | Example title |
 |---|---|---|
-| `Vinyl` | Cover with a record sliding out (the label shows the cover art) | Rose Gold LP |
+| Anything with `Vinyl`, `LP`, `Record`, `7"` or `12"` (e.g. `7" Vinyl Record`) | Cover with a record sliding out (the label shows the cover art) | Rose Gold LP |
 | `Test Pressing` | Cover with a white-label record and a "Test pressing" badge | Rose Gold LP Test Pressing |
-| `CD` | Cover with a shadow | Chopped Cheese CD |
-| `Drum Kit` | Cover with a shadow | Heavy Artillery Vol. 1 |
-| `Merch` | The product photo as is | Wet Dirt Champion Hoodie |
+| Anything else (`Compact Disc`, `Cassette`, `Drum Kit`, `Merch`…) | The main image as is; white backgrounds blend into the light tile | "Wet Dirt" CD |
 
-Put the format in the product title (like ALC: "… LP", "… CD", "… 7\""). If a product's main image is already a styled product shot, add the tag `photo` and the card shows the image as is.
+Put the format in the product title (like ALC: "… LP", "… CD", "… 7\""). If a vinyl product's main image is already a styled product shot (record out of the sleeve), add the tag `photo` and the card shows the image as is. Product pages show every product image as a clickable gallery.
 
 Sold-out products stay listed (with a "Sold out" badge) so visitors can see the catalog. Available products always come first. To list an old release as sold out, set its inventory to 0 with "Continue selling when out of stock" off.
 
@@ -64,9 +62,9 @@ Then create these **automated collections** (Products → Collections → Create
 
 | Collection | Handle | Condition |
 |---|---|---|
-| Vinyl & CDs | `music` | Product type is equal to Vinyl **or** CD **or** Test Pressing |
-| Test pressings | `test-pressings` | Product type is equal to Test Pressing |
-| Drum kits | `drum-kits` | Product type is equal to Drum Kit |
+| Vinyl & CDs | `music` | Product type contains Vinyl **or** Disc **or** CD **or** Cassette **or** Record **or** Test (any condition) |
+| Test pressings | `test-pressings` | Product type contains Test |
+| Drum kits | `drum-kits` | Product type contains Kit |
 | Merch | `merch` | Product type is equal to Merch |
 
 The category chips on the shop pages appear automatically for these handles (a chip is hidden while its collection is empty). To use other collections, add **Category link** blocks to the Collection template in the theme editor.

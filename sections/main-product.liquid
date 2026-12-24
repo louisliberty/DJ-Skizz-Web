@@ -11,17 +11,21 @@
   </nav>
   <div class="rg-grid">
     <div>
-      {%- if product.featured_media -%}
-        {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'rg-cover', alt: product.featured_media.alt | default: product.title, loading: 'eager', widths: '540, 720, 900, 1200', sizes: '(max-width: 900px) 90vw, 600px' }}
-      {%- else -%}
-        <span class="cov rg-cover">{{ 'product-1' | placeholder_svg_tag: 'ph-svg' }}</span>
-      {%- endif -%}
-      {%- if product.media.size > 1 -%}
-        <div class="rg-thumbs">
-          {%- for media in product.media offset: 1 limit: 4 -%}
-            {%- if media.media_type == 'image' -%}
-              {{ media | image_url: width: 600 | image_tag: alt: media.alt | default: product.title, loading: 'lazy' }}
-            {%- endif -%}
+      <div class="rg-main">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'rg-cover', alt: product.featured_media.alt | default: product.title, loading: 'eager', widths: '540, 720, 900, 1200', sizes: '(max-width: 900px) 90vw, 600px', data-gallery-main: '' }}
+        {%- else -%}
+          <span class="cov rg-cover">{{ 'product-1' | placeholder_svg_tag: 'ph-svg' }}</span>
+        {%- endif -%}
+      </div>
+      {%- assign imgs = product.media | where: 'media_type', 'image' -%}
+      {%- if imgs.size > 1 -%}
+        <div class="rg-thumbs" data-gallery>
+          {%- for media in imgs limit: 8 -%}
+            <button type="button" class="rg-th" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'products.show_image' | t: n: forloop.index, total: forloop.length }}"
+              data-src="{{ media | image_url: width: 1200 }}" data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1200 }} 1200w" data-alt="{{ media.alt | default: product.title | escape }}">
+              {{ media | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}
+            </button>
           {%- endfor -%}
         </div>
       {%- endif -%}

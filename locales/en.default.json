@@ -49,7 +49,8 @@
     "from": "From {{ price }}",
     "add_short": "Add",
     "add_named": "Add {{ title }} to cart",
-    "pick_collection": "choose a collection in the theme editor (hidden until it has products)."
+    "pick_collection": "choose a collection in the theme editor (hidden until it has products).",
+    "show_image": "Show image {{ n }} of {{ total }}"
   },
   "newsletter": {
     "label": "Newsletter",
