@@ -127,6 +127,22 @@
   var npb = $('[data-np-buy]');
   if (npb) npb.addEventListener('click', function () { var b = $('[data-add-fmt]'); if (b) b.click(); });
 
+  // release page: the chosen format decides the button (add to cart, or buy on Bandcamp)
+  $$('[data-formats]').forEach(function (fs) {
+    var box = fs.parentNode, cartBtn = $('[data-buy-cart]', box), dig = $('[data-buy-digital]', box), note = $('[data-buy-note]', box);
+    function sync() {
+      var c = $('input:checked', fs), digital = !!c && c.getAttribute('data-kind') === 'digital';
+      if (cartBtn) cartBtn.hidden = !c || digital;
+      if (dig) dig.hidden = !digital;
+      if (note) note.hidden = !digital;
+    }
+    if (cartBtn) cartBtn.addEventListener('click', function () {
+      var c = $('input:checked', fs); if (!c || c.getAttribute('data-kind') !== 'physical') return;
+      add({ id: c.getAttribute('data-id'), name: c.getAttribute('data-name'), img: c.getAttribute('data-img') });
+    });
+    fs.addEventListener('change', sync); sync();
+  });
+
   // product page gallery: thumbnails swap the main image
   $$('[data-gallery]').forEach(function (g) {
     var main = g.parentNode.querySelector('[data-gallery-main]');
@@ -136,6 +152,7 @@
       main.src = b.getAttribute('data-src');
       if (b.getAttribute('data-srcset')) main.srcset = b.getAttribute('data-srcset'); else main.removeAttribute('srcset');
       main.alt = b.getAttribute('data-alt') || '';
+      if (main.parentNode.classList.contains('rg-main')) main.parentNode.classList.toggle('cov', b.classList.contains('cov'));
       $$('.rg-th', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     });
   });
