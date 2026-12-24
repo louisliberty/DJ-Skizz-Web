@@ -29,7 +29,7 @@
   // shop categories (store pages): chips filter their grid; ?c=music etc. from the menu.
   // Each shop page holds a physical and a digital view, each with its own chips and grid.
   $$('[data-shop]').forEach(function (shop) {
-    var panel = shop.parentNode, shopGrid = $('[data-shop-grid]', panel);
+    var panel = shop.closest('[data-panel]') || shop.parentNode, shopGrid = $('[data-shop-grid]', panel);
     if (!shopGrid) return;
     var setCat = function (cat, push) {
       var btn = shop.querySelector('[data-cat="' + cat + '"]');
