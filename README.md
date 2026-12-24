@@ -18,6 +18,7 @@ Static website for DJ Skizz and the Different Worlds Music Group (DWMG) store. P
 | `/releases/rose-gold/` | Release page template (cover, formats, tracklist, credits, streaming links) |
 | `/videos/` | Featured video plus a grid of videos |
 | `/dwmg/` | DWMG label page: intro, facts, releases, artists, story, contact |
+| `/contact/` | Contact form (preview only, not connected; on Shopify it sends to the store email) |
 | `/about/` | Bio and the DWMG label |
 | `404.html` | Not-found page |
 

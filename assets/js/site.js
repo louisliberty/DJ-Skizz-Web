@@ -53,6 +53,16 @@
     if (q) setCat(q, false);
   }
 
+  // contact form (preview only): check required fields, then show the sent state
+  var pf = $('[data-preview-form]');
+  if (pf) pf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = $$('[required]', pf).filter(function (x) { return !x.value.trim() || (x.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value)); });
+    $$('[required]', pf).forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    if (bad.length) { bad.forEach(function (x) { x.setAttribute('aria-invalid', 'true'); }); bad[0].focus(); return; }
+    pf.hidden = true; var ok = pf.parentNode.querySelector('.cform-ok'); ok.hidden = false; ok.focus();
+  });
+
   // cart (stored per browser)
   var KEY = 'djskizz-cart';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
