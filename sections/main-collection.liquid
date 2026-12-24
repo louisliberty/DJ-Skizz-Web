@@ -3,31 +3,25 @@
   <div class="sec-h">
     <div>
       {%- if section.settings.eyebrow != blank -%}<p class="m lbl">{{ section.settings.eyebrow }}</p>{%- endif -%}
-      <h1 class="d h1">{% if collection.handle == 'all' and section.settings.all_title != blank %}{{ section.settings.all_title }}{% else %}{{ collection.title }}{% endif %}</h1>
+      {%- capture t_phys -%}{% if collection.handle == 'all' and section.settings.all_title != blank %}{{ section.settings.all_title }}{% else %}{{ collection.title }}{% endif %}{%- endcapture -%}
+      <h1 class="d h1" data-shop-h data-h-physical="{{ t_phys | escape }}" data-h-digital="{{ pages['digital'].title | default: 'Digital' | escape }}">{{ t_phys }}</h1>
     </div>
     {%- if collection.description != blank -%}<div class="muted side">{{ collection.description }}</div>{%- elsif section.settings.text != blank -%}<p class="muted side">{{ section.settings.text }}</p>{%- endif -%}
   </div>
   {% render 'shop-mode', active: 'physical' %}
-  <nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}">
-    {%- if section.blocks.size > 0 -%}
+  <div data-panel="physical">
+  {%- if section.blocks.size > 0 -%}
+    <nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}">
       {%- for block in section.blocks -%}
         {%- assign c = block.settings.collection -%}
         {%- if c != blank -%}
           <a class="chip" href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | default: c.title }}</a>
         {%- endif -%}
       {%- endfor -%}
+    </nav>
     {%- else -%}
-      {%- assign handles = 'all,music,test-pressings,merch' | split: ',' -%}
-      {%- assign keys = 'shop_all,music,test_pressings,merch' | split: ',' -%}
-      {%- for h in handles -%}
-        {%- assign c = collections[h] -%}
-        {%- if h == 'all' or c.products_count > 0 -%}
-          {%- assign key = 'collections.' | append: keys[forloop.index0] -%}
-          <a class="chip" href="{% if h == 'all' %}{{ routes.all_products_collection_url }}{% else %}{{ c.url }}{% endif %}"{% if h == collection.handle %} aria-current="page"{% endif %}>{{ key | t }}</a>
-        {%- endif -%}
-      {%- endfor -%}
+      {%- render 'shop-chips', current: collection.handle -%}
     {%- endif -%}
-  </nav>
   <div class="grid-store">
     {%- if collection.products.size > 0 -%}
       {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
@@ -44,6 +38,10 @@
   </div>
   {%- if paginate.pages > 1 -%}
     <nav class="pager" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+  {%- endif -%}
+  </div>
+  {%- if pages['digital'] != blank -%}
+    <div data-panel="digital" hidden>{% render 'shop-digital' %}</div>
   {%- endif -%}
 </section>
 {%- endpaginate -%}

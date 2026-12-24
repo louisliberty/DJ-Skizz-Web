@@ -118,28 +118,37 @@
     var qc = new URLSearchParams(window.location.search).get('c'); if (qc) setC(qc);
   }
 
-  // shop switch (Physical / Digital): open the other page with the switch at the same spot on screen
-  var MODE_KEY = 'djskizz-mode-y';
-  $$('.mode a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      try { sessionStorage.setItem(MODE_KEY, String(Math.round(a.closest('.mode').getBoundingClientRect().top))); } catch (e) {}
-    });
-  });
-  var modeNav = $('.mode');
+  // shop switch (Physical / Digital): both shop pages hold both views, so swap them in place
+  // (no reload, no scroll jump) and update the address so links, reloads and Back still work
+  var modeNav = $('[data-mode-nav]');
   if (modeNav) {
-    var modeY = null;
-    try { modeY = sessionStorage.getItem(MODE_KEY); sessionStorage.removeItem(MODE_KEY); } catch (e) {}
-    if (modeY !== null) {
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      var placeMode = function () { window.scrollTo(0, Math.max(0, modeNav.getBoundingClientRect().top + window.pageYOffset - Number(modeY))); };
-      var modeMoved = false, stopMode = function () { modeMoved = true; };
-      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopMode, { once: true, passive: true }); });
-      var replaceMode = function () { if (!modeMoved) placeMode(); };
-      placeMode();
-      // web fonts and images can shift the page after the first jump: settle again unless the visitor has scrolled
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(replaceMode);
-      window.addEventListener('load', replaceMode);
-    }
+    var panels = { physical: $('[data-panel="physical"]'), digital: $('[data-panel="digital"]') };
+    var shopH = $('[data-shop-h]'), modeNote = $('.mode-note');
+    var current = function () { var a = $('[aria-current="page"]', modeNav); return a ? a.getAttribute('data-mode') : 'physical'; };
+    var showMode = function (m) {
+      if (!panels[m]) return false;
+      var was = current();
+      if (shopH && was) shopH.setAttribute('data-h-' + was, shopH.textContent);
+      Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].hidden = k !== m; });
+      $$('[data-mode]', modeNav).forEach(function (a) {
+        if (a.getAttribute('data-mode') === m) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      if (shopH && shopH.getAttribute('data-h-' + m)) shopH.textContent = shopH.getAttribute('data-h-' + m);
+      if (modeNote && modeNote.getAttribute('data-note-' + m)) modeNote.textContent = modeNote.getAttribute('data-note-' + m);
+      return true;
+    };
+    if (window.history.replaceState) window.history.replaceState({ shopMode: current() }, '');
+    modeNav.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-mode]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      var m = a.getAttribute('data-mode');
+      if (!panels[m]) return;
+      e.preventDefault();
+      if (m === current()) return;
+      showMode(m);
+      if (window.history.pushState) window.history.pushState({ shopMode: m }, '', a.href);
+    });
+    window.addEventListener('popstate', function (e) { if (e.state && e.state.shopMode) showMode(e.state.shopMode); });
   }
 
   // product page gallery: thumbnails swap the main image

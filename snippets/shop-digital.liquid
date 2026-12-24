@@ -1,0 +1,32 @@
+{%- comment -%}
+  Digital shop grid: drum kits (sold here, added to cart) + every Release entry,
+  newest first (bought on Bandcamp). Chips filter the grid; ?c=kits opens on drum kits.
+  Params: kits (collection, optional; defaults to the drum-kits collection)
+{%- endcomment -%}
+{%- liquid
+  assign kits = kits | default: collections['drum-kits']
+  assign rels = shop.metaobjects.release.values
+  assign keys = ''
+  for r in rels
+    assign d = r.release_date.value | date: '%Y%m%d' | default: '00000000'
+    assign keys = keys | append: d | append: '-' | append: forloop.index0 | append: ','
+  endfor
+  assign order = keys | split: ',' | sort | reverse
+-%}
+<nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}" data-dshop>
+  <button type="button" class="chip" data-cat="all" aria-pressed="true">{{ 'collections.shop_all' | t }}</button>
+  {%- if rels.size > 0 -%}<button type="button" class="chip" data-cat="releases" aria-pressed="false">{{ 'shop.albums_singles' | t }}</button>{%- endif -%}
+  {%- if kits.products_count > 0 -%}<button type="button" class="chip" data-cat="kits" aria-pressed="false">{{ 'collections.drum_kits' | t }}</button>{%- endif -%}
+</nav>
+<div class="grid-store" data-dshop-grid>
+  {%- for product in kits.products -%}
+    <div class="dc-wrap" data-cats="kits">{% render 'product-card', product: product %}</div>
+  {%- endfor -%}
+  {%- for k in order -%}
+    {%- assign i = k | split: '-' | last | plus: 0 -%}
+    {% render 'release-card', release: rels[i] %}
+  {%- endfor -%}
+</div>
+{%- if rels.size == 0 and request.design_mode -%}
+  <p class="muted small">{{ 'shop.no_releases' | t }}</p>
+{%- endif -%}

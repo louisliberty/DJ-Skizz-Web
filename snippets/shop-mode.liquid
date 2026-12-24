@@ -2,6 +2,7 @@
   Physical / Digital switch at the top of the shop.
   Physical = all products except drum kits; Digital = Release entries + drum kits.
   Shows only once a page with the handle "digital" exists (template: page.digital).
+  Both shop pages hold both views ([data-panel]); theme.js swaps them in place, no reload.
   Params: active ('physical' or 'digital')
 {%- endcomment -%}
 {%- liquid
@@ -12,9 +13,9 @@
   assign phys_n = collections.all.products_count | minus: kit_n
 -%}
 {%- if dpage != blank -%}
-  <nav class="mode" aria-label="{{ 'shop.format' | t }}">
-    <a href="{{ routes.all_products_collection_url }}"{% if active == 'physical' %} aria-current="page"{% endif %}>{{ 'shop.physical' | t }}<span>{{ phys_n }}</span></a>
-    <a href="{{ dpage.url }}"{% if active == 'digital' %} aria-current="page"{% endif %}>{{ 'shop.digital' | t }}<span>{{ dig_n }}</span></a>
+  <nav class="mode" aria-label="{{ 'shop.format' | t }}" data-mode-nav>
+    <a href="{{ routes.all_products_collection_url }}" data-mode="physical"{% if active == 'physical' %} aria-current="page"{% endif %}>{{ 'shop.physical' | t }}<span>{{ phys_n }}</span></a>
+    <a href="{{ dpage.url }}" data-mode="digital"{% if active == 'digital' %} aria-current="page"{% endif %}>{{ 'shop.digital' | t }}<span>{{ dig_n }}</span></a>
   </nav>
-  <p class="mode-note">{% if active == 'digital' %}{{ 'shop.digital_note' | t }}{% else %}{{ 'shop.physical_note' | t }}{% endif %}</p>
+  <p class="mode-note" data-note-physical="{{ 'shop.physical_note' | t | escape }}" data-note-digital="{{ 'shop.digital_note' | t | escape }}">{% if active == 'digital' %}{{ 'shop.digital_note' | t }}{% else %}{{ 'shop.physical_note' | t }}{% endif %}</p>
 {%- endif -%}

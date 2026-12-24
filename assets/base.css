@@ -433,6 +433,7 @@ a.vid-i{text-decoration:none;color:inherit}
 .pc-tag{position:absolute;left:12px;bottom:12px;z-index:3;font-size:10px;padding:5px 8px;background:var(--bg);color:var(--cream)}
 .dc .pc-i{background:#1A1714}.dc .pc-i img{width:100%;height:100%;object-fit:cover}
 .dc-k{margin:4px 0 0;font-size:13px;color:var(--muted)}.dc-also{font-size:10px;color:var(--red2)}
+[data-panel][hidden]{display:none}
 .dc-wrap{display:contents}.dc-wrap[hidden],.dc[hidden]{display:none}
 /* release page */
 .rg-main.cov{background:#1A1714}.rg-main.cov .rg-cover{mix-blend-mode:normal;object-fit:cover}
