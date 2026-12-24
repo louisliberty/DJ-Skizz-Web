@@ -143,6 +143,23 @@
     fs.addEventListener('change', sync); sync();
   });
 
+  // shop switch (Physical / Digital): open the other page with the switch at the same spot on screen
+  var MODE_KEY = 'djskizz-mode-y';
+  $$('.mode a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { sessionStorage.setItem(MODE_KEY, String(Math.round(a.closest('.mode').getBoundingClientRect().top))); } catch (e) {}
+    });
+  });
+  var modeNav = $('.mode');
+  if (modeNav) {
+    var modeY = null;
+    try { modeY = sessionStorage.getItem(MODE_KEY); sessionStorage.removeItem(MODE_KEY); } catch (e) {}
+    if (modeY !== null) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, Math.max(0, modeNav.getBoundingClientRect().top + window.pageYOffset - Number(modeY)));
+    }
+  }
+
   // product page gallery: thumbnails swap the main image
   $$('[data-gallery]').forEach(function (g) {
     var main = g.parentNode.querySelector('[data-gallery-main]');
