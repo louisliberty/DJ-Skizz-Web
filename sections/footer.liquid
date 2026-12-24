@@ -6,10 +6,10 @@
     </div>
     <nav class="nav" aria-label="{{ 'general.footer_nav' | t }}">
       {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}">{{ link.title }}</a>
+        <a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a>
       {%- endfor -%}
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        <a href="{{ block.settings.url }}"{% if block.settings.url contains '://' %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
       {%- endfor -%}
     </nav>
   </div>

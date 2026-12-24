@@ -12,7 +12,8 @@
         "s0": {
           "type": "link",
           "settings": {
-            "label": "Instagram"
+            "label": "Instagram",
+            "url": "https://www.instagram.com/djskizz/"
           }
         },
         "s1": {
@@ -25,7 +26,8 @@
         "s2": {
           "type": "link",
           "settings": {
-            "label": "Spotify"
+            "label": "Spotify",
+            "url": "https://open.spotify.com/artist/1uD648fAShu4AT1hO43EFf"
           }
         },
         "s3": {
