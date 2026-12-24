@@ -139,6 +139,15 @@
       if (dig) dig.hidden = !digital;
       if (note) note.hidden = !digital;
     }
+    // a format with its own photo shows it in the gallery when picked
+    var grid = fs.closest('.rg-grid'), galMain = grid && $('[data-gallery-main]', grid);
+    fs.addEventListener('change', function () {
+      var c = $('input:checked', fs), src = c && c.getAttribute('data-media');
+      if (!src || !galMain) return;
+      galMain.src = src; galMain.removeAttribute('srcset');
+      if (galMain.parentNode.classList.contains('rg-main')) galMain.parentNode.classList.remove('cov');
+      $$('.rg-th', grid).forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-src') === src ? 'true' : 'false'); });
+    });
     if (cartBtn) cartBtn.addEventListener('click', function () {
       var c = $('input:checked', fs); if (!c || c.getAttribute('data-kind') !== 'physical') return;
       add({ id: c.getAttribute('data-id'), name: c.getAttribute('data-name'), img: c.getAttribute('data-img') });
