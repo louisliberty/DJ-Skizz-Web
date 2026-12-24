@@ -51,7 +51,12 @@
     "add_short": "Add",
     "add_named": "Add {{ title }} to cart",
     "pick_collection": "choose a collection in the theme editor (hidden until it has products).",
-    "show_image": "Show image {{ n }} of {{ total }}"
+    "show_image": "Show image {{ n }} of {{ total }}",
+    "good_to_know": "Good to know",
+    "callout_preorder": "Pre-order",
+    "callout_limited": "Limited pressing",
+    "callout_shipping": "Shipping",
+    "callout_note": "Note"
   },
   "newsletter": {
     "label": "Newsletter",

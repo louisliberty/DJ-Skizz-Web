@@ -147,6 +147,8 @@ Do the steps in this order.
 
 **b. Add a variant metafield** (Settings → Custom data → Variants): `custom.format_note`, single line text. It's the small line under a format, like "Limited to 150 copies worldwide". The values are in `setup/format-notes.csv`.
 
+**b2. Add a product metafield for buying notes** (Settings → Custom data → Products): `custom.callouts`, **multi-line text**, one note per line. These are short notes like "Pre-order, ships around …", "Only 100 pressed" or "Ships in 1-2 weeks". They show in a callout box under the buy button. Each line gets a label and icon from its wording: Pre-order, Limited pressing, Shipping or Note. The merged import fills them in. For other products, the notes are in `setup/callouts.csv` (currently only the Smoke crewneck); move the line out of that product's description into the field.
+
 **c. Import the merged products.** Products → Import → `setup/products-merged.csv`.
 
 - It holds 15 album products, with formats as options, the photos of every old format, the description, artist and tracklist.

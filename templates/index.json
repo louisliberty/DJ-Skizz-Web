@@ -3,10 +3,10 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "btn1_link": "/collections/music",
+        "btn1_link": "/collections/all?c=music",
         "btn2_link": "/pages/digital?c=kits",
         "eyebrow": "Producer · DJ · Brooklyn, NY",
-        "btn1_label": "Shop vinyl & CDs",
+        "btn1_label": "Shop music",
         "btn2_label": "Shop drum kits"
       }
     },

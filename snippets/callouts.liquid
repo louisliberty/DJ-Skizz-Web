@@ -1,0 +1,41 @@
+{%- comment -%}
+  Callout box for short buying notes, under the buy button.
+  Params: text (multi-line: one note per line; product metafield custom.callouts)
+  Each line gets a label and icon from its wording:
+  "pre-order" -> Pre-order; "artist copies" -> Note; "pressed / limited / copies" -> Limited pressing;
+  "ships in / shipping" -> Shipping; anything else -> Note.
+{%- endcomment -%}
+{%- if text != blank -%}
+  {%- assign lines = text | newline_to_br | split: '<br />' -%}
+  <ul class="callout" aria-label="{{ 'products.good_to_know' | t }}">
+    {%- for raw in lines -%}
+      {%- assign line = raw | strip -%}
+      {%- if line == blank -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign low = line | downcase
+        assign k = 'note'
+        if low contains 'pre-order' or low contains 'preorder' or low contains 'pre order'
+          assign k = 'preorder'
+        elsif low contains 'artist copies' or low contains 'bend on corners'
+          assign k = 'note'
+        elsif low contains 'pressed' or low contains 'repress' or low contains 'limited' or low contains 'copies'
+          assign k = 'limited'
+        elsif low contains 'ships in' or low contains 'shipping' or low contains 'ship '
+          assign k = 'shipping'
+        endif
+        assign lk = 'products.callout_' | append: k
+      -%}
+      <li class="co co-{{ k }}">
+        <span class="co-ic">
+          {%- case k -%}
+            {%- when 'preorder' -%}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            {%- when 'limited' -%}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+            {%- when 'shipping' -%}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+            {%- else -%}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+          {%- endcase -%}
+        </span>
+        <span class="co-t"><span class="m co-l">{{ lk | t }}</span>{{ line }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

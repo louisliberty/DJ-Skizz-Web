@@ -65,7 +65,7 @@
           {%- if rn > 0 %} · {{ 'release.tracks' | t: count: rn }}{% endif -%}
           {%- if rel.release_date != blank %} · {{ rel.release_date.value | date: '%Y' }}{% endif -%}
         </p>
-        {% render 'format-picker', release: rel, products: rel.products.value %}
+        {% render 'format-picker', release: rel, products: rel.products.value, callouts: mf.callouts.value %}
         </div><div class="rel-info">
         {%- if product.description != blank -%}<div class="body rte rel-body">{{ product.description }}</div>{%- endif -%}
       {%- else -%}
@@ -98,6 +98,7 @@
           </button>
           <p class="form-msg small" data-form-msg role="status"></p>
         {%- endform -%}
+        {% render 'callouts', text: mf.callouts.value %}
         {%- if section.settings.shipping_note != blank -%}<p class="muted small">{{ section.settings.shipping_note }}</p>{%- endif -%}
 
       {%- endif -%}

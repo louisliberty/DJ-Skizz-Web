@@ -3,7 +3,8 @@
   variants, the digital version from Bandcamp, then sold-out variants), the buy
   button that follows the choice, and the instrumentals / Spotify links.
   Used by the product page (a release product) and the release page.
-  Params: release (metaobject), products (array: the release's products; merch is skipped)
+  Params: release (metaobject), products (array: the release's products; merch is skipped),
+          callouts (optional text: short notes shown under the buy button)
 
   Labels: variant title, or product metafield custom.format_label (+ variant title).
   Notes: variant metafield custom.format_note, else product metafield custom.format_note.
@@ -78,6 +79,7 @@
   {%- endif -%}
   <p class="form-msg small" data-form-msg role="status"></p>
 </div>
+{% render 'callouts', text: callouts %}
 {%- if r.instrumentals_url != blank -%}
   <p class="rel-more">{{ 'release.instrumentals' | t }}{% if r.instrumentals_price != blank %} · ${{ r.instrumentals_price.value | remove: '$' }}{% endif %} · <a href="{{ r.instrumentals_url.value }}" target="_blank" rel="noopener">{{ 'release.on_bandcamp' | t }} ↗</a></p>
 {%- endif -%}
