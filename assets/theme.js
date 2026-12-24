@@ -324,4 +324,15 @@
     panel.addEventListener('click', function (e) { if (e.target.closest('.chip[data-cat]')) setTimeout(function () { fmtView(panel); }, 0); });
     setTimeout(function () { fmtView(panel); }, 0);
   });
+  // preselect a format from the link (?variant=<id> on Shopify, ?format=<value>), e.g. from the
+  // homepage price rows; on phones, scroll to the format list so the buy button is in view
+  (function () {
+    var q = new URLSearchParams(location.search), want = q.get('variant') || q.get('format');
+    if (!want) return;
+    var inp = Array.prototype.filter.call(document.querySelectorAll('input[name=fmt]'), function (i) { return i.value === want && !i.disabled; })[0];
+    if (!inp) return;
+    inp.checked = true; inp.dispatchEvent(new Event('change', { bubbles: true }));
+    var fs = inp.closest('.rel-buy') || inp.closest('[data-formats]');
+    if (fs && window.innerWidth <= 900) setTimeout(function () { fs.scrollIntoView({ block: 'start' }); }, 60);
+  })();
 })();

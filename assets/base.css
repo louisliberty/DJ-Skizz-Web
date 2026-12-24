@@ -856,3 +856,12 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 }
 .cat>:nth-child(n+6){display:none}
 @media (max-width:900px){.cat>:nth-child(6){display:block}.cat>:nth-child(n+7){display:none}.cat .big{order:9}.cat>:nth-child(6){order:10}}
+
+/* featured release: price rows link to the album page with that format chosen */
+.lr-fmts a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--cream)}
+.lr-fmts a span:last-child{display:inline-flex;align-items:center;gap:10px;font:600 15px 'IBM Plex Mono',monospace}
+.lr-fmts a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.lr-go{color:var(--muted);transition:transform .15s}
+.lr-fmts a:hover .lr-go{transform:translateX(3px);color:var(--cream)}
+[data-formats],.rel-buy{scroll-margin-top:80px}
+@media (max-width:900px){.lr-fmts a{padding:12px 0;min-height:44px}}

@@ -1,6 +1,7 @@
 {%- comment -%}
   Homepage [01] Latest release: big cover left; title, artist, meta line, featuring line,
-  a price row per available format (+ the digital price from the Release entry) and two buttons.
+  a price row per available format (+ the digital price from the Release entry), each linking to the
+  product page with that format already chosen (?variant= / ?format=digital), and two buttons.
   Pick the product (the album with its format variants) and, optionally, its Release entry.
   Empty fields fall back to the settings below, so the section works before products exist.
 {%- endcomment -%}
@@ -46,18 +47,18 @@
     <div class="lr-fmts">
       {%- if p != blank -%}
         {%- for v in p.variants -%}
-          {%- if v.available -%}<div><span>{% if p.has_only_default_variant %}{{ p.metafields.custom.format_label.value | default: p.type }}{% else %}{{ v.title }}{% endif %}</span><span>{{ v.price | money_without_trailing_zeros }}</span></div>{%- endif -%}
+          {%- if v.available -%}<a href="{{ p.url }}?variant={{ v.id }}"><span>{% if p.has_only_default_variant %}{{ p.metafields.custom.format_label.value | default: p.type }}{% else %}{{ v.title }}{% endif %}</span><span>{{ v.price | money_without_trailing_zeros }}{% render 'icon-go' %}</span></a>{%- endif -%}
         {%- endfor -%}
       {%- else -%}
         {%- if section.settings.fallback_formats != blank -%}
           {%- assign rows = section.settings.fallback_formats | newline_to_br | split: '<br />' -%}
-          {%- for row in rows -%}{%- assign cells = row | strip | split: '|' -%}<div><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}</span></div>{%- endfor -%}
+          {%- for row in rows -%}{%- assign cells = row | strip | split: '|' -%}<a href="{{ url }}"><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}{% render 'icon-go' %}</span></a>{%- endfor -%}
         {%- endif -%}
       {%- endif -%}
       {%- if rel != blank and rel.digital_price != blank -%}
-        <div><span>{{ 'shop.digital_kind' | t: kind: rel.kind.value }}</span><span>${{ rel.digital_price.value | remove: '$' }}</span></div>
+        <a href="{{ url }}?format=digital"><span>{{ 'shop.digital_kind' | t: kind: rel.kind.value }}</span><span>${{ rel.digital_price.value | remove: '$' }}{% render 'icon-go' %}</span></a>
       {%- elsif section.settings.digital_row != blank -%}
-        {%- assign cells = section.settings.digital_row | split: '|' -%}<div><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}</span></div>
+        {%- assign cells = section.settings.digital_row | split: '|' -%}<a href="{{ url }}?format=digital"><span>{{ cells[0] | strip }}</span><span>{{ cells[1] | strip }}{% render 'icon-go' %}</span></a>
       {%- endif -%}
     </div>
     <div class="ctas">
