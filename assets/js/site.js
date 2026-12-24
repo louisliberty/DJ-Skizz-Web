@@ -296,4 +296,37 @@
       items.forEach(function (c) { grid.appendChild(c); });
     });
   });
+  // format view: with Vinyl or CDs on, every album card shows its cover as a record or CD
+  // (vinyl color read from the variant name), and that format's price and stock
+  // (data-t-<fmt>, data-p-<fmt>, data-so-<fmt>). All, Cassettes and Merch show plain covers.
+  var DISC = [['rose gold', '#C9958A'], ['pink', '#E58FB0'], ['red', '#B3261E'], ['yellow', '#E8C547'], ['orange', '#E07A2E'],
+    ['blue', '#2F5FA8'], ['green', '#3F7A4A'], ['clear', 'rgba(236,231,222,.72)'], ['white', '#F4F1EA'], ['splatter', '#7D7266'], ['gold', '#C8A24A']];
+  function discColor(t) { t = (t || '').toLowerCase(); for (var i = 0; i < DISC.length; i++) if (t.indexOf(DISC[i][0]) > -1) return DISC[i][1]; return '#161412'; }
+  function fmtView(panel) {
+    var on = panel.querySelector('.chip[aria-pressed="true"]'), cat = on ? on.getAttribute('data-cat') : 'all';
+    Array.prototype.forEach.call(panel.querySelectorAll('.pc'), function (c) {
+      var pr = c.querySelector('.pc-p'), box = c.querySelector('.pc-i');
+      if (!pr || !box || !box.querySelector('img')) return;
+      if (!c._o) c._o = { p: pr.innerHTML, so: c.classList.contains('pc-so') };
+      var o = c._o, has = c.hasAttribute('data-p-' + cat);
+      Array.prototype.forEach.call(box.querySelectorAll('.so-f,.fv-disc'), function (x) { x.remove(); });
+      box.classList.remove('fv-vinyl', 'fv-cd');
+      Array.prototype.forEach.call(box.querySelectorAll('.so,.pc-new'), function (t) { t.hidden = has; });
+      if (has) {
+        pr.textContent = c.getAttribute('data-p-' + cat);
+        var so = c.getAttribute('data-so-' + cat) === '1';
+        c.classList.toggle('pc-so', so);
+        if (so) { var t = document.createElement('span'); t.className = 'm so so-f'; t.textContent = c.getAttribute('data-so-label') || 'Sold out'; box.insertBefore(t, box.firstChild); }
+        if (cat === 'vinyl' || cat === 'cd') {
+          var d = document.createElement('span'); d.className = 'fv-disc'; d.setAttribute('aria-hidden', 'true');
+          if (cat === 'vinyl') d.style.setProperty('--disc', discColor(c.getAttribute('data-t-vinyl')));
+          box.classList.add('fv-' + cat); box.appendChild(d);
+        }
+      } else { pr.innerHTML = o.p; c.classList.toggle('pc-so', o.so); }
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function (panel) {
+    panel.addEventListener('click', function (e) { if (e.target.closest('.chip[data-cat]')) setTimeout(function () { fmtView(panel); }, 0); });
+    setTimeout(function () { fmtView(panel); }, 0);
+  });
 })();
