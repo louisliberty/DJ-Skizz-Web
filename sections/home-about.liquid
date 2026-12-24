@@ -1,8 +1,11 @@
-{%- comment -%} Homepage [04] About: studio photo left, one-paragraph lead and two links right. {%- endcomment -%}
+{%- comment -%}
+  Homepage About strip. Desktop: photo left, heading + text + links right.
+  Phones: heading, then photo, then text and links (same order as the other sections).
+{%- endcomment -%}
 <section class="wrap sec ab">
+  <h2 class="d h2 ab-h">{{ section.settings.heading }}</h2>
   {% render 'img', image: section.settings.image, asset: section.settings.asset, alt: section.settings.image_alt, width: 1000, class: 'ab-img', sizes: '(max-width: 900px) 92vw, 760px' %}
-  <div>
-    <p class="m idx">{{ section.settings.eyebrow }}</p>
+  <div class="ab-tx">
     <p class="ab-lead">{{ section.settings.text }}</p>
     <div class="ab-ln">
       {%- if section.settings.link1_label != blank -%}<a class="lnk" href="{{ section.settings.link1 }}">{{ section.settings.link1_label }}</a>{%- endif -%}
@@ -18,9 +21,9 @@
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "text", "id": "asset", "label": "Bundled photo file", "default": "dj-skizz-studio.jpg" },
     { "type": "text", "id": "image_alt", "label": "Photo description", "default": "DJ Skizz at his MPC in his Brooklyn studio" },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "About" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "About Skizz" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Brooklyn-based producer and DJ behind beats for Sean Price, Roc Marciano, M.O.P., Griselda and CRIMEAPPLE. Co-founder of Different Worlds Music Group." },
-    { "type": "text", "id": "link1_label", "label": "Link 1 label", "default": "About Skizz" },
+    { "type": "text", "id": "link1_label", "label": "Link 1 label", "default": "More about Skizz" },
     { "type": "url", "id": "link1", "label": "Link 1", "default": "/pages/about" },
     { "type": "text", "id": "link2_label", "label": "Link 2 label", "default": "DWMG" },
     { "type": "url", "id": "link2", "label": "Link 2", "default": "/pages/dwmg" }
