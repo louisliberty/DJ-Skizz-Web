@@ -17,5 +17,4 @@
     <a href="{{ routes.all_products_collection_url }}" data-mode="physical"{% if active == 'physical' %} aria-current="page"{% endif %}>{{ 'shop.physical' | t }}<span>{{ phys_n }}</span></a>
     <a href="{{ dpage.url }}" data-mode="digital"{% if active == 'digital' %} aria-current="page"{% endif %}>{{ 'shop.digital' | t }}<span>{{ dig_n }}</span></a>
   </nav>
-  <p class="mode-note" data-note-physical="{{ 'shop.physical_note' | t | escape }}" data-note-digital="{{ 'shop.digital_note' | t | escape }}">{% if active == 'digital' %}{{ 'shop.digital_note' | t }}{% else %}{{ 'shop.physical_note' | t }}{% endif %}</p>
 {%- endif -%}
