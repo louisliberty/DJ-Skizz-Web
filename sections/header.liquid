@@ -22,7 +22,7 @@
       {%- for link in section.settings.menu.links -%}
         <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {%- else -%}
-        <a href="{{ routes.collections_url }}/music">Vinyl &amp; CDs</a><a href="{% if pages['digital'] != blank %}{{ pages['digital'].url }}?c=kits{% else %}{{ routes.collections_url }}/drum-kits{% endif %}">Drum Kits</a><a href="{{ routes.collections_url }}/merch">Merch</a><a href="/pages/videos">Videos</a><a href="/pages/dwmg">DWMG</a><a href="/pages/about">About</a>
+        <a href="{{ routes.all_products_collection_url }}?c=music">Music</a><a href="{% if pages['digital'] != blank %}{{ pages['digital'].url }}?c=kits{% else %}{{ routes.collections_url }}/drum-kits{% endif %}">Drum Kits</a><a href="{{ routes.collections_url }}/merch">Merch</a><a href="/pages/videos">Videos</a><a href="/pages/dwmg">DWMG</a><a href="/pages/about">About</a>
       {%- endfor -%}
     </nav>
     <a class="cart-btn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.open' | t }}">{% render 'icon', name: 'bag' %}<span><span class="cart-word">{{ 'cart.short' | t }} · </span><span data-cart-count>{{ cart.item_count }}</span></span></a>

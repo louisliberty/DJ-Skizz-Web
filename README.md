@@ -17,7 +17,7 @@ This is the `shopify-theme` branch: the production version of the DJ Skizz site,
 | About | `page.about.json` | Theme editor |
 | DWMG (label) | `page.dwmg.json` | Theme editor: intro, facts, releases, artists, story, contact |
 | Contact | `page.contact.json` | Contact form (name, email, phone, topic, message). Messages go to the store's sender email |
-| Shop pages | `collection.json` | Shopify products and collections, with category chips (All · Vinyl & CDs · Test pressings · Drum kits · Merch) |
+| Shop pages | `collection.json` | Shopify products and collections, with the Physical · Digital switch and category chips (Physical: All · Vinyl · CDs · Cassettes · Merch; Digital: All · Albums · EPs · Singles · Drum Kits) |
 | Release / product | `product.json` | Product details plus metafields (see below) |
 | Cart, search, 404, blog, password, gift card | Standard templates | |
 
@@ -63,7 +63,7 @@ Then create these **automated collections** (Products → Collections → Create
 
 | Collection | Handle | Condition |
 |---|---|---|
-| Vinyl & CDs | `music` | Product type contains Vinyl **or** Disc **or** CD **or** Cassette **or** Record **or** Test (any condition) |
+| Music | `music` | Product type contains Vinyl **or** Disc **or** CD **or** Cassette **or** Record **or** Test (any condition) |
 | Test pressings | `test-pressings` | Product type contains Test |
 | Drum kits | `drum-kits` | Product type contains Kit |
 | Merch | `merch` | Product type is equal to Merch |
@@ -76,7 +76,7 @@ The category chips on the shop pages appear automatically for these handles (a c
 
 Go to **Online Store → Navigation → Main menu** and add these links:
 
-- Vinyl & CDs → `/collections/music`
+- Music → `/collections/all?c=music` (the shop's Physical view, music only; the Digital switch is right there)
 - Drum Kits → `/pages/digital?c=kits` (or `/collections/drum-kits` until the Digital page exists)
 - Merch → `/collections/merch`
 - Videos → `/pages/videos`
