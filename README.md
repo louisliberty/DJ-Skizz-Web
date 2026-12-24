@@ -77,7 +77,7 @@ The category chips on the shop pages appear automatically for these handles (a c
 Go to **Online Store → Navigation → Main menu** and add these links:
 
 - Vinyl & CDs → `/collections/music`
-- Drum Kits → `/collections/drum-kits`
+- Drum Kits → `/pages/digital?c=kits` (or `/collections/drum-kits` until the Digital page exists)
 - Merch → `/collections/merch`
 - Videos → `/pages/videos`
 - DWMG → `/pages/dwmg`
@@ -115,6 +115,47 @@ Set these once:
 - **Footer:** add Instagram, YouTube and Spotify links.
 - **Videos:** paste each YouTube link and upload thumbnails.
 - **Discography and Videos:** release covers and video thumbnails can be uploaded per block. Until they are, the theme uses the images bundled in `assets/`.
+
+### 7. Digital releases (the Physical / Digital switch and release pages)
+
+Digital albums and singles are sold on Bandcamp. The site lists them, plays them and links to Bandcamp to buy. Each release gets one page that offers every format: the physical versions from Shopify (added to cart here) and the digital version (bought on Bandcamp).
+
+**a. Create the "Release" metaobject** (Settings → Custom data → Metaobjects → Add definition)
+
+- Name: `Release`, type handle: `release`
+- Fields (use these exact keys):
+
+| Key | Type | Example |
+|---|---|---|
+| `title` | Single line text (display name) | Rose Gold |
+| `artist` | Single line text | CRIMEAPPLE x DJ Skizz |
+| `kind` | Single line text | Album, EP or Single |
+| `release_date` | Date | 2025-05-23 |
+| `track_count` | Integer | 12 |
+| `cover` | File (image) | the cover art |
+| `digital_price` | Single line text | 20 |
+| `bandcamp_url` | URL | https://djskizz.bandcamp.com/album/rose-gold |
+| `bandcamp_embed` | Single line text | album=1913850651 (a single track: track=302751091) |
+| `spotify_url` | URL | optional |
+| `instrumentals_url` | URL | optional, the instrumental version on Bandcamp |
+| `instrumentals_price` | Single line text | optional |
+| `products` | Product, list of products | the physical versions and merch |
+
+- Access: turn on **Storefronts**, and turn on **Publish entries as web pages** (Online Store) with the template `release`. Each entry then gets its own page.
+
+**b. Add the 18 releases.** Every value is in `setup/releases.csv` (one row per release, in the order they should appear). The last column links to the Bandcamp cover art to download and upload as `cover`. The `products` column lists the product handles to pick.
+
+**c. Optional short format names.** Add two product metafields (Settings → Custom data → Products), both single line text: `custom.format_label` (e.g. "Vinyl LP · Black") and `custom.format_note` (e.g. "130 made"). The release page uses them for the format list; without them it shows the product title. Suggested values are in `setup/format-labels.csv`.
+
+**d. Create the Digital page.** Online Store → Pages → Add page: title `Digital`, template `page.digital`. Its URL must end in `/pages/digital`. Once it exists:
+
+- The shop shows the **Physical · Digital** switch.
+- Drum kits move to the Digital side (they still add to cart here).
+- Physical cards with a digital version get a "+ Digital" tag.
+- Product pages for those items show an "Also digital" box with the Bandcamp link.
+- Point the menu's "Drum Kits" item at `/pages/digital?c=kits`.
+
+Stock: physical stock always comes from Shopify. Bandcamp keeps its own count, so keep the two in step.
 
 ## Making updates
 

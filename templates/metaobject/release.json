@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-release", "settings": { "show_more": true, "more_heading": "More from the shop" } }
+  },
+  "order": ["main"]
+}

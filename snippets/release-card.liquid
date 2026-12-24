@@ -1,0 +1,48 @@
+{%- comment -%}
+  Digital card for a Release entry: cover, artist, title, "Digital album · Also on CD",
+  digital price and a Buy button that opens Bandcamp. The card links to the release page.
+  Params: release (metaobject)
+{%- endcomment -%}
+{%- liquid
+  assign r = release
+  assign url = r.system.url | default: r.bandcamp_url.value
+  assign cover = r.cover.value
+  if cover == blank
+    assign cover = r.products.value.first.featured_media
+  endif
+  assign kind = r.kind.value | default: 'Album'
+  assign also = ''
+  for p in r.products.value
+    assign hs = p.collections | map: 'handle'
+    if p.available
+      unless hs contains 'merch'
+        assign fl = p.metafields.custom.format_label.value | default: p.type
+        assign fl1 = fl | split: ' · ' | first
+        unless also contains fl1
+          if also != blank
+            assign also = also | append: ' & '
+          endif
+          assign also = also | append: fl1
+        endunless
+      endunless
+    endif
+  endfor
+-%}
+<article class="pc dc" data-cats="releases">
+  <a class="pc-i" href="{{ url }}" tabindex="-1" aria-hidden="true">
+    {%- if cover != blank -%}
+      {{ cover | image_url: width: 700 | image_tag: alt: '', loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 900px) 45vw, 300px' }}
+    {%- else -%}
+      <span class="d pc-ph">{{ r.title.value }}</span>
+    {%- endif -%}
+  </a>
+  {%- if r.artist != blank -%}<p class="m pc-a">{{ r.artist.value }}</p>{%- endif -%}
+  <h3 class="pc-t"><a href="{{ url }}">{{ r.title.value }}</a></h3>
+  <p class="dc-k">{{ 'shop.digital_kind' | t: kind: kind }}{% if also != blank %} · <span class="m dc-also">{{ 'shop.also_on' | t: formats: also }}</span>{% endif %}</p>
+  <div class="pc-b">
+    <span class="pc-p">{%- if r.digital_price != blank -%}${{ r.digital_price.value | remove: '$' }}{%- endif -%}</span>
+    {%- if r.bandcamp_url != blank -%}
+      <a class="btn btn-s add" href="{{ r.bandcamp_url.value }}" target="_blank" rel="noopener" aria-label="{{ 'shop.buy_on_bandcamp_named' | t: title: r.title.value | escape }}">{{ 'products.buy' | t }} <span aria-hidden="true">↗</span></a>
+    {%- endif -%}
+  </div>
+</article>

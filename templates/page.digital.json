@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-digital", "settings": { "eyebrow": "Shop" } }
+  },
+  "order": ["main"]
+}

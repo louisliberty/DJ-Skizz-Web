@@ -20,7 +20,8 @@
     {%- if section.settings.button_label != blank -%}<a class="btn btn-s" href="{{ link }}">{{ section.settings.button_label }}</a>{%- endif -%}
   </div>
   <div class="grid-store">
-    {% render 'product-list', products: coll.products, limit: section.settings.limit, sold_out: section.settings.show_sold_out %}
+    {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
+    {% render 'product-list', products: coll.products, limit: section.settings.limit, sold_out: section.settings.show_sold_out, digital: digital %}
   </div>
 </section>
 {%- elsif request.design_mode -%}

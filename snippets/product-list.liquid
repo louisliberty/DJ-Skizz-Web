@@ -1,24 +1,35 @@
 {%- comment -%}
   Renders product cards with available products first, then sold-out ones.
-  Params: products (array), limit (number, optional), sold_out (bool, default true)
+  Params: products (array), limit (number, optional), sold_out (bool, default true),
+          digital (",handle," list from release-handles, optional),
+          skip (collection handle whose products are left out, optional)
 {%- endcomment -%}
 {%- liquid
   assign max = limit | default: 1000
   assign shown = 0
 -%}
-{%- for product in products -%}
-  {%- if product.available and shown < max -%}
-    {%- assign shown = shown | plus: 1 -%}
-    {% render 'product-card', product: product %}
-  {%- endif -%}
-{%- endfor -%}
-{%- unless sold_out == false -%}
+{%- for pass in (1..2) -%}
+  {%- if pass == 2 and sold_out == false -%}{%- break -%}{%- endif -%}
   {%- for product in products -%}
-    {%- unless product.available -%}
-      {%- if shown < max -%}
-        {%- assign shown = shown | plus: 1 -%}
-        {% render 'product-card', product: product %}
-      {%- endif -%}
-    {%- endunless -%}
+    {%- liquid
+      if pass == 1
+        assign want = product.available
+      else
+        assign want = true
+        if product.available
+          assign want = false
+        endif
+      endif
+      if want and skip != blank
+        assign hs = product.collections | map: 'handle'
+        if hs contains skip
+          assign want = false
+        endif
+      endif
+    -%}
+    {%- if want and shown < max -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {% render 'product-card', product: product, digital: digital %}
+    {%- endif -%}
   {%- endfor -%}
-{%- endunless -%}
+{%- endfor -%}

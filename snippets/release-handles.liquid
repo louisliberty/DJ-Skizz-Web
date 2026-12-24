@@ -1,0 +1,6 @@
+{%- comment -%}
+  Outputs ",handle,handle," for every product linked to a Release entry
+  (Settings > Custom data > Metaobjects > Release > Physical versions).
+  Capture it and pass it to product-list / product-card as `digital`, so
+  physical cards that also have a digital version get a "+ Digital" tag.
+{%- endcomment -%},{%- for r in shop.metaobjects.release.values -%}{%- for p in r.products.value -%}{{ p.handle }},{%- endfor -%}{%- endfor -%}

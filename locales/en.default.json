@@ -88,7 +88,27 @@
     "label": "Label",
     "producer": "Produced by",
     "featuring": "Featuring",
-    "tracklist": "Tracklist"
+    "tracklist": "Tracklist",
+    "tracks": {
+      "one": "{{ count }} track",
+      "other": "{{ count }} tracks"
+    },
+    "choose_format": "Choose a format",
+    "digital_kind": "Digital {{ kind }}",
+    "digital_note": "Download from Bandcamp · MP3, FLAC and more",
+    "buy_digital": "Buy digital on Bandcamp",
+    "bandcamp_note": "Opens Bandcamp in a new tab. Pay there and download right away.",
+    "instrumentals": "Also: the instrumentals",
+    "on_bandcamp": "on Bandcamp",
+    "stream_spotify": "Stream on Spotify",
+    "listen": "Listen",
+    "play_album": "Play the album",
+    "play_single": "Play the single",
+    "merch": "Merch from this release",
+    "shop_all": "Shop all",
+    "also_digital": "Also digital",
+    "buy_on_bandcamp": "Buy on Bandcamp",
+    "see_release": "See the release"
   },
   "collections": {
     "empty": "Nothing here yet. Check back soon.",
@@ -122,5 +142,18 @@
     "sent_title": "Message sent",
     "sent_text": "Thanks for reaching out. We'll get back to you soon.",
     "error": "Please check the form:"
+  },
+  "shop": {
+    "format": "Physical or digital",
+    "physical": "Physical",
+    "digital": "Digital",
+    "physical_note": "Vinyl, CDs, cassettes and merch, shipped from the shop.",
+    "digital_note": "Albums and singles download from Bandcamp. Drum kits download right here.",
+    "plus_digital": "+ Digital",
+    "digital_kind": "Digital {{ kind }}",
+    "also_on": "Also on {{ formats }}",
+    "albums_singles": "Albums & singles",
+    "buy_on_bandcamp_named": "Buy {{ title }} on Bandcamp",
+    "no_releases": "No releases yet: add entries under Settings > Custom data > Metaobjects > Release."
   }
 }

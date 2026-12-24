@@ -93,6 +93,31 @@
     });
   });
 
+  // release page: the chosen format decides the button (add to cart, or buy on Bandcamp)
+  $$('[data-formats]').forEach(function (fs) {
+    var box = fs.parentNode, cart = $('[data-buy-cart]', box), dig = $('[data-buy-digital]', box), note = $('[data-buy-note]', box);
+    function sync() {
+      var c = $('input:checked', fs), digital = !!c && c.getAttribute('data-kind') === 'digital';
+      if (cart) { cart.hidden = !c || digital; if (c && !digital) cart.setAttribute('data-add', c.value); }
+      if (dig) dig.hidden = !digital;
+      if (note) note.hidden = !digital;
+    }
+    fs.addEventListener('change', sync); sync();
+  });
+
+  // digital shop: chips filter the grid (?c=kits opens on drum kits)
+  var ds = $('[data-dshop]'), dg = $('[data-dshop-grid]');
+  if (ds && dg) {
+    var setC = function (c) {
+      var btn = ds.querySelector('[data-cat="' + c + '"]') || ds.querySelector('[data-cat="all"]');
+      c = btn.getAttribute('data-cat');
+      $$('[data-cat]', ds).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      $$('[data-cats]', dg).forEach(function (x) { x.hidden = !(c === 'all' || x.getAttribute('data-cats') === c); });
+    };
+    ds.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setC(b.getAttribute('data-cat')); });
+    var qc = new URLSearchParams(window.location.search).get('c'); if (qc) setC(qc);
+  }
+
   // product page gallery: thumbnails swap the main image
   $$('[data-gallery]').forEach(function (g) {
     var main = g.parentNode.querySelector('[data-gallery-main]');
@@ -102,6 +127,7 @@
       main.src = b.getAttribute('data-src');
       if (b.getAttribute('data-srcset')) main.srcset = b.getAttribute('data-srcset'); else main.removeAttribute('srcset');
       main.alt = b.getAttribute('data-alt') || '';
+      if (main.parentNode.classList.contains('rg-main')) main.parentNode.classList.toggle('cov', b.classList.contains('cov'));
       $$('.rg-th', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     });
   });

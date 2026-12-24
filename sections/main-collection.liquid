@@ -7,6 +7,7 @@
     </div>
     {%- if collection.description != blank -%}<div class="muted side">{{ collection.description }}</div>{%- elsif section.settings.text != blank -%}<p class="muted side">{{ section.settings.text }}</p>{%- endif -%}
   </div>
+  {% render 'shop-mode', active: 'physical' %}
   <nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}">
     {%- if section.blocks.size > 0 -%}
       {%- for block in section.blocks -%}
@@ -16,8 +17,8 @@
         {%- endif -%}
       {%- endfor -%}
     {%- else -%}
-      {%- assign handles = 'all,music,test-pressings,drum-kits,merch' | split: ',' -%}
-      {%- assign keys = 'shop_all,music,test_pressings,drum_kits,merch' | split: ',' -%}
+      {%- assign handles = 'all,music,test-pressings,merch' | split: ',' -%}
+      {%- assign keys = 'shop_all,music,test_pressings,merch' | split: ',' -%}
       {%- for h in handles -%}
         {%- assign c = collections[h] -%}
         {%- if h == 'all' or c.products_count > 0 -%}
@@ -29,7 +30,14 @@
   </nav>
   <div class="grid-store">
     {%- if collection.products.size > 0 -%}
-      {% render 'product-list', products: collection.products %}
+      {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
+      {%- liquid
+        assign skip = ''
+        if collection.handle == 'all' and pages['digital'] != blank
+          assign skip = 'drum-kits'
+        endif
+      -%}
+      {% render 'product-list', products: collection.products, digital: digital, skip: skip %}
     {%- else -%}
       <p class="muted">{{ 'collections.empty' | t }}</p>
     {%- endif -%}
@@ -46,7 +54,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
     { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Everything" },
-    { "type": "text", "id": "text", "label": "Text when the collection has no description", "default": "Vinyl, CDs, test pressings, drum kits and merch. Small runs; sold-out titles stay listed so you can see the catalog." }
+    { "type": "text", "id": "text", "label": "Text when the collection has no description", "default": "Small runs; sold-out titles stay listed so you can see the catalog." }
   ],
   "blocks": [
     {

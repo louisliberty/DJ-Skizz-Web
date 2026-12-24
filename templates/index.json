@@ -4,7 +4,7 @@
       "type": "hero",
       "settings": {
         "btn1_link": "/collections/music",
-        "btn2_link": "/collections/drum-kits",
+        "btn2_link": "/pages/digital?c=kits",
         "eyebrow": "Producer · DJ · Brooklyn, NY",
         "btn1_label": "Shop vinyl & CDs",
         "btn2_label": "Shop drum kits"

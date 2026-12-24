@@ -1,0 +1,20 @@
+{%- comment -%}
+  Physical / Digital switch at the top of the shop.
+  Physical = all products except drum kits; Digital = Release entries + drum kits.
+  Shows only once a page with the handle "digital" exists (template: page.digital).
+  Params: active ('physical' or 'digital')
+{%- endcomment -%}
+{%- liquid
+  assign dpage = pages['digital']
+  assign kit_n = collections['drum-kits'].products_count | default: 0
+  assign rel_n = shop.metaobjects.release.values.size | default: 0
+  assign dig_n = kit_n | plus: rel_n
+  assign phys_n = collections.all.products_count | minus: kit_n
+-%}
+{%- if dpage != blank -%}
+  <nav class="mode" aria-label="{{ 'shop.format' | t }}">
+    <a href="{{ routes.all_products_collection_url }}"{% if active == 'physical' %} aria-current="page"{% endif %}>{{ 'shop.physical' | t }}<span>{{ phys_n }}</span></a>
+    <a href="{{ dpage.url }}"{% if active == 'digital' %} aria-current="page"{% endif %}>{{ 'shop.digital' | t }}<span>{{ dig_n }}</span></a>
+  </nav>
+  <p class="mode-note">{% if active == 'digital' %}{{ 'shop.digital_note' | t }}{% else %}{{ 'shop.physical_note' | t }}{% endif %}</p>
+{%- endif -%}

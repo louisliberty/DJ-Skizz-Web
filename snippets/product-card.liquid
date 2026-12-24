@@ -11,7 +11,7 @@
   Tag a product "photo" if its main image is already a styled product shot:
   the image is then shown as is, without the record.
 
-  Params: product
+  Params: product, digital (optional ",handle," list: adds a "+ Digital" tag)
 {%- endcomment -%}
 {%- liquid
   assign artist = product.metafields.custom.artist.value | default: product.vendor
@@ -36,6 +36,7 @@
   <a class="pc-i" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if kind contains 'test' -%}<span class="m pc-badge">{{ 'products.test_pressing' | t }}</span>{%- endif -%}
     {%- unless product.available -%}<span class="m so">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
+    {%- if digital != blank -%}{%- assign hk = ',' | append: product.handle | append: ',' -%}{%- if digital contains hk -%}<span class="m pc-tag">{{ 'shop.plus_digital' | t }}</span>{%- endif -%}{%- endif -%}
     {%- if img == blank -%}
       <span class="d pc-ph">{{ product.title }}</span>
     {%- elsif kind == 'vinyl' or kind == 'test' -%}
