@@ -85,6 +85,12 @@
       add({ id: b.getAttribute('data-id'), name: b.getAttribute('data-name'), img: b.getAttribute('data-img') });
     });
   });
+  $$('[data-add-variant]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = $('input[name=fmt]:checked'); if (!r) return;
+      add({ id: r.getAttribute('data-id'), name: r.getAttribute('data-name'), img: b.getAttribute('data-img') });
+    });
+  });
   $$('[data-add-fmt]').forEach(function (b) {
     b.addEventListener('click', function () {
       var r = $('input[name=fmt]:checked');
