@@ -48,7 +48,7 @@
           <input type="hidden" name="id" value="{{ current.id }}">
           <p class="d price big">{{ current.price | money }}</p>
         {%- else -%}
-          <fieldset class="opts">
+          <fieldset class="opts{% if product.variants.size > 4 %} opts-grid{% endif %}">
             <legend class="sr">{{ 'products.format' | t }}</legend>
             {%- for variant in product.variants -%}
               <label class="opt{% unless variant.available %} opt-off{% endunless %}">
