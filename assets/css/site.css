@@ -134,6 +134,7 @@ a{color:var(--cream)}a:hover{color:var(--red2)}
 .grid-store{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:28px}
 .shop-sec{padding-top:24px}
 .pc{display:flex;flex-direction:column;min-width:0}
+.pc[hidden]{display:none}
 .pc-i{position:relative;aspect-ratio:1;background:#EEE8DC;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none}
 .cdc{width:70%;height:auto;box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .pc-photo{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
@@ -351,3 +352,12 @@ a.vid-i{text-decoration:none;color:inherit}
 @media (max-width:900px){.feat{grid-template-columns:1fr;gap:16px}}
 /* phones: shorter portrait so the shop starts sooner */
 @media (max-width:560px){.hero-img>img{aspect-ratio:16/10;height:auto;object-fit:cover;object-position:50% 25%}.hero{gap:24px}}
+/* product pages: spec lists, size guides, size options */
+.rte .specs{margin:14px 0;padding-left:18px;color:var(--txt2);font-size:14px;line-height:1.6}
+.size-h{margin:22px 0 8px;font-size:11px;color:var(--muted)}
+.size-wrap{overflow-x:auto}
+.size-tbl{border-collapse:collapse;width:100%;font-size:14px;color:var(--txt2)}
+.size-tbl th,.size-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.size-tbl thead th{font-weight:600;color:var(--cream)}
+.opts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opts-grid .opt{margin:0;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px}
