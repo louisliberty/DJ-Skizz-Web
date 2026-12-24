@@ -30,7 +30,6 @@
   // Each shop page holds a physical and a digital view, each with its own chips and grid.
   $$('[data-shop]').forEach(function (shop) {
     var panel = shop.parentNode, shopGrid = $('[data-shop-grid]', panel);
-    var shopTitle = shop.hasAttribute('data-shop-titled') ? $('[data-shop-title]') : null;
     if (!shopGrid) return;
     var setCat = function (cat, push) {
       var btn = shop.querySelector('[data-cat="' + cat + '"]');
@@ -40,7 +39,6 @@
       $$('.pc', shopGrid).forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1);
       });
-      if (shopTitle && !panel.hidden) shopTitle.textContent = cat === 'all' ? 'Everything' : (btn ? btn.textContent : shopTitle.getAttribute('data-h-physical') || 'Everything');
       if (push && window.history.replaceState) {
         var u = new URL(window.location.href);
         if (cat === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', cat);
