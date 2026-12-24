@@ -446,7 +446,7 @@ a.vid-i{text-decoration:none;color:inherit}
 .fine{margin:0;font-size:13px;color:var(--muted)}
 .rel-more{margin:16px 0 0;font-size:14px;color:var(--txt2)}.rel-more a{color:var(--cream)}
 .listen{margin-top:72px}
-.bc-player{display:block;width:100%;border:0;margin-top:18px;background:#1A1714}
+.bc-player{display:block;width:100%;max-width:700px;border:0;margin-top:18px;background:#333}
 .also-dig{margin-top:24px;padding:16px 18px;border:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:14px}
 .also-dig-l{display:flex;gap:18px}.also-dig a{color:var(--cream)}
 @media (max-width:900px){.listen{margin-top:48px}.mode a{padding:0 20px}}
