@@ -43,6 +43,11 @@
         window.history.replaceState(null, '', u.toString());
       }
     };
+    // hide a category chip while it has no products (same as the Shopify theme)
+    $$('[data-cat]', shop).forEach(function (x) {
+      var c = x.getAttribute('data-cat');
+      if (c !== 'all' && !$$('.pc', shopGrid).some(function (p) { return (' ' + p.getAttribute('data-cats') + ' ').indexOf(' ' + c + ' ') > -1; })) x.hidden = true;
+    });
     shop.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setCat(b.getAttribute('data-cat'), true); });
     var q = new URLSearchParams(window.location.search).get('c');
     if (q) setCat(q, false);
