@@ -1,0 +1,31 @@
+{%- comment -%}
+  Bandcamp player for a Release entry, under a "Listen" heading.
+  Albums show the full tracklist (height grows with track_count, max 600px); a single track shows the compact player.
+  Params: release (metaobject)
+{%- endcomment -%}
+{%- if release.bandcamp_embed != blank -%}
+  {%- liquid
+    assign emb = release.bandcamp_embed.value | strip
+    assign n = release.track_count.value | default: 0
+    assign kind = release.kind.value | default: 'Album'
+    if emb contains 'track='
+      assign h = 120
+      assign tl = 'false'
+    else
+      assign h = n | times: 33 | plus: 142
+      if n == 0
+        assign h = 472
+      endif
+      if h > 600
+        assign h = 600
+      endif
+      assign tl = 'true'
+    endif
+  -%}
+  <div class="listen">
+    <p class="m lbl">{{ 'release.listen' | t }}</p>
+    <h2 class="d h2">{% if kind == 'Single' %}{{ 'release.play_single' | t }}{% else %}{{ 'release.play_album' | t }}{% endif %}</h2>
+    <iframe class="bc-player" style="height:{{ h }}px" loading="lazy" title="{{ release.title.value | escape }} – Bandcamp player"
+      src="https://bandcamp.com/EmbeddedPlayer/{{ emb }}/size=large/bgcol=333333/linkcol=ff6a50/tracklist={{ tl }}/artwork=small/transparent=true/" seamless></iframe>
+  </div>
+{%- endif -%}

@@ -133,30 +133,7 @@
     </div>
   </div>
 
-  {%- if r.bandcamp_embed != blank -%}
-    {%- liquid
-      assign emb = r.bandcamp_embed.value | strip
-      if emb contains 'track='
-        assign h = 120
-        assign tl = 'false'
-      else
-        assign h = n | times: 33 | plus: 142
-        if n == 0
-          assign h = 472
-        endif
-        if h > 600
-          assign h = 600
-        endif
-        assign tl = 'true'
-      endif
-    -%}
-    <div class="listen">
-      <p class="m lbl">{{ 'release.listen' | t }}</p>
-      <h2 class="d h2">{% if kind == 'Single' %}{{ 'release.play_single' | t }}{% else %}{{ 'release.play_album' | t }}{% endif %}</h2>
-      <iframe class="bc-player" style="height:{{ h }}px" loading="lazy" title="{{ title | escape }} – Bandcamp player"
-        src="https://bandcamp.com/EmbeddedPlayer/{{ emb }}/size=large/bgcol=333333/linkcol=ff6a50/tracklist={{ tl }}/artwork=small/transparent=true/" seamless></iframe>
-    </div>
-  {%- endif -%}
+  {% render 'bandcamp-player', release: r %}
 </section>
 
 {%- assign merch_n = 0 -%}

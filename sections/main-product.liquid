@@ -3,6 +3,15 @@
   assign mf = product.metafields.custom
   assign artist = mf.artist.value | default: product.vendor
   assign tracklist = mf.tracklist.value
+  assign rel = nil
+  for r in shop.metaobjects.release.values
+    assign hs = r.products.value | map: 'handle'
+    if hs contains product.handle
+      assign rel = r
+      break
+    endif
+  endfor
+  assign coll_handles = product.collections | map: 'handle'
 -%}
 <section class="wrap pg-top rg">
   <nav aria-label="{{ 'general.breadcrumb' | t }}" class="m crumbs">
@@ -71,16 +80,12 @@
       {%- if section.settings.shipping_note != blank -%}<p class="muted small">{{ section.settings.shipping_note }}</p>{%- endif -%}
 
       {%- comment -%} digital version: the Release entry that lists this product {%- endcomment -%}
-      {%- for r in shop.metaobjects.release.values -%}
-        {%- assign hs = r.products.value | map: 'handle' -%}
-        {%- if hs contains product.handle and r.bandcamp_url != blank -%}
-          <div class="also-dig">
-            <span><strong>{{ 'release.also_digital' | t }}</strong>{% if r.digital_price != blank %} · ${{ r.digital_price.value | remove: '$' }}{% endif %}</span>
-            <span class="also-dig-l"><a href="{{ r.bandcamp_url.value }}" target="_blank" rel="noopener">{{ 'release.buy_on_bandcamp' | t }} ↗</a>{% if r.system.url != blank %}<a href="{{ r.system.url }}">{{ 'release.see_release' | t }}</a>{% endif %}</span>
-          </div>
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- if rel != blank and rel.bandcamp_url != blank -%}
+        <div class="also-dig">
+          <span><strong>{{ 'release.also_digital' | t }}</strong>{% if rel.digital_price != blank %} · ${{ rel.digital_price.value | remove: '$' }}{% endif %}</span>
+          <span class="also-dig-l"><a href="{{ rel.bandcamp_url.value }}" target="_blank" rel="noopener">{{ 'release.buy_on_bandcamp' | t }} ↗</a>{% if rel.system.url != blank %}<a href="{{ rel.system.url }}">{{ 'release.see_release' | t }}</a>{% endif %}</span>
+        </div>
+      {%- endif -%}
 
       {%- if mf.spotify != blank or mf.apple_music != blank or mf.bandcamp != blank or mf.youtube != blank -%}
         <div class="links m">
@@ -112,6 +117,7 @@
       {%- endif -%}
     </div>
   </div>
+  {%- if rel != blank -%}{%- unless coll_handles contains 'merch' -%}{% render 'bandcamp-player', release: rel %}{%- endunless -%}{%- endif -%}
 </section>
 
 <script type="application/ld+json">
