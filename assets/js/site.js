@@ -33,13 +33,14 @@
     var shopTitle = shop.hasAttribute('data-shop-titled') ? $('[data-shop-title]') : null;
     if (!shopGrid) return;
     var setCat = function (cat, push) {
-      var btn = shop.querySelector('[data-cat="' + cat + '"]') || shop.querySelector('[data-cat="all"]');
-      cat = btn.getAttribute('data-cat');
+      var btn = shop.querySelector('[data-cat="' + cat + '"]');
+      var any = $$('.pc', shopGrid).some(function (c) { return (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1; });
+      if (!btn && !any) { btn = shop.querySelector('[data-cat="all"]'); cat = 'all'; }
       $$('[data-cat]', shop).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
       $$('.pc', shopGrid).forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1);
       });
-      if (shopTitle && !panel.hidden) shopTitle.textContent = cat === 'all' ? 'Everything' : btn.textContent;
+      if (shopTitle && !panel.hidden) shopTitle.textContent = cat === 'all' ? 'Everything' : (btn ? btn.textContent : shopTitle.getAttribute('data-h-physical') || 'Everything');
       if (push && window.history.replaceState) {
         var u = new URL(window.location.href);
         if (cat === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', cat);
