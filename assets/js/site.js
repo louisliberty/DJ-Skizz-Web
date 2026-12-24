@@ -281,4 +281,19 @@
       }
     }, 0);
   });
+  // shop sort (Newest = page order; price low/high reads data-price on each card)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'), function (sel) {
+    var panel = sel.closest('[data-panel]') || document, grid = panel.querySelector('[data-shop-grid],[data-chips-grid]');
+    if (!grid) return;
+    Array.prototype.forEach.call(grid.children, function (c, i) { c.setAttribute('data-i', i); });
+    var price = function (c) { var el = c.hasAttribute('data-price') ? c : c.querySelector('[data-price]'); return el ? parseFloat(el.getAttribute('data-price')) || 0 : 0; };
+    sel.addEventListener('change', function () {
+      var items = Array.prototype.slice.call(grid.children), v = sel.value;
+      items.sort(function (a, b) {
+        if (v === 'new') return a.getAttribute('data-i') - b.getAttribute('data-i');
+        var d = price(a) - price(b); return (v === 'hi' ? -d : d) || a.getAttribute('data-i') - b.getAttribute('data-i');
+      });
+      items.forEach(function (c) { grid.appendChild(c); });
+    });
+  });
 })();
