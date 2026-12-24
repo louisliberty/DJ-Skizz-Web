@@ -40,7 +40,11 @@
     </div>
     <div>
       {%- if artist != blank -%}<p class="m lbl">{{ artist }}</p>{%- endif -%}
-      <h1 class="d rg-h">{{ product.title }}</h1>
+      {%- liquid
+        assign t_main = product.title | split: ' (' | first
+        assign t_rest = product.title | remove_first: t_main | strip
+      -%}
+      <h1 class="d rg-h">{{ t_main }}{% if t_rest != blank %} <span class="rg-h-sub">{{ t_rest }}</span>{% endif %}</h1>
       <div class="body rte">{{ product.description }}</div>
 
       {%- form 'product', product, class: 'pform', data-product-form: '', novalidate: 'novalidate' -%}
