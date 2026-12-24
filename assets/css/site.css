@@ -224,7 +224,7 @@ a.vid-i{text-decoration:none;color:inherit}
 /* about */
 .about{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
 .about>*{flex:1 1 440px;min-width:0}
-.about-img{aspect-ratio:4/5;max-height:600px;width:100%;object-fit:cover;object-position:62% 50%}
+.about-img{aspect-ratio:4/5;max-height:600px;width:100%;object-fit:cover;object-position:38% 50%}
 .body{margin:20px 0 0;font-size:17px;line-height:1.65;color:var(--txt2)}
 .about .btn{margin-top:26px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
