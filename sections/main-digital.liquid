@@ -14,7 +14,10 @@
   </div>
   {% render 'shop-mode', active: 'digital' %}
   <div data-panel="physical" hidden>
-    {%- render 'shop-chips' -%}
+    <div class="chips-row">
+      {%- render 'shop-chips' -%}
+      {%- render 'shop-note', text: section.settings.physical_note -%}
+    </div>
     <div class="grid-store" data-chips-grid>
       {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
       {% render 'product-list', products: collections.all.products, digital: digital, skip: 'drum-kits' %}
@@ -29,7 +32,8 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
     { "type": "collection", "id": "kits", "label": "Drum kits collection", "info": "Defaults to the collection with the handle drum-kits." },
-    { "type": "text", "id": "physical_title", "label": "Title when switched to Physical", "default": "Physical" }
+    { "type": "text", "id": "physical_title", "label": "Title when switched to Physical", "default": "Physical" },
+    { "type": "text", "id": "physical_note", "label": "Note beside the Physical filters", "default": "Small runs. Sold-out titles stay listed so you can see the catalog." }
   ]
 }
 {% endschema %}

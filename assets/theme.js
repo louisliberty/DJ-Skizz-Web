@@ -117,7 +117,7 @@
   // shop chips (physical: vinyl / cd / cassette / merch; digital: album / ep / single / kits) filter
   // the grid next to them; an item can be in several. ?c= opens on a category. Empty chips hide.
   $$('[data-chips]').forEach(function (nav) {
-    var grid = nav.parentNode.querySelector('[data-chips-grid]'); if (!grid) return;
+    var grid = (nav.closest('[data-panel]') || nav.parentNode).querySelector('[data-chips-grid]'); if (!grid) return;
     var items = function () { return Array.prototype.slice.call(grid.children).filter(function (x) { return x.hasAttribute('data-cats'); }); };
     var has = function (x, c) { return (' ' + x.getAttribute('data-cats') + ' ').indexOf(' ' + c + ' ') > -1; };
     var setC = function (c) {
