@@ -14,8 +14,8 @@
   </div>
   {% render 'shop-mode', active: 'digital' %}
   <div data-panel="physical" hidden>
-    {%- render 'shop-chips', current: 'all' -%}
-    <div class="grid-store">
+    {%- render 'shop-chips' -%}
+    <div class="grid-store" data-chips-grid>
       {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
       {% render 'product-list', products: collections.all.products, digital: digital, skip: 'drum-kits' %}
     </div>

@@ -31,8 +31,41 @@
   endif
   assign img = product.featured_media
   assign v = product.selected_or_first_available_variant
+
+  # shop filter categories: merch, or every format the product comes in (vinyl / cd / cassette)
+  assign ch = product.collections | map: 'handle'
+  assign cats = ''
+  if ch contains 'merch'
+    assign cats = 'merch'
+  else
+    for x in product.variants
+      if product.has_only_default_variant
+        assign ft = product.metafields.custom.format_label.value | default: product.type | downcase
+      else
+        assign ft = x.title | downcase
+      endif
+      if ft contains 'vinyl' or ft contains 'lp' or ft contains '7"' or ft contains '12"'
+        unless cats contains 'vinyl'
+          assign cats = cats | append: ' vinyl'
+        endunless
+      endif
+      if ft contains 'cd'
+        unless cats contains 'cd'
+          assign cats = cats | append: ' cd'
+        endunless
+      endif
+      if ft contains 'cassette' or ft contains 'tape'
+        unless cats contains 'cassette'
+          assign cats = cats | append: ' cassette'
+        endunless
+      endif
+    endfor
+    if cats != blank
+      assign cats = 'music' | append: cats
+    endif
+  endif
 -%}
-<article class="pc{% unless product.available %} pc-so{% endunless %}">
+<article class="pc{% unless product.available %} pc-so{% endunless %}" data-cats="{{ cats | strip }}">
   <a class="pc-i" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if kind contains 'test' -%}<span class="m pc-badge">{{ 'products.test_pressing' | t }}</span>{%- endif -%}
     {%- unless product.available -%}<span class="m so">{{ 'products.sold_out' | t }}</span>{%- endunless -%}

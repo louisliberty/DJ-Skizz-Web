@@ -171,6 +171,10 @@ Do the steps in this order.
 - Album cards get a "+ Digital" tag.
 - Point the menu's "Drum Kits" item at `/pages/digital?c=kits`.
 
+Shop filters:
+- **Physical:** All, Vinyl, CDs, Cassettes, Merch. A product shows under every format in its option names ("Vinyl LP · Black", "CD", "Cassette"), so an album on all three appears under each. Merch is anything in the `merch` collection.
+- **Digital:** All, Albums, EPs, Singles, Drum Kits. These follow each Release's `kind`.
+
 Stock: physical stock always comes from Shopify. Bandcamp keeps its own count, so keep the two in step.
 
 ## Making updates

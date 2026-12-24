@@ -116,9 +116,15 @@
     "shop_all": "All",
     "music": "Vinyl & CDs",
     "test_pressings": "Test pressings",
-    "drum_kits": "Drum kits",
+    "drum_kits": "Drum Kits",
     "merch": "Merch",
-    "categories": "Shop categories"
+    "categories": "Shop categories",
+    "vinyl": "Vinyl",
+    "cds": "CDs",
+    "cassettes": "Cassettes",
+    "albums": "Albums",
+    "eps": "EPs",
+    "singles": "Singles"
   },
   "search": {
     "title": "Search",

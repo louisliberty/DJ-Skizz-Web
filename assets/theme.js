@@ -114,18 +114,34 @@
     fs.addEventListener('change', sync); sync();
   });
 
-  // digital shop: chips filter the grid (?c=kits opens on drum kits)
-  var ds = $('[data-dshop]'), dg = $('[data-dshop-grid]');
-  if (ds && dg) {
+  // shop chips (physical: vinyl / cd / cassette / merch; digital: album / ep / single / kits) filter
+  // the grid next to them; an item can be in several. ?c= opens on a category. Empty chips hide.
+  $$('[data-chips]').forEach(function (nav) {
+    var grid = nav.parentNode.querySelector('[data-chips-grid]'); if (!grid) return;
+    var items = function () { return Array.prototype.slice.call(grid.children).filter(function (x) { return x.hasAttribute('data-cats'); }); };
+    var has = function (x, c) { return (' ' + x.getAttribute('data-cats') + ' ').indexOf(' ' + c + ' ') > -1; };
     var setC = function (c) {
-      var btn = ds.querySelector('[data-cat="' + c + '"]') || ds.querySelector('[data-cat="all"]');
-      c = btn.getAttribute('data-cat');
-      $$('[data-cat]', ds).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
-      $$('[data-cats]', dg).forEach(function (x) { x.hidden = !(c === 'all' || x.getAttribute('data-cats') === c); });
+      var btn = nav.querySelector('[data-cat="' + c + '"]');
+      if (!btn && !items().some(function (x) { return has(x, c); })) { btn = nav.querySelector('[data-cat="all"]'); c = 'all'; }
+      $$('[data-cat]', nav).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      items().forEach(function (x) { x.hidden = !(c === 'all' || has(x, c)); });
     };
-    ds.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setC(b.getAttribute('data-cat')); });
-    var qc = new URLSearchParams(window.location.search).get('c'); if (qc) setC(qc);
-  }
+    $$('[data-cat]', nav).forEach(function (x) {
+      var c = x.getAttribute('data-cat');
+      if (c !== 'all' && !items().some(function (i) { return has(i, c); })) x.hidden = true;
+    });
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]'); if (!b) return;
+      setC(b.getAttribute('data-cat'));
+      if (window.history.replaceState) {
+        var u = new URL(window.location.href);
+        if (b.getAttribute('data-cat') === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', b.getAttribute('data-cat'));
+        window.history.replaceState(window.history.state, '', u.toString());
+      }
+    });
+    var qc = new URLSearchParams(window.location.search).get('c');
+    if (qc && !nav.closest('[hidden]')) setC(qc);
+  });
 
   // shop switch (Physical / Digital): both shop pages hold both views, so swap them in place
   // (no reload, no scroll jump) and update the address so links, reloads and Back still work

@@ -1,6 +1,7 @@
 {%- comment -%}
   Digital shop grid: drum kits (sold here, added to cart) + every Release entry,
-  newest first (bought on Bandcamp). Chips filter the grid; ?c=kits opens on drum kits.
+  newest first (bought on Bandcamp). Chips (All, Albums, EPs, Singles, Drum Kits) filter
+  the grid by the release's kind; ?c=kits opens on drum kits.
   Params: kits (collection, optional; defaults to the drum-kits collection)
 {%- endcomment -%}
 {%- liquid
@@ -13,12 +14,14 @@
   endfor
   assign order = keys | split: ',' | sort | reverse
 -%}
-<nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}" data-dshop>
+<nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}" data-chips>
   <button type="button" class="chip" data-cat="all" aria-pressed="true">{{ 'collections.shop_all' | t }}</button>
-  {%- if rels.size > 0 -%}<button type="button" class="chip" data-cat="releases" aria-pressed="false">{{ 'shop.albums_singles' | t }}</button>{%- endif -%}
-  {%- if kits.products_count > 0 -%}<button type="button" class="chip" data-cat="kits" aria-pressed="false">{{ 'collections.drum_kits' | t }}</button>{%- endif -%}
+  <button type="button" class="chip" data-cat="album" aria-pressed="false">{{ 'collections.albums' | t }}</button>
+  <button type="button" class="chip" data-cat="ep" aria-pressed="false">{{ 'collections.eps' | t }}</button>
+  <button type="button" class="chip" data-cat="single" aria-pressed="false">{{ 'collections.singles' | t }}</button>
+  <button type="button" class="chip" data-cat="kits" aria-pressed="false">{{ 'collections.drum_kits' | t }}</button>
 </nav>
-<div class="grid-store" data-dshop-grid>
+<div class="grid-store" data-chips-grid>
   {%- for product in kits.products -%}
     <div class="dc-wrap" data-cats="kits">{% render 'product-card', product: product %}</div>
   {%- endfor -%}

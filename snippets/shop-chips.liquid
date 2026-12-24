@@ -1,15 +1,13 @@
 {%- comment -%}
-  Physical shop categories (links to the collections). Hides a category while it has no products.
-  Params: current (collection handle of the page, optional)
+  Physical shop categories: All, Vinyl, CDs, Cassettes, Merch. They filter the grid
+  next to them (theme.js); an album that comes on vinyl, CD and cassette shows under all three.
+  A category with nothing in it hides itself. ?c=vinyl (etc.) opens on a category.
 {%- endcomment -%}
-<nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}">
-  {%- assign handles = 'all,music,test-pressings,merch' | split: ',' -%}
-  {%- assign keys = 'shop_all,music,test_pressings,merch' | split: ',' -%}
-  {%- for h in handles -%}
-    {%- assign c = collections[h] -%}
-    {%- if h == 'all' or c.products_count > 0 -%}
-      {%- assign key = 'collections.' | append: keys[forloop.index0] -%}
-      <a class="chip" href="{% if h == 'all' %}{{ routes.all_products_collection_url }}{% else %}{{ c.url }}{% endif %}"{% if h == current %} aria-current="page"{% endif %}>{{ key | t }}</a>
-    {%- endif -%}
+<nav class="chips shop-chips" aria-label="{{ 'collections.categories' | t }}" data-chips>
+  {%- assign cs = 'all,vinyl,cd,cassette,merch' | split: ',' -%}
+  {%- assign keys = 'shop_all,vinyl,cds,cassettes,merch' | split: ',' -%}
+  {%- for c in cs -%}
+    {%- assign key = 'collections.' | append: keys[forloop.index0] -%}
+    <button type="button" class="chip" data-cat="{{ c }}" aria-pressed="{% if c == 'all' %}true{% else %}false{% endif %}">{{ key | t }}</button>
   {%- endfor -%}
 </nav>

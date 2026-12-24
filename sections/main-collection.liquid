@@ -20,9 +20,9 @@
       {%- endfor -%}
     </nav>
     {%- else -%}
-      {%- render 'shop-chips', current: collection.handle -%}
+      {%- render 'shop-chips' -%}
     {%- endif -%}
-  <div class="grid-store">
+  <div class="grid-store" data-chips-grid>
     {%- if collection.products.size > 0 -%}
       {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
       {%- liquid

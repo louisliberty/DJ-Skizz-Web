@@ -42,7 +42,7 @@
     endfor
   endfor
 -%}
-<article class="pc dc" data-cats="releases">
+<article class="pc dc" data-cats="{{ kind | downcase }}">
   <a class="pc-i" href="{{ url }}" tabindex="-1" aria-hidden="true">
     {%- if cover != blank -%}
       {{ cover | image_url: width: 700 | image_tag: alt: '', loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 900px) 45vw, 300px' }}
