@@ -21,7 +21,8 @@
     {%- else -%}
       <div class="chips-row">
         {%- render 'shop-chips' -%}
-        {%- render 'shop-note', text: collection.description | default: section.settings.text -%}
+        {%- assign note = collection.description | default: section.settings.text -%}
+        {%- render 'shop-note', text: note -%}
       </div>
     {%- endif -%}
   <div class="grid-store" data-chips-grid>
