@@ -424,3 +424,13 @@ a.vid-i{text-decoration:none;color:inherit}
 .rel-listen .listen{margin-top:44px}
 .rel-listen .h2{font-size:clamp(32px,3vw,40px)}
 @media (max-width:960px){.rel .rg-grid{flex-direction:column;flex-wrap:nowrap;gap:32px}.rel .rg-grid>.rel-col{display:contents}.rel .rel-media{order:1}.rel .rel-buy{order:2}.rel .rel-listen{order:3}.rel .rel-info{order:4}.rel-listen .listen{margin-top:0}.rel .rg-grid>*,.rel .rel-media,.rel .rel-buy,.rel .rel-listen,.rel .rel-info{flex:none;width:100%;min-width:0}}
+
+/* callout: short buying notes under the buy button (pre-order, limited pressing, shipping, note) */
+.callout{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line);background:var(--panel)}
+.co{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-left:3px solid var(--line2)}
+.co+.co{border-top:1px solid var(--line)}
+.co-ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2A2420;color:var(--cream)}
+.co-t{display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.45;color:var(--cream)}
+.co-l{font-size:10px;color:var(--muted)}
+.co-preorder{border-left-color:var(--red)}.co-preorder .co-ic{background:var(--red);color:var(--bg)}.co-preorder .co-l{color:var(--red2)}
+.co-limited{border-left-color:#C9A15B}.co-limited .co-ic{color:#E4C27E}.co-limited .co-l{color:#E4C27E}
