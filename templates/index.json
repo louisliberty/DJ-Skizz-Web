@@ -567,6 +567,17 @@
             "year": "2025",
             "link": "/products/permanent-ink-wild-style"
           }
+        },
+        "b6": {
+          "type": "release",
+          "settings": {
+            "product": "logan",
+            "asset": "logan.jpg",
+            "title": "Logan",
+            "artist": "Adonis x DJ Skizz",
+            "year": "2019",
+            "link": "/products/logan"
+          }
         }
       },
       "block_order": [
@@ -574,11 +585,11 @@
         "b2",
         "b3",
         "b4",
-        "b5"
+        "b5",
+        "b6"
       ],
       "settings": {
         "link_label": "All 18 releases",
-        "eyebrow": "Selected releases",
         "heading": "Selected Releases"
       }
     },

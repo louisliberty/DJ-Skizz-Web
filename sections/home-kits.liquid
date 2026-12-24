@@ -8,7 +8,7 @@
 {%- assign kits = section.settings.collection | default: collections['drum-kits'] -%}
 <section class="wrap sec dk">
   <div class="dk-intro">
-    <p class="m idx">[03] / {{ section.settings.eyebrow }}</p>
+    <p class="m idx">{{ section.settings.eyebrow }}</p>
     <h2 class="d h2">{{ section.settings.heading }}</h2>
     {%- if section.settings.text != blank -%}<p class="dk-tx">{{ section.settings.text }}</p>{%- endif -%}
     {%- if section.settings.link_label != blank -%}<a class="lnk" href="{{ section.settings.link | default: kits.url }}">{{ section.settings.link_label }}</a>{%- endif -%}

@@ -74,15 +74,15 @@
   {%- unless first_set -%}<button type="button" class="btn btn-p wide" disabled>{{ 'products.sold_out' | t }}</button>{%- endunless -%}
   <button type="button" class="btn btn-p wide" data-buy-cart data-add hidden>{{ 'products.add' | t }}</button>
   {%- if has_digital -%}
-    <a class="btn btn-p wide" data-buy-digital href="{{ r.bandcamp_url.value }}" target="_blank" rel="noopener" hidden>{{ 'release.buy_digital' | t }} <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-p wide" data-buy-digital href="{{ r.bandcamp_url.value }}" target="_blank" rel="noopener" hidden>{{ 'release.buy_digital' | t }} <svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     <p class="fine" data-buy-note hidden>{{ 'release.bandcamp_note' | t }}</p>
   {%- endif -%}
   <p class="form-msg small" data-form-msg role="status"></p>
 </div>
 {% render 'callouts', text: callouts %}
 {%- if r.instrumentals_url != blank -%}
-  <p class="rel-more">{{ 'release.instrumentals' | t }}{% if r.instrumentals_price != blank %} · ${{ r.instrumentals_price.value | remove: '$' }}{% endif %} · <a href="{{ r.instrumentals_url.value }}" target="_blank" rel="noopener">{{ 'release.on_bandcamp' | t }} ↗</a></p>
+  <p class="rel-more">{{ 'release.instrumentals' | t }}{% if r.instrumentals_price != blank %} · ${{ r.instrumentals_price.value | remove: '$' }}{% endif %} · <a href="{{ r.instrumentals_url.value }}" target="_blank" rel="noopener">{{ 'release.on_bandcamp' | t }}<svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
 {%- endif -%}
 {%- if r.spotify_url != blank -%}
-  <p class="rel-more"><a href="{{ r.spotify_url.value }}" target="_blank" rel="noopener">{{ 'release.stream_spotify' | t }} ↗</a></p>
+  <p class="rel-more"><a href="{{ r.spotify_url.value }}" target="_blank" rel="noopener">{{ 'release.stream_spotify' | t }}<svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
 {%- endif -%}

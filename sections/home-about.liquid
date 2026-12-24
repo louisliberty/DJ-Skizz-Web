@@ -2,7 +2,7 @@
 <section class="wrap sec ab">
   {% render 'img', image: section.settings.image, asset: section.settings.asset, alt: section.settings.image_alt, width: 1000, class: 'ab-img', sizes: '(max-width: 900px) 92vw, 760px' %}
   <div>
-    <p class="m idx">[04] / {{ section.settings.eyebrow }}</p>
+    <p class="m idx">{{ section.settings.eyebrow }}</p>
     <p class="ab-lead">{{ section.settings.text }}</p>
     <div class="ab-ln">
       {%- if section.settings.link1_label != blank -%}<a class="lnk" href="{{ section.settings.link1 }}">{{ section.settings.link1_label }}</a>{%- endif -%}

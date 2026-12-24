@@ -38,8 +38,8 @@
     {%- endif -%}
   </a>
   <div class="lr-t">
-    <p class="m idx">[01] / {{ 'home.latest' | t }}</p>
-    <h1 class="d lr-h">{{ title | escape | replace: ' ', '<br>' }}</h1>
+    <p class="m idx">{{ 'home.latest' | t }}</p>
+    <h1 class="d lr-h">{{ title | escape | replace: ' ', ' <br>' }}</h1>
     {%- if artist != blank -%}<p class="lr-a">{{ artist }}</p>{%- endif -%}
     {%- if meta != blank -%}<p class="m lr-meta">{{ meta }}</p>{%- endif -%}
     {%- if section.settings.featuring != blank -%}<p class="lr-ft">{{ section.settings.featuring }}</p>{%- endif -%}

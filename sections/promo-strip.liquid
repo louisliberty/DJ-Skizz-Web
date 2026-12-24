@@ -6,7 +6,7 @@
   <div class="shoosh">
     <span>{%- if section.settings.label != blank -%}<span class="m">{{ section.settings.label }}</span>{%- endif -%}<b>{{ section.settings.name }}</b> — {{ section.settings.heading }}</span>
     {%- if section.settings.button_label != blank -%}
-      <a class="lnk" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <span aria-hidden="true">↗</span></a>
+      <a class="lnk" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     {%- endif -%}
   </div>
 </section>
