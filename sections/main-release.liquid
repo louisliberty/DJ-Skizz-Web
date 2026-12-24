@@ -39,7 +39,7 @@
     <a href="{{ routes.all_products_collection_url }}">{{ 'products.store' | t }}</a><span aria-hidden="true">/</span><span>{{ title }}</span>
   </nav>
   <div class="rg-grid">
-    <div>
+    <div class="rel-col"><div class="rel-media">
       <div class="rg-main cov">
         {%- if cover != blank -%}
           {{ cover | image_url: width: 1200 | image_tag: class: 'rg-cover', alt: title, loading: 'eager', widths: '540, 720, 900, 1200', sizes: '(max-width: 900px) 90vw, 600px', data-gallery-main: '' }}
@@ -63,8 +63,8 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-    </div>
-    <div>
+    </div><div class="rel-listen">{% render 'bandcamp-player', release: r %}</div></div>
+    <div class="rel-col"><div class="rel-buy">
       {%- if r.artist != blank -%}<p class="m lbl">{{ r.artist.value }}</p>{%- endif -%}
       <h1 class="d rg-h">{{ title }}</h1>
       <p class="rel-meta">
@@ -74,10 +74,10 @@
       </p>
 
       {% render 'format-picker', release: r, products: prods %}
-    </div>
+    </div></div>
   </div>
 
-  {% render 'bandcamp-player', release: r %}
+
 </section>
 
 {% render 'release-extras', release: r, more: section.settings.more, more_heading: section.settings.more_heading, show_more: section.settings.show_more %}

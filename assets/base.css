@@ -452,3 +452,8 @@ a.vid-i{text-decoration:none;color:inherit}
 .also-dig{margin-top:24px;padding:16px 18px;border:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;font-size:14px}
 .also-dig-l{display:flex;gap:18px}.also-dig a{color:var(--cream)}
 @media (max-width:900px){.listen{margin-top:48px}.mode a{padding:0 20px}}
+
+/* release layout: player in the left column under the photos; phones: photos, buy, player, info */
+.rel-listen .listen{margin-top:44px}
+.rel-listen .h2{font-size:clamp(32px,3vw,40px)}
+@media (max-width:960px){.rel .rg-grid{flex-direction:column;flex-wrap:nowrap;gap:32px}.rel .rg-grid>.rel-col{display:contents}.rel .rel-media{order:1}.rel .rel-buy{order:2}.rel .rel-listen{order:3}.rel .rel-info{order:4}.rel-listen .listen{margin-top:0}.rel .rg-grid>*,.rel .rel-media,.rel .rel-buy,.rel .rel-listen,.rel .rel-info{flex:none;width:100%;min-width:0}}

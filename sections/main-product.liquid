@@ -19,13 +19,13 @@
     endunless
   endif
 -%}
-<section class="wrap pg-top rg">
+<section class="wrap pg-top rg{% if as_release %} rel{% endif %}">
   <nav aria-label="{{ 'general.breadcrumb' | t }}" class="m crumbs">
     {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a>{%- else -%}<a href="{{ routes.all_products_collection_url }}">{{ 'products.store' | t }}</a>{%- endif -%}
     <span aria-hidden="true">/</span><span>{{ product.title }}</span>
   </nav>
   <div class="rg-grid">
-    <div>
+    <div{% if as_release %} class="rel-col"{% endif %}>{% if as_release %}<div class="rel-media">{% endif %}
       <div class="rg-main">
         {%- if product.featured_media -%}
           {{ product.featured_media | image_url: width: 1200 | image_tag: class: 'rg-cover', alt: product.featured_media.alt | default: product.title, loading: 'eager', widths: '540, 720, 900, 1200', sizes: '(max-width: 900px) 90vw, 600px', data-gallery-main: '' }}
@@ -52,10 +52,11 @@
           {%- if mf.featuring != blank -%}<div><dt class="m">{{ 'release.featuring' | t }}</dt><dd>{{ mf.featuring.value }}</dd></div>{%- endif -%}
         </dl>
       {%- endif -%}
-    </div>
-    <div>
+    {% if as_release %}</div><div class="rel-listen">{% render 'bandcamp-player', release: rel %}</div>{% endif %}</div>
+    <div{% if as_release %} class="rel-col"{% endif %}>
       {%- if as_release -%}
         {%- comment -%} a release product: every format + digital, like the release page {%- endcomment -%}
+        <div class="rel-buy">
         <p class="m lbl">{{ rel.artist.value | default: artist }}</p>
         <h1 class="d rg-h">{{ product.title }}</h1>
         {%- assign rn = rel.track_count.value | default: 0 -%}
@@ -65,6 +66,7 @@
           {%- if rel.release_date != blank %} · {{ rel.release_date.value | date: '%Y' }}{% endif -%}
         </p>
         {% render 'format-picker', release: rel, products: rel.products.value %}
+        </div><div class="rel-info">
         {%- if product.description != blank -%}<div class="body rte rel-body">{{ product.description }}</div>{%- endif -%}
       {%- else -%}
         {%- if artist != blank -%}<p class="m lbl">{{ artist }}</p>{%- endif -%}
@@ -128,9 +130,9 @@
           {%- endfor -%}
         </ol>
       {%- endif -%}
-    </div>
+    {% if as_release %}</div>{% endif %}</div>
   </div>
-  {%- if as_release -%}{% render 'bandcamp-player', release: rel %}{%- endif -%}
+
 </section>
 {%- if as_release -%}
   {% render 'release-extras', release: rel, more_heading: section.settings.more_heading, show_more: section.settings.show_more %}
