@@ -873,3 +873,14 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .cat-top h2{white-space:nowrap}
   .cat-all{display:flex;width:100%;margin-top:28px;min-height:48px;font-size:13px}
 }
+
+/* footer on phones: brand on one row, then Shop / Listen / Info side by side */
+@media (max-width:900px){
+  .ftr-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}
+  .ftr .brand{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+  .ftr .brand-name{font-size:22px}
+  .ftr .dwmg-logo.brand-logo{width:76px}
+  .ftr-col h2{margin-bottom:10px}
+  .ftr-col a{font-size:14px;margin-bottom:9px;overflow-wrap:anywhere}
+  .ftr-c{font-size:12.5px;padding-bottom:32px}
+}
