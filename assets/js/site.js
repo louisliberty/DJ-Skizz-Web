@@ -106,6 +106,19 @@
   var npb = $('[data-np-buy]');
   if (npb) npb.addEventListener('click', function () { var b = $('[data-add-fmt]'); if (b) b.click(); });
 
+  // product page gallery: thumbnails swap the main image
+  $$('[data-gallery]').forEach(function (g) {
+    var main = g.parentNode.querySelector('[data-gallery-main]');
+    if (!main) return;
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('.rg-th'); if (!b) return;
+      main.src = b.getAttribute('data-src');
+      if (b.getAttribute('data-srcset')) main.srcset = b.getAttribute('data-srcset'); else main.removeAttribute('srcset');
+      main.alt = b.getAttribute('data-alt') || '';
+      $$('.rg-th', g).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
   // videos: YouTube thumbnails (fall back to the standard size if there's no HD one)
   var hq = function (img) {
     if (img.dataset.ytThumb === 'hq') return;

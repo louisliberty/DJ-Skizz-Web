@@ -14,6 +14,7 @@ Static website for DJ Skizz and the Different Worlds Music Group (DWMG) store. P
 | `/discography/` | Every release, filterable by Albums / Collaborations / Singles & 7"s / Instrumentals |
 | `/credits/` | Production credits table, plus DJ, radio and label credits |
 | `/store/` | Shop: every product with category chips (All · Vinyl & CDs · Test pressings · Drum kits · Merch). The menu links open it filtered with `?c=music`, `?c=drum-kits` or `?c=merch`. Sold-out titles stay listed after the available ones |
+| `/products/<name>/` | Product pages (8 so far, from the live store's catalog page 3): photo gallery, price, tracklist, credits. Images in `assets/img/products/<name>/` |
 | `/releases/rose-gold/` | Release page template (cover, formats, tracklist, credits, streaming links) |
 | `/videos/` | Featured video plus a grid of videos |
 | `/dwmg/` | DWMG label page: intro, facts, releases, artists, story, contact |
