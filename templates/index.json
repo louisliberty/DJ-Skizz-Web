@@ -577,7 +577,9 @@
         "b5"
       ],
       "settings": {
-        "link_label": "All 18 releases"
+        "link_label": "All 18 releases",
+        "eyebrow": "Selected releases",
+        "heading": "Selected Releases"
       }
     },
     "kits": {

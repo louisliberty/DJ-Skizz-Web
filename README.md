@@ -76,7 +76,7 @@ The category chips on the shop pages appear automatically for these handles (a c
 
 Go to **Online Store → Navigation → Main menu** and add these links:
 
-- Music → `/collections/all?c=music` (the shop's Physical view, music only; the Digital switch is right there)
+- Shop → `/collections/all` (the shop's Physical view: vinyl, CDs, cassettes and merch; the Digital switch is right there)
 - Drum Kits → `/pages/digital?c=kits` (or `/collections/drum-kits` until the Digital page exists)
 - Merch → `/collections/merch`
 - Videos → `/pages/videos`
@@ -114,10 +114,10 @@ Fill these in on each product page in the admin. Any field left empty is simply 
 Set these once (homepage, top to bottom):
 
 - **Latest release:** pick the album product (e.g. Chopped Cheese) and its Release entry. The entry adds the digital price and the "EP · 8 tracks · 2026" line. Edit the featuring line by hand.
-- **Catalog:** five blocks, the first one big. Each picks a product; set the year, and use "Price line" for special cases such as "Digital $20 · vinyl sold out".
+- **Selected releases:** a curated pick of five, the first one big. Each picks a product; set the year, and use "Price line" for special cases such as "Digital $20 · vinyl sold out".
 - **Drum kits:** shows the `drum-kits` collection as horizontal cards. Fill the three drum-kit metafields above for a clean title, one-line description and sounds line.
 - **About strip** and **Promo strip (SHOOSH):** text and links only.
-- **Shop cards** use each product's main image as the cover, so keep the album cover as image 1 (the merged CSV already does this). Tag a product `new` to show the "New" label.
+- **Shop cards** use each product's main image as the cover. With the Vinyl, CDs or Cassettes filter on, each card switches to that format's variant image and price, so give every variant its photo. Keep the album cover as image 1 (the merged CSV already does this). Tag a product `new` to show the "New" label.
 - The old Hero, New & available, Drum kit, Merch row and Videos sections are still in the template but turned off. Turn them back on in the editor if needed.
 - **Footer:** add Instagram, YouTube and Spotify links.
 - **Videos:** paste each YouTube link and upload thumbnails.

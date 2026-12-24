@@ -83,8 +83,71 @@
   if cats contains 'music'
     assign is_music = true
   endif
+  # per-format view (theme.js): the cover shown as a record / CD (disc color from the variant name), plus that format's price and stock
+  assign fx = ''
+  unless cats == 'merch'
+    assign fams = 'vinyl,cd,cassette' | split: ','
+    for fam in fams
+      assign f_img = ''
+      assign f_av = false
+      assign f_min = 0
+      assign f_max = 0
+      assign f_any = false
+      for x in product.variants
+        if product.has_only_default_variant
+          assign ft = product.metafields.custom.format_label.value | default: product.type | downcase
+        else
+          assign ft = x.title | downcase
+        endif
+        assign hit = false
+        if fam == 'vinyl'
+          if ft contains 'vinyl' or ft contains 'lp' or ft contains '7"' or ft contains '12"'
+            assign hit = true
+          endif
+        elsif fam == 'cd'
+          if ft contains 'cd'
+            assign hit = true
+          endif
+        elsif ft contains 'cassette' or ft contains 'tape'
+          assign hit = true
+        endif
+        unless hit
+          continue
+        endunless
+        assign vimg = x.title
+        if f_any == false or f_max < x.price
+          assign f_max = x.price
+        endif
+        if f_any == false or x.price < f_min
+          assign f_min = x.price
+        endif
+        if f_any == false
+          assign f_img = vimg
+        endif
+        if x.available and f_av == false
+          assign f_img = vimg
+          assign f_av = true
+        endif
+        assign f_any = true
+      endfor
+      if f_any
+        assign pm = f_min | money_without_trailing_zeros
+        if f_min == f_max
+          assign f_p = pm
+        else
+          assign f_p = 'products.from' | t: price: pm
+        endif
+        assign f_so = 1
+        if f_av
+          assign f_so = 0
+        endif
+        assign f_t = f_img | escape
+        assign fx = fx | append: ' data-t-' | append: fam | append: '="' | append: f_t | append: '" data-p-' | append: fam | append: '="' | append: f_p | append: '" data-so-' | append: fam | append: '="' | append: f_so | append: '"'
+      endif
+    endfor
+  endunless
 -%}
-<article class="pc{% unless product.available %} pc-so{% endunless %}" data-cats="{{ cats | strip }}" data-price="{{ product.price_min | divided_by: 100.0 }}">
+<article class="pc{% unless product.available %} pc-so{% endunless %}" data-cats="{{ cats | strip }}" data-price="{{ product.price_min | divided_by: 100.0 }}"{{ fx }} data-so-label="{{ 'products.sold_out' | t }}">
   <a class="pc-i" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
     {%- if kind contains 'test' -%}<span class="m pc-badge">{{ 'products.test_pressing' | t }}</span>{%- endif -%}
     {%- if product.available == false -%}<span class="m so">{{ 'products.sold_out' | t }}</span>

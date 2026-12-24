@@ -11,7 +11,7 @@
     {%- assign dpage = pages['digital'] -%}
     <nav class="ftr-col" aria-label="{{ 'general.footer_shop' | t }}">
       <h2>{{ 'general.footer_shop' | t }}</h2>
-      <a href="{{ routes.all_products_collection_url }}?c=music">Music</a>
+      <a href="{{ routes.all_products_collection_url }}">Physical</a>
       <a href="{% if dpage != blank %}{{ dpage.url }}?c=kits{% else %}{{ routes.collections_url }}/drum-kits{% endif %}">Drum Kits</a>
       <a href="{{ routes.collections_url }}/merch">Merch</a>
       {%- if dpage != blank -%}<a href="{{ dpage.url }}">Digital</a>{%- endif -%}

@@ -1,5 +1,5 @@
 {%- comment -%}
-  Homepage [02] Catalog: one big featured cover and four smaller ones, each with
+  Homepage [02] Selected Releases (a curated pick, not the full catalog): one big featured cover and four smaller ones, each with
   number, title, artist · year and a price line. Each block picks a product (or an
   image + link). "Price line" overrides the automatic one (e.g. "Digital $20 · vinyl sold out").
 {%- endcomment -%}
@@ -46,11 +46,11 @@
 
 {% schema %}
 {
-  "name": "Catalog",
+  "name": "Selected releases",
   "max_blocks": 5,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The catalog" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Catalog" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Selected releases" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Selected Releases" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "All 18 releases" },
     { "type": "url", "id": "link", "label": "Link", "default": "/pages/discography" }
   ],
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "Catalog" }]
+  "presets": [{ "name": "Selected releases" }]
 }
 {% endschema %}
