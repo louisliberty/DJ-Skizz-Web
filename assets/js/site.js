@@ -26,9 +26,12 @@
     });
   });
 
-  // shop categories (store page): chips filter the grid; ?c=music etc. from the menu
-  var shop = $('[data-shop]'), shopGrid = $('[data-shop-grid]'), shopTitle = $('[data-shop-title]');
-  if (shop && shopGrid) {
+  // shop categories (store pages): chips filter their grid; ?c=music etc. from the menu.
+  // Each shop page holds a physical and a digital view, each with its own chips and grid.
+  $$('[data-shop]').forEach(function (shop) {
+    var panel = shop.parentNode, shopGrid = $('[data-shop-grid]', panel);
+    var shopTitle = shop.hasAttribute('data-shop-titled') ? $('[data-shop-title]') : null;
+    if (!shopGrid) return;
     var setCat = function (cat, push) {
       var btn = shop.querySelector('[data-cat="' + cat + '"]') || shop.querySelector('[data-cat="all"]');
       cat = btn.getAttribute('data-cat');
@@ -36,11 +39,11 @@
       $$('.pc', shopGrid).forEach(function (c) {
         c.hidden = !(cat === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') > -1);
       });
-      if (shopTitle) shopTitle.textContent = cat === 'all' ? 'Everything' : btn.textContent;
+      if (shopTitle && !panel.hidden) shopTitle.textContent = cat === 'all' ? 'Everything' : btn.textContent;
       if (push && window.history.replaceState) {
         var u = new URL(window.location.href);
         if (cat === 'all') u.searchParams.delete('c'); else u.searchParams.set('c', cat);
-        window.history.replaceState(null, '', u.toString());
+        window.history.replaceState(window.history.state, '', u.toString());
       }
     };
     // hide a category chip while it has no products (same as the Shopify theme)
@@ -50,8 +53,8 @@
     });
     shop.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setCat(b.getAttribute('data-cat'), true); });
     var q = new URLSearchParams(window.location.search).get('c');
-    if (q) setCat(q, false);
-  }
+    if (q && !panel.hidden) setCat(q, false);
+  });
 
   // contact form (preview only): check required fields, then show the sent state
   var pf = $('[data-preview-form]');
@@ -143,28 +146,46 @@
     fs.addEventListener('change', sync); sync();
   });
 
-  // shop switch (Physical / Digital): open the other page with the switch at the same spot on screen
-  var MODE_KEY = 'djskizz-mode-y';
-  $$('.mode a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      try { sessionStorage.setItem(MODE_KEY, String(Math.round(a.closest('.mode').getBoundingClientRect().top))); } catch (e) {}
-    });
-  });
-  var modeNav = $('.mode');
+  // shop switch (Physical / Digital): both shop pages hold both views, so swap them in place
+  // (no reload, no scroll jump) and update the address (?view=) so reloads and Back still work
+  var modeNav = $('[data-mode-nav]');
   if (modeNav) {
-    var modeY = null;
-    try { modeY = sessionStorage.getItem(MODE_KEY); sessionStorage.removeItem(MODE_KEY); } catch (e) {}
-    if (modeY !== null) {
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      var placeMode = function () { window.scrollTo(0, Math.max(0, modeNav.getBoundingClientRect().top + window.pageYOffset - Number(modeY))); };
-      var modeMoved = false, stopMode = function () { modeMoved = true; };
-      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopMode, { once: true, passive: true }); });
-      var replaceMode = function () { if (!modeMoved) placeMode(); };
-      placeMode();
-      // web fonts and images can shift the page after the first jump: settle again unless the visitor has scrolled
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(replaceMode);
-      window.addEventListener('load', replaceMode);
-    }
+    var panels = { physical: $('[data-panel="physical"]'), digital: $('[data-panel="digital"]') };
+    var shopH = $('[data-shop-h]'), modeNote = $('.mode-note');
+    var current = function () { var a = $('[aria-current="page"]', modeNav); return a ? a.getAttribute('data-mode') : 'physical'; };
+    var showMode = function (m) {
+      if (!panels[m]) return false;
+      var was = current();
+      if (shopH && was) shopH.setAttribute('data-h-' + was, shopH.textContent);
+      Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].hidden = k !== m; });
+      $$('[data-mode]', modeNav).forEach(function (a) {
+        if (a.getAttribute('data-mode') === m) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      if (shopH && shopH.getAttribute('data-h-' + m)) shopH.textContent = shopH.getAttribute('data-h-' + m);
+      if (modeNote && modeNote.getAttribute('data-note-' + m)) modeNote.textContent = modeNote.getAttribute('data-note-' + m);
+      return true;
+    };
+    var initialMode = current();
+    var qView = new URLSearchParams(window.location.search).get('view');
+    if (qView && qView !== initialMode) showMode(qView);
+    if (window.history.replaceState) window.history.replaceState({ shopMode: current() }, '');
+    modeNav.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-mode]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      var m = a.getAttribute('data-mode');
+      if (!panels[m]) return;
+      e.preventDefault();
+      if (m === current()) return;
+      showMode(m);
+      // preview: links on these pages are relative, so stay on the same address and mark the view
+      if (window.history.pushState) {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('c');
+        if (m === initialMode) u.searchParams.delete('view'); else u.searchParams.set('view', m);
+        window.history.pushState({ shopMode: m }, '', u.toString());
+      }
+    });
+    window.addEventListener('popstate', function (e) { if (e.state && e.state.shopMode) showMode(e.state.shopMode); });
   }
 
   // product page gallery: thumbnails swap the main image
