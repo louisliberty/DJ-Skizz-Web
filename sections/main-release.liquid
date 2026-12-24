@@ -20,13 +20,20 @@
   if cover == blank
     assign cover = prods.first.featured_media
   endif
-  assign price_d = r.digital_price.value | remove: '$'
-  assign has_digital = false
-  if r.bandcamp_url != blank
-    assign has_digital = true
-  endif
-  assign first_set = false
+  # When the release has its own (music) product, that product page is the release page.
+  assign music = nil
+  for p in prods
+    assign hs = p.collections | map: 'handle'
+    unless hs contains 'merch'
+      assign music = p
+      break
+    endunless
+  endfor
 -%}
+{%- if music != nil and request.design_mode == false -%}
+  <script>window.location.replace({{ music.url | json }});</script>
+  <p class="wrap pg-top muted"><a href="{{ music.url }}">{{ title }}</a></p>
+{%- endif -%}
 <section class="wrap pg-top rg rel">
   <nav aria-label="{{ 'general.breadcrumb' | t }}" class="m crumbs">
     <a href="{{ routes.all_products_collection_url }}">{{ 'products.store' | t }}</a><span aria-hidden="true">/</span><span>{{ title }}</span>
@@ -66,110 +73,14 @@
         {%- if r.release_date != blank %} · {{ r.release_date.value | date: '%Y' }}{% endif -%}
       </p>
 
-      {%- comment -%} format rows: available physical, digital, sold-out physical {%- endcomment -%}
-      <fieldset class="opts" data-formats>
-        <legend>{{ 'release.choose_format' | t }}</legend>
-        {%- for pass in (1..3) -%}
-          {%- if pass == 2 -%}
-            {%- if has_digital -%}
-              <label class="opt">
-                <input type="radio" name="fmt" value="digital" data-kind="digital" data-url="{{ r.bandcamp_url.value }}" {% unless first_set %}checked{% endunless %}>
-                <span class="opt-l">{{ 'release.digital_kind' | t: kind: kind }}<span class="opt-s">{{ 'release.digital_note' | t }}</span></span>
-                <span class="d">{% if price_d != blank %}${{ price_d }}{% endif %}</span>
-              </label>
-              {%- assign first_set = true -%}
-            {%- endif -%}
-            {%- continue -%}
-          {%- endif -%}
-          {%- for p in prods -%}
-            {%- assign hs = p.collections | map: 'handle' -%}
-            {%- if hs contains 'merch' -%}{%- continue -%}{%- endif -%}
-            {%- liquid
-              assign fl = p.metafields.custom.format_label.value
-              assign fn = p.metafields.custom.format_note.value
-              if fl == blank and p.has_only_default_variant
-                assign fl = p.title
-              endif
-            -%}
-            {%- for v in p.variants -%}
-              {%- if pass == 1 and v.available == false -%}{%- continue -%}{%- endif -%}
-              {%- if pass == 3 and v.available -%}{%- continue -%}{%- endif -%}
-              {%- liquid
-                assign lab = fl
-                unless p.has_only_default_variant
-                  if lab != blank
-                    assign lab = lab | append: ' · ' | append: v.title
-                  else
-                    assign lab = v.title
-                  endif
-                endunless
-              -%}
-              <label class="opt{% unless v.available %} opt-off{% endunless %}">
-                <input type="radio" name="fmt" value="{{ v.id }}" data-kind="physical" {% if v.available and first_set == false %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
-                <span class="opt-l">{{ lab }}{% if fn != blank %}<span class="opt-s">{{ fn }}</span>{% endif %}</span>
-                <span class="d">{% if v.available %}{{ v.price | money_without_trailing_zeros }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
-              </label>
-              {%- if v.available -%}{%- assign first_set = true -%}{%- endif -%}
-            {%- endfor -%}
-          {%- endfor -%}
-        {%- endfor -%}
-      </fieldset>
-
-      <div class="buy-row" data-buy>
-        {%- unless first_set -%}<button type="button" class="btn btn-p wide" disabled>{{ 'products.sold_out' | t }}</button>{%- endunless -%}
-        <button type="button" class="btn btn-p wide" data-buy-cart data-add hidden>{{ 'products.add' | t }}</button>
-        {%- if has_digital -%}
-          <a class="btn btn-p wide" data-buy-digital href="{{ r.bandcamp_url.value }}" target="_blank" rel="noopener" hidden>{{ 'release.buy_digital' | t }} <span aria-hidden="true">↗</span></a>
-          <p class="fine" data-buy-note hidden>{{ 'release.bandcamp_note' | t }}</p>
-        {%- endif -%}
-        <p class="form-msg small" data-form-msg role="status"></p>
-      </div>
-      {%- if r.instrumentals_url != blank -%}
-        <p class="rel-more">{{ 'release.instrumentals' | t }}{% if r.instrumentals_price != blank %} · ${{ r.instrumentals_price.value | remove: '$' }}{% endif %} · <a href="{{ r.instrumentals_url.value }}" target="_blank" rel="noopener">{{ 'release.on_bandcamp' | t }} ↗</a></p>
-      {%- endif -%}
-      {%- if r.spotify_url != blank -%}
-        <p class="rel-more"><a href="{{ r.spotify_url.value }}" target="_blank" rel="noopener">{{ 'release.stream_spotify' | t }} ↗</a></p>
-      {%- endif -%}
+      {% render 'format-picker', release: r, products: prods %}
     </div>
   </div>
 
   {% render 'bandcamp-player', release: r %}
 </section>
 
-{%- assign merch_n = 0 -%}
-{%- capture merch -%}
-  {%- for p in prods -%}
-    {%- assign hs = p.collections | map: 'handle' -%}
-    {%- if hs contains 'merch' -%}{%- assign merch_n = merch_n | plus: 1 -%}{% render 'product-card', product: p %}{%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
-{%- if merch_n > 0 -%}
-<section class="wrap sec">
-  <div class="sec-h"><div><h2 class="d h2">{{ 'release.merch' | t }}</h2></div></div>
-  <div class="grid-store">{{ merch }}</div>
-</section>
-{%- endif -%}
-
-{%- assign more = section.settings.more | default: collections['music'] -%}
-{%- if section.settings.show_more and more != blank -%}
-  {%- assign own = prods | map: 'handle' | join: ',' | prepend: ',' | append: ',' -%}
-  {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
-  {%- assign shown = 0 -%}
-  {%- capture cards -%}
-    {%- for p in more.products -%}
-      {%- assign hk = ',' | append: p.handle | append: ',' -%}
-      {%- if p.available and shown < 4 -%}{%- unless own contains hk -%}
-        {%- assign shown = shown | plus: 1 -%}{% render 'product-card', product: p, digital: digital %}
-      {%- endunless -%}{%- endif -%}
-    {%- endfor -%}
-  {%- endcapture -%}
-  {%- if shown > 0 -%}
-  <section class="wrap sec">
-    <div class="sec-h"><div><h2 class="d h2">{{ section.settings.more_heading }}</h2></div><a class="btn btn-s" href="{{ more.url }}">{{ 'release.shop_all' | t }}</a></div>
-    <div class="grid-store">{{ cards }}</div>
-  </section>
-  {%- endif -%}
-{%- endif -%}
+{% render 'release-extras', release: r, more: section.settings.more, more_heading: section.settings.more_heading, show_more: section.settings.show_more %}
 
 {% schema %}
 {

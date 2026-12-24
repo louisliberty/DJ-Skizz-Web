@@ -12,6 +12,12 @@
     endif
   endfor
   assign coll_handles = product.collections | map: 'handle'
+  assign as_release = false
+  if rel != nil
+    unless coll_handles contains 'merch'
+      assign as_release = true
+    endunless
+  endif
 -%}
 <section class="wrap pg-top rg">
   <nav aria-label="{{ 'general.breadcrumb' | t }}" class="m crumbs">
@@ -48,53 +54,60 @@
       {%- endif -%}
     </div>
     <div>
-      {%- if artist != blank -%}<p class="m lbl">{{ artist }}</p>{%- endif -%}
-      {%- liquid
-        assign t_main = product.title | split: ' (' | first
-        assign t_rest = product.title | remove_first: t_main | strip
-      -%}
-      <h1 class="d rg-h">{{ t_main }}{% if t_rest != blank %} <span class="rg-h-sub">{{ t_rest }}</span>{% endif %}</h1>
-      <div class="body rte">{{ product.description }}</div>
+      {%- if as_release -%}
+        {%- comment -%} a release product: every format + digital, like the release page {%- endcomment -%}
+        <p class="m lbl">{{ rel.artist.value | default: artist }}</p>
+        <h1 class="d rg-h">{{ product.title }}</h1>
+        {%- assign rn = rel.track_count.value | default: 0 -%}
+        <p class="rel-meta">
+          {{- rel.kind.value | default: 'Album' -}}
+          {%- if rn > 0 %} · {{ 'release.tracks' | t: count: rn }}{% endif -%}
+          {%- if rel.release_date != blank %} · {{ rel.release_date.value | date: '%Y' }}{% endif -%}
+        </p>
+        {% render 'format-picker', release: rel, products: rel.products.value %}
+        {%- if product.description != blank -%}<div class="body rte rel-body">{{ product.description }}</div>{%- endif -%}
+      {%- else -%}
+        {%- if artist != blank -%}<p class="m lbl">{{ artist }}</p>{%- endif -%}
+        {%- liquid
+          assign t_main = product.title | split: ' (' | first
+          assign t_rest = product.title | remove_first: t_main | strip
+        -%}
+        <h1 class="d rg-h">{{ t_main }}{% if t_rest != blank %} <span class="rg-h-sub">{{ t_rest }}</span>{% endif %}</h1>
+        <div class="body rte">{{ product.description }}</div>
 
-      {%- form 'product', product, class: 'pform', data-product-form: '', novalidate: 'novalidate' -%}
-        {%- if product.has_only_default_variant -%}
-          <input type="hidden" name="id" value="{{ current.id }}">
-          <p class="d price big">{{ current.price | money }}</p>
-        {%- else -%}
-          <fieldset class="opts{% if product.variants.size > 4 %} opts-grid{% endif %}">
-            <legend class="sr">{{ 'products.format' | t }}</legend>
-            {%- for variant in product.variants -%}
-              <label class="opt{% unless variant.available %} opt-off{% endunless %}">
-                <input type="radio" name="id" value="{{ variant.id }}" {% if variant.id == current.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
-                <span>{{ variant.title }}{% unless variant.available %} · {{ 'products.sold_out' | t }}{% endunless %}</span>
-                <span class="d">{{ variant.price | money_without_trailing_zeros }}</span>
-              </label>
-            {%- endfor -%}
-          </fieldset>
-        {%- endif -%}
-        <button type="submit" class="btn btn-p wide" {% unless product.available %}disabled{% endunless %}>
-          {%- if product.available -%}{{ 'products.add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
-        </button>
-        <p class="form-msg small" data-form-msg role="status"></p>
-      {%- endform -%}
-      {%- if section.settings.shipping_note != blank -%}<p class="muted small">{{ section.settings.shipping_note }}</p>{%- endif -%}
+        {%- form 'product', product, class: 'pform', data-product-form: '', novalidate: 'novalidate' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ current.id }}">
+            <p class="d price big">{{ current.price | money }}</p>
+          {%- else -%}
+            <fieldset class="opts{% if product.variants.size > 4 %} opts-grid{% endif %}">
+              <legend class="sr">{{ 'products.format' | t }}</legend>
+              {%- for variant in product.variants -%}
+                <label class="opt{% unless variant.available %} opt-off{% endunless %}">
+                  <input type="radio" name="id" value="{{ variant.id }}" {% if variant.id == current.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  <span>{{ variant.title }}{% unless variant.available %} · {{ 'products.sold_out' | t }}{% endunless %}</span>
+                  <span class="d">{{ variant.price | money_without_trailing_zeros }}</span>
+                </label>
+              {%- endfor -%}
+            </fieldset>
+          {%- endif -%}
+          <button type="submit" class="btn btn-p wide" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}{{ 'products.add' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+          </button>
+          <p class="form-msg small" data-form-msg role="status"></p>
+        {%- endform -%}
+        {%- if section.settings.shipping_note != blank -%}<p class="muted small">{{ section.settings.shipping_note }}</p>{%- endif -%}
 
-      {%- comment -%} digital version: the Release entry that lists this product {%- endcomment -%}
-      {%- if rel != blank and rel.bandcamp_url != blank -%}
-        <div class="also-dig">
-          <span><strong>{{ 'release.also_digital' | t }}</strong>{% if rel.digital_price != blank %} · ${{ rel.digital_price.value | remove: '$' }}{% endif %}</span>
-          <span class="also-dig-l"><a href="{{ rel.bandcamp_url.value }}" target="_blank" rel="noopener">{{ 'release.buy_on_bandcamp' | t }} ↗</a>{% if rel.system.url != blank %}<a href="{{ rel.system.url }}">{{ 'release.see_release' | t }}</a>{% endif %}</span>
-        </div>
       {%- endif -%}
 
-      {%- if mf.spotify != blank or mf.apple_music != blank or mf.bandcamp != blank or mf.youtube != blank -%}
+      {%- unless as_release -%}{%- if mf.spotify != blank or mf.apple_music != blank or mf.bandcamp != blank or mf.youtube != blank -%}
         <div class="links m">
           {%- if mf.spotify != blank -%}<a href="{{ mf.spotify.value }}">Spotify</a>{%- endif -%}
           {%- if mf.apple_music != blank -%}<a href="{{ mf.apple_music.value }}">Apple Music</a>{%- endif -%}
           {%- if mf.bandcamp != blank -%}<a href="{{ mf.bandcamp.value }}">Bandcamp</a>{%- endif -%}
           {%- if mf.youtube != blank -%}<a href="{{ mf.youtube.value }}">YouTube</a>{%- endif -%}
         </div>
-      {%- endif -%}
+      {%- endif -%}{%- endunless -%}
 
       {%- if tracklist != blank -%}
         <h2 class="d h3 mt">{{ 'release.tracklist' | t }}</h2>
@@ -117,8 +130,11 @@
       {%- endif -%}
     </div>
   </div>
-  {%- if rel != blank -%}{%- unless coll_handles contains 'merch' -%}{% render 'bandcamp-player', release: rel %}{%- endunless -%}{%- endif -%}
+  {%- if as_release -%}{% render 'bandcamp-player', release: rel %}{%- endif -%}
 </section>
+{%- if as_release -%}
+  {% render 'release-extras', release: rel, more_heading: section.settings.more_heading, show_more: section.settings.show_more %}
+{%- endif -%}
 
 <script type="application/ld+json">
   {{ product | structured_data }}
@@ -128,7 +144,10 @@
 {
   "name": "Release / product",
   "settings": [
-    { "type": "text", "id": "shipping_note", "label": "Note under the button", "info": "Optional, e.g. shipping details." }
+    { "type": "text", "id": "shipping_note", "label": "Note under the button", "info": "Optional, e.g. shipping details." },
+    { "type": "header", "content": "Release products" },
+    { "type": "checkbox", "id": "show_more", "label": "Show more music under a release", "default": true },
+    { "type": "text", "id": "more_heading", "label": "Heading", "default": "More from the shop" }
   ]
 }
 {% endschema %}

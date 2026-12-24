@@ -445,6 +445,7 @@ a.vid-i{text-decoration:none;color:inherit}
 .buy-row{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .buy-row [hidden]{display:none}
 .fine{margin:0;font-size:13px;color:var(--muted)}
+.rel-body{margin-top:28px}
 .rel-more{margin:16px 0 0;font-size:14px;color:var(--txt2)}.rel-more a{color:var(--cream)}
 .listen{margin-top:72px}
 .bc-player{display:block;width:100%;max-width:700px;border:0;margin-top:18px;background:#333}

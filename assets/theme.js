@@ -102,6 +102,15 @@
       if (dig) dig.hidden = !digital;
       if (note) note.hidden = !digital;
     }
+    // a format with its own photo shows it in the gallery when picked
+    var grid = fs.closest('.rg-grid'), galMain = grid && $('[data-gallery-main]', grid);
+    fs.addEventListener('change', function () {
+      var c = $('input:checked', fs), src = c && c.getAttribute('data-media');
+      if (!src || !galMain) return;
+      galMain.src = src; galMain.removeAttribute('srcset');
+      if (galMain.parentNode.classList.contains('rg-main')) galMain.parentNode.classList.remove('cov');
+      $$('.rg-th', grid).forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-src') === src ? 'true' : 'false'); });
+    });
     fs.addEventListener('change', sync); sync();
   });
 

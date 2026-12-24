@@ -1,0 +1,41 @@
+{%- comment -%}
+  Under a release: merch from the release, then 4 available items from a collection
+  that are not part of the release.
+  Params: release (metaobject), more (collection, optional), more_heading (text), show_more (bool)
+{%- endcomment -%}
+{%- assign prods = release.products.value -%}
+{%- assign merch_n = 0 -%}
+{%- capture merch -%}
+  {%- for p in prods -%}
+    {%- assign hs = p.collections | map: 'handle' -%}
+    {%- if hs contains 'merch' -%}{%- assign merch_n = merch_n | plus: 1 -%}{% render 'product-card', product: p %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if merch_n > 0 -%}
+<section class="wrap sec">
+  <div class="sec-h"><div><h2 class="d h2">{{ 'release.merch' | t }}</h2></div></div>
+  <div class="grid-store">{{ merch }}</div>
+</section>
+{%- endif -%}
+
+{%- assign more = more | default: collections['music'] -%}
+{%- if show_more != false and more != blank -%}
+  {%- assign own = prods | map: 'handle' | join: ',' | prepend: ',' | append: ',' -%}
+  {%- capture digital -%}{% render 'release-handles' %}{%- endcapture -%}
+  {%- assign shown = 0 -%}
+  {%- capture cards -%}
+    {%- for p in more.products -%}
+      {%- assign hk = ',' | append: p.handle | append: ',' -%}
+      {%- if p.available and shown < 4 -%}{%- unless own contains hk -%}
+        {%- assign shown = shown | plus: 1 -%}{% render 'product-card', product: p, digital: digital %}
+      {%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+  <section class="wrap sec">
+    <div class="sec-h"><div><h2 class="d h2">{{ more_heading | default: 'More from the shop' }}</h2></div><a class="btn btn-s" href="{{ more.url }}">{{ 'release.shop_all' | t }}</a></div>
+    <div class="grid-store">{{ cards }}</div>
+  </section>
+  {%- endif -%}
+{%- endif -%}
+

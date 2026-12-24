@@ -116,9 +116,11 @@ Set these once:
 - **Videos:** paste each YouTube link and upload thumbnails.
 - **Discography and Videos:** release covers and video thumbnails can be uploaded per block. Until they are, the theme uses the images bundled in `assets/`.
 
-### 7. Digital releases (the Physical / Digital switch and release pages)
+### 7. Releases: one product per album, physical and digital
 
-Digital albums and singles are sold on Bandcamp. The site lists them, plays them and links to Bandcamp to buy. Each release gets one page that offers every format: the physical versions from Shopify (added to cart here) and the digital version (bought on Bandcamp).
+Each album is **one product** with its physical formats as options (CD, Cassette, Vinyl LP · Black, …), at `/products/<album>` (e.g. `/products/breakfast-in-hradec`). The product page also offers the **digital** version (bought on Bandcamp) and plays the album with Bandcamp's player. That data lives in a **Release** entry linked to the product. Merch stays as separate products. Albums with no physical version (Siegfried, R.A.W., Kings from Queens) get a release page instead.
+
+Do the steps in this order.
 
 **a. Create the "Release" metaobject** (Settings → Custom data → Metaobjects → Add definition)
 
@@ -139,20 +141,34 @@ Digital albums and singles are sold on Bandcamp. The site lists them, plays them
 | `spotify_url` | URL | optional |
 | `instrumentals_url` | URL | optional, the instrumental version on Bandcamp |
 | `instrumentals_price` | Single line text | optional |
-| `products` | Product, list of products | the physical versions and merch |
+| `products` | Product, list of products | the album's product, then its merch |
 
-- Access: turn on **Storefronts**, and turn on **Publish entries as web pages** (Online Store) with the template `release`. Each entry then gets its own page.
+- Access: turn on **Storefronts**, and turn on **Publish entries as web pages** (Online Store) with the template `release`. Releases that have a product forward to it, so only the digital-only ones show their own page.
 
-**b. Add the 18 releases.** Every value is in `setup/releases.csv` (one row per release, in the order they should appear). The last column links to the Bandcamp cover art to download and upload as `cover`. The `products` column lists the product handles to pick.
+**b. Add a variant metafield** (Settings → Custom data → Variants): `custom.format_note`, single line text. It's the small line under a format, like "Limited to 150 copies worldwide". The values are in `setup/format-notes.csv`.
 
-**c. Optional short format names.** Add two product metafields (Settings → Custom data → Products), both single line text: `custom.format_label` (e.g. "Vinyl LP · Black") and `custom.format_note` (e.g. "130 made"). The release page uses them for the format list; without them it shows the product title. Suggested values are in `setup/format-labels.csv`.
+**c. Import the merged products.** Products → Import → `setup/products-merged.csv`.
 
-**d. Create the Digital page.** Online Store → Pages → Add page: title `Digital`, template `page.digital`. Its URL must end in `/pages/digital`. Once it exists:
+- It holds 15 album products, with formats as options, the photos of every old format, the description, artist and tracklist.
+- They import as **drafts**, so nothing changes on the live store yet.
+- Photos load from the preview site; re-upload sharper originals any time.
+- Then, for each draft:
+  1. Set the **stock** of each format (sold-out formats import at 0, the others need their counts).
+  2. Add the format notes from step b.
+  3. Check the page.
+  4. Set it to **Active**.
+
+**d. Retire the old per-format products** (e.g. "Breakfast in Hradec" CD, Cassette and LP). Archive or delete them only after the new products are active. Archive keeps their order history.
+
+**e. Import the redirects.** Online Store → Navigation → URL Redirects → Import → `setup/redirects.csv`. It has 25 redirects, so old links and search results go to the new album pages. Redirects only work once the old product is archived or deleted.
+
+**f. Add the 18 releases.** Every value is in `setup/releases.csv`, newest first. The last column links to the Bandcamp cover art to download and upload as `cover`. The `products` column lists the handles to pick: the album product first, then merch.
+
+**g. Create the Digital page.** Online Store → Pages → Add page: title `Digital`, template `page.digital`. Its URL must end in `/pages/digital`. Once it exists:
 
 - The shop shows the **Physical · Digital** switch.
 - Drum kits move to the Digital side (they still add to cart here).
-- Physical cards with a digital version get a "+ Digital" tag.
-- Product pages for those items show an "Also digital" box with the Bandcamp link.
+- Album cards get a "+ Digital" tag.
 - Point the menu's "Drum Kits" item at `/pages/digital?c=kits`.
 
 Stock: physical stock always comes from Shopify. Bandcamp keeps its own count, so keep the two in step.
