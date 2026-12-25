@@ -340,4 +340,11 @@
     var fs = inp.closest('.rel-buy') || inp.closest('[data-formats]');
     if (fs && window.innerWidth <= 900) setTimeout(function () { fs.scrollIntoView({ block: 'start' }); }, 60);
   })();
+  // "Hide sold out" switch: hides sold-out cards in the same panel's grid (CSS: .hide-so .pc-so)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hide-so]'), function (t) {
+    var panel = t.closest('[data-panel]') || document, grid = panel.querySelector('[data-shop-grid],[data-chips-grid]');
+    if (!grid) return;
+    var set = function () { grid.classList.toggle('hide-so', t.checked); };
+    t.addEventListener('change', set); set();
+  });
 })();
