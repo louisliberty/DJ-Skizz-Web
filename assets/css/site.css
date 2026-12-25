@@ -886,3 +886,5 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 /* SHOOSH link: the one spot of SHOOSH purple on the page */
 .sh-link{color:var(--sh,#8048DF);border-bottom-color:var(--sh,#8048DF)}
 .sh-link:hover{color:var(--sh,#8048DF)}
+/* SHOOSH on phones: the whole block sits in one thin-bordered box */
+@media (max-width:900px){.shoosh{border:1px solid var(--line2);padding:20px 18px 22px}}
