@@ -893,3 +893,10 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .ftr-col{display:flex;flex-direction:column;align-items:flex-start}
   .ftr-col h2{order:0}.fo-physical{order:1}.fo-digital{order:2}.fo-merch{order:3}.fo-drum-kits{order:4}
 }
+/* drum kits on phones: title, sound count, price + button only */
+@media (max-width:900px){
+  .dk-eb,.dk-ar,.dk-s-x{display:none}
+  .dk-card{grid-template-columns:112px minmax(0,1fr);align-items:center}
+  .dk-t{gap:4px}.dk-t h3{font-size:18px}
+  .dk-b{margin-top:8px}
+}
