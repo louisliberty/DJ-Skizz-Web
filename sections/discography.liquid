@@ -64,7 +64,7 @@
           assign link = b.product.url
         endif
       -%}
-      <a class="rel" data-kind="{{ b.kind }}" href="{{ link | default: '#' }}" {{ block.shopify_attributes }}>
+      <a class="rel" data-kind="{{ b.kind }}" href="{{ link | default: '#' }}"{% if link contains '://' %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>
         <span class="cov" style="background: {{ b.bg }}">
           {%- if b.image != blank or b.asset != blank -%}
             {% render 'img', image: b.image, asset: b.asset, alt: b.title, width: 600, sizes: '(max-width: 900px) 45vw, 190px' %}

@@ -96,7 +96,9 @@
             "kind": "album",
             "bg": "#26343F",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "https://open.spotify.com/album/7gHnGhDmDGVSXU493Jlc2N",
+            "cover_url": "https://i.scdn.co/image/ab67616d0000b27357b76e83b73cebb647c14d9f"
           }
         }
       },
