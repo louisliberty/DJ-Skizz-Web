@@ -38,7 +38,7 @@
         {%- elsif block.settings.asset != blank -%}
           <img class="cat-img" src="{{ block.settings.asset | asset_url }}" alt="{{ t | escape }}" loading="lazy" width="900" height="900">
         {%- endif -%}
-        <p class="cap"><span class="m">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><b>{{ t }}</b><i>{{ a }}{% if block.settings.year != blank %} · {{ block.settings.year }}{% endif %}</i>{%- if line != blank -%}<span class="m buy">{{ line }}</span>{%- endif -%}</p>
+        <p class="cap"><span class="m">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><b>{{ t }}</b><i>{{ a }}{% if block.settings.year != blank %} · {{ block.settings.year }}{% endif %}</i>{%- if line != blank -%}{%- assign parts = line | split: ' · ' -%}<span class="m buy">{%- for x in parts -%}{%- unless forloop.first -%}<span class="b-sep"> · </span>{%- endunless -%}<span>{{ x }}</span>{%- endfor -%}</span>{%- endif -%}</p>
       </a>
     {%- endfor -%}
   </div>
