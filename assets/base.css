@@ -920,3 +920,8 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 .sh-link:hover{color:var(--sh,#8048DF)}
 /* SHOOSH on phones: the whole block sits in one thin-bordered box */
 @media (max-width:900px){.shoosh{border:1px solid var(--line2);padding:20px 18px 22px}}
+/* footer Shop column on phones: Physical, Digital, Merch, Drum Kits */
+@media (max-width:900px){
+  .ftr-col{display:flex;flex-direction:column;align-items:flex-start}
+  .ftr-col h2{order:0}.fo-physical{order:1}.fo-digital{order:2}.fo-merch{order:3}.fo-drum-kits{order:4}
+}
