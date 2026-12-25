@@ -6,7 +6,7 @@
   <div class="shoosh">
     <span class="sh-t">{%- if section.settings.label != blank -%}<span class="m">{{ section.settings.label }}</span>{%- endif -%}<b>{{ section.settings.name }}</b><span class="sh-d"> – </span><span class="sh-tag">{{ section.settings.heading }}</span></span>
     {%- if section.settings.button_label != blank -%}
-      <a class="lnk" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="lnk sh-link" style="--sh: {{ section.settings.button_color }}" href="{{ link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label }} <svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     {%- endif -%}
   </div>
 </section>
@@ -23,7 +23,7 @@
     { "type": "textarea", "id": "text", "label": "Text", "default": "Clean edits of any song, in seconds." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Try SHOOSH free" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color", "id": "button_color", "label": "Button color", "default": "#8048DF", "info": "Text on the button is white, so pick a darker color." },
+    { "type": "color", "id": "button_color", "label": "Link color", "default": "#8048DF", "info": "SHOOSH purple. Used for the link text, underline and arrow; keep it dark enough to read on the light background." },
     { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": true }
   ],
   "presets": [{ "name": "Promo strip" }]
