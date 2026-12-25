@@ -863,3 +863,13 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .ab{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"h" "img" "tx";row-gap:16px}
   .ab-h{margin:0}
 }
+
+/* newsletter on phones: a clearly boxed email field and a bordered Sign up button */
+@media (max-width:900px){
+  .news>div{min-width:0}
+  .news-f{border-bottom:0;gap:8px;flex-wrap:nowrap}
+  .news-f input{-webkit-appearance:none;appearance:none;border-radius:0;flex:1 1 auto;min-width:0;min-height:50px;padding:0 14px;background:#FBFAF7;border:1px solid var(--line2);font-size:16px}
+  .news-f input:focus{outline:none;border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}
+  .news-f button{-webkit-appearance:none;border-radius:0;flex:none;min-height:50px;padding:0 18px;border:1px solid var(--cream);background:var(--cream);color:var(--bg)}
+  .news-f:has(.news-ok,.news-err){flex-wrap:wrap}
+}
