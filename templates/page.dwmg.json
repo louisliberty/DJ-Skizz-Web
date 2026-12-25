@@ -111,7 +111,7 @@
       "settings": {
         "heading": "Releases",
         "show_filters": false,
-        "intro": "<p>Selected DWMG releases. [Full catalog with catalog numbers to be supplied by the label.]</p>"
+        "intro": ""
       }
     },
     "roster": {
@@ -239,7 +239,9 @@
         "a15",
         "a16"
       ],
-      "settings": {}
+      "settings": {
+        "text": ""
+      }
     },
     "story": {
       "type": "image-text",
@@ -247,7 +249,7 @@
         "asset": "dj-skizz-mpc.jpg",
         "image_alt": "DJ Skizz working at his MPC",
         "heading": "The story",
-        "text": "<p>DJ Skizz and Tarik Thornton started Different Worlds Music Group in 2015. The label’s first release was Timeless Truth’s Cold Wave in early 2016, followed that summer by Skizz’s second producer album, Cruise Control.</p><p>[A few lines from Skizz and Tarik on why they started the label and what ties the releases together.]</p>"
+        "text": "<p>DJ Skizz and Tarik Thornton started Different Worlds Music Group in 2015. The label’s first release was Timeless Truth’s Cold Wave in early 2016, followed that summer by Skizz’s second producer album, Cruise Control.</p>"
       }
     },
     "contact": {
@@ -258,7 +260,7 @@
         "heading": "Get in touch",
         "text": "Licensing, press, distribution and wholesale enquiries.",
         "btn2_label": "Email the label",
-        "btn2_link": "mailto:[label-email]",
+        "btn2_link": "/pages/contact",
         "btn1_label": "Shop DWMG",
         "btn1_link": "/collections/all"
       }
