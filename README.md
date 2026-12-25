@@ -83,7 +83,7 @@ Go to **Online Store → Navigation → Main menu** and add these links:
 - About → `/pages/about`
 - DWMG → `/pages/dwmg`
 
-Keep this order: the first four links sit left of the centered wordmark, the last two on the right (next to Bag).
+Keep this order: the first four links sit left of the centered wordmark, the last two on the right (next to Cart).
 
 Discography and Credits are linked from the footer (Customize → Footer).
 
