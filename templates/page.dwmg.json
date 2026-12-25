@@ -82,7 +82,9 @@
             "bg": "#B8452E",
             "dark_text": true,
             "asset": "",
-            "link": "/discography/#cruise-control"
+            "link": "/products/cruise-control",
+            "product": "cruise-control",
+            "cover_url": "https://f4.bcbits.com/img/a0299307574_10.jpg"
           }
         },
         "r4": {

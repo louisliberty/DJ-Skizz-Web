@@ -104,7 +104,9 @@
             "bg": "#5B4A35",
             "dark_text": false,
             "asset": "",
-            "link": "/products/wet-dirt"
+            "link": "/products/wet-dirt",
+            "product": "wet-dirt",
+            "cover_url": "https://f4.bcbits.com/img/a4020834291_10.jpg"
           }
         },
         "r9": {
@@ -130,7 +132,8 @@
             "bg": "#2E3A44",
             "dark_text": false,
             "asset": "",
-            "link": "/pages/release/siegfried"
+            "link": "/pages/release/siegfried",
+            "cover_url": "https://f4.bcbits.com/img/a4053638326_10.jpg"
           }
         },
         "r11": {
@@ -143,7 +146,9 @@
             "bg": "#3F5A6E",
             "dark_text": false,
             "asset": "",
-            "link": "/products/billy-ocean"
+            "link": "/products/billy-ocean",
+            "product": "billy-ocean",
+            "cover_url": "https://f4.bcbits.com/img/a3735412356_10.jpg"
           }
         },
         "r12": {
@@ -156,7 +161,9 @@
             "bg": "#7A6A58",
             "dark_text": true,
             "asset": "",
-            "link": "/products/cashmere-dice"
+            "link": "/products/cashmere-dice",
+            "product": "cashmere-dice",
+            "cover_url": "https://f4.bcbits.com/img/a2095316519_10.jpg"
           }
         },
         "r13": {
@@ -169,7 +176,9 @@
             "bg": "#4B3A2E",
             "dark_text": false,
             "asset": "",
-            "link": "/products/the-way-we-were"
+            "link": "/products/the-way-we-were",
+            "product": "the-way-we-were",
+            "cover_url": "https://f4.bcbits.com/img/a1663077109_10.jpg"
           }
         },
         "r14": {
@@ -182,7 +191,9 @@
             "bg": "#B8452E",
             "dark_text": true,
             "asset": "",
-            "link": "/products/cruise-control"
+            "link": "/products/cruise-control",
+            "product": "cruise-control",
+            "cover_url": "https://f4.bcbits.com/img/a0299307574_10.jpg"
           }
         },
         "r15": {
@@ -208,7 +219,9 @@
             "bg": "#2A2420",
             "dark_text": false,
             "asset": "",
-            "link": "/products/hot-breath-hidden-persuader"
+            "link": "/products/hot-breath-hidden-persuader",
+            "product": "hot-breath-hidden-persuader",
+            "cover_url": "https://f4.bcbits.com/img/a1532608502_10.jpg"
           }
         },
         "r17": {
@@ -221,7 +234,8 @@
             "bg": "#5A2E2A",
             "dark_text": false,
             "asset": "",
-            "link": "/pages/release/raw"
+            "link": "/pages/release/raw",
+            "cover_url": "https://f4.bcbits.com/img/a3090662740_10.jpg"
           }
         },
         "r18": {
@@ -234,7 +248,8 @@
             "bg": "#1E1B19",
             "dark_text": false,
             "asset": "",
-            "link": "/products/bqe"
+            "link": "/products/bqe",
+            "cover_url": "https://f4.bcbits.com/img/a0610676203_10.jpg"
           }
         }
       },
