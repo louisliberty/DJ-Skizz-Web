@@ -150,7 +150,7 @@ Do the steps in this order.
 | `instrumentals_price` | Single line text | optional |
 | `products` | Product, list of products | the album's product, then its merch |
 
-- Access: turn on **Storefronts**, and turn on **Publish entries as web pages** (Online Store) with the template `release`. Releases that have a product forward to it, so only the digital-only ones show their own page.
+- Access: turn on **Storefronts**, and turn on **Publish entries as web pages** (Online Store) with the template `release`. Releases that have a product forward to it, so only the digital-only ones show their own page. Their web address is `/pages/release/<handle>` (e.g. `/pages/release/siegfried`); the Discography page links there, so keep the handles as in `releases.csv`.
 
 **b. Add a variant metafield** (Settings → Custom data → Variants): `custom.format_note`, single line text. It's the small line under a format, like "Limited to 150 copies worldwide". The values are in `setup/format-notes.csv`.
 

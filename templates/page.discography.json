@@ -12,7 +12,8 @@
             "kind": "album",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "chopped-cheese.jpg"
+            "asset": "chopped-cheese.jpg",
+            "link": "/products/chopped-cheese"
           }
         },
         "r2": {
@@ -37,7 +38,8 @@
             "kind": "collab",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "the-pierre-hotel.jpg"
+            "asset": "the-pierre-hotel.jpg",
+            "link": "/products/the-pierre-hotel"
           }
         },
         "r4": {
@@ -49,7 +51,8 @@
             "kind": "single",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "permanent-ink.jpg"
+            "asset": "permanent-ink.jpg",
+            "link": "/products/permanent-ink-wild-style"
           }
         },
         "r5": {
@@ -61,7 +64,8 @@
             "kind": "collab",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "breakfast-in-hradec.jpg"
+            "asset": "breakfast-in-hradec.jpg",
+            "link": "/products/breakfast-in-hradec"
           }
         },
         "r6": {
@@ -73,7 +77,8 @@
             "kind": "collab",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "logan.jpg"
+            "asset": "logan.jpg",
+            "link": "/products/logan"
           }
         },
         "r7": {
@@ -85,7 +90,8 @@
             "kind": "collab",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "smoke.jpg"
+            "asset": "smoke.jpg",
+            "link": "/products/smoke"
           }
         },
         "r8": {
@@ -97,7 +103,8 @@
             "kind": "collab",
             "bg": "#5B4A35",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/products/wet-dirt"
           }
         },
         "r9": {
@@ -109,7 +116,8 @@
             "kind": "album",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "high-powered.jpg"
+            "asset": "high-powered.jpg",
+            "link": "/products/high-powered"
           }
         },
         "r10": {
@@ -121,7 +129,8 @@
             "kind": "single",
             "bg": "#2E3A44",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/pages/release/siegfried"
           }
         },
         "r11": {
@@ -133,7 +142,8 @@
             "kind": "collab",
             "bg": "#3F5A6E",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/products/billy-ocean"
           }
         },
         "r12": {
@@ -145,7 +155,8 @@
             "kind": "collab",
             "bg": "#7A6A58",
             "dark_text": true,
-            "asset": ""
+            "asset": "",
+            "link": "/products/cashmere-dice"
           }
         },
         "r13": {
@@ -157,7 +168,8 @@
             "kind": "collab",
             "bg": "#4B3A2E",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/products/the-way-we-were"
           }
         },
         "r14": {
@@ -169,7 +181,8 @@
             "kind": "album",
             "bg": "#B8452E",
             "dark_text": true,
-            "asset": ""
+            "asset": "",
+            "link": "/products/cruise-control"
           }
         },
         "r15": {
@@ -181,7 +194,8 @@
             "kind": "album",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": "bqe.jpg"
+            "asset": "bqe.jpg",
+            "link": "/products/bqe"
           }
         },
         "r16": {
@@ -193,7 +207,8 @@
             "kind": "single",
             "bg": "#2A2420",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/products/hot-breath-hidden-persuader"
           }
         },
         "r17": {
@@ -205,7 +220,8 @@
             "kind": "collab",
             "bg": "#5A2E2A",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/pages/release/raw"
           }
         },
         "r18": {
@@ -217,7 +233,8 @@
             "kind": "inst",
             "bg": "#1E1B19",
             "dark_text": false,
-            "asset": ""
+            "asset": "",
+            "link": "/products/bqe"
           }
         }
       },
