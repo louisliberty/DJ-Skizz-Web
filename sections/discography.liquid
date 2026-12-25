@@ -1,5 +1,6 @@
 {%- liquid
   assign n_album = 0
+  assign n_ep = 0
   assign n_collab = 0
   assign n_single = 0
   assign n_inst = 0
@@ -7,6 +8,8 @@
     case block.settings.kind
       when 'album'
         assign n_album = n_album | plus: 1
+      when 'ep'
+        assign n_ep = n_ep | plus: 1
       when 'collab'
         assign n_collab = n_collab | plus: 1
       when 'single'
@@ -32,6 +35,7 @@
       <div class="chips" role="group" aria-label="{{ 'discography.filter' | t }}">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">{{ 'discography.all' | t }} <span>{{ section.blocks.size }}</span></button>
         {%- if n_album > 0 -%}<button type="button" class="chip" data-filter="album" aria-pressed="false">{{ 'discography.albums' | t }} <span>{{ n_album }}</span></button>{%- endif -%}
+        {%- if n_ep > 0 -%}<button type="button" class="chip" data-filter="ep" aria-pressed="false">{{ 'discography.eps' | t }} <span>{{ n_ep }}</span></button>{%- endif -%}
         {%- if n_collab > 0 -%}<button type="button" class="chip" data-filter="collab" aria-pressed="false">{{ 'discography.collabs' | t }} <span>{{ n_collab }}</span></button>{%- endif -%}
         {%- if n_single > 0 -%}<button type="button" class="chip" data-filter="single" aria-pressed="false">{{ 'discography.singles' | t }} <span>{{ n_single }}</span></button>{%- endif -%}
         {%- if n_inst > 0 -%}<button type="button" class="chip" data-filter="inst" aria-pressed="false">{{ 'discography.inst' | t }} <span>{{ n_inst }}</span></button>{%- endif -%}
@@ -46,6 +50,8 @@
         case b.kind
           when 'album'
             assign kind_label = 'discography.kind_album' | t
+          when 'ep'
+            assign kind_label = 'discography.kind_ep' | t
           when 'collab'
             assign kind_label = 'discography.kind_collab' | t
           when 'single'
@@ -100,6 +106,7 @@
         { "type": "text", "id": "year", "label": "Year" },
         { "type": "select", "id": "kind", "label": "Type", "default": "album", "options": [
           { "value": "album", "label": "Album" },
+          { "value": "ep", "label": "EP" },
           { "value": "collab", "label": "Collab album" },
           { "value": "single", "label": "Single / 7\"" },
           { "value": "inst", "label": "Instrumentals" }

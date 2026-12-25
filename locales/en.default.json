@@ -79,10 +79,12 @@
     "filter": "Filter releases",
     "all": "All",
     "albums": "Albums",
+    "eps": "EPs",
     "collabs": "Collaborations",
     "singles": "Singles & 7\"s",
     "inst": "Instrumentals",
     "kind_album": "Album",
+    "kind_ep": "EP",
     "kind_collab": "Collab album",
     "kind_single": "Single",
     "kind_inst": "Instrumentals"
