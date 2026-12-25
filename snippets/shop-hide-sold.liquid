@@ -1,0 +1,5 @@
+{%- comment -%}
+  "Hide sold out" switch beside the shop filters. theme.js adds .hide-so to the grid in
+  the same panel, which hides sold-out cards (also per format when Vinyl / CDs is on).
+{%- endcomment -%}
+<label class="so-tog"><input type="checkbox" role="switch" data-hide-so> {{ 'shop.hide_sold_out' | t }}</label>

@@ -176,7 +176,8 @@
     "sort_new": "Newest",
     "sort_lo": "Price: low to high",
     "sort_hi": "Price: high to low",
-    "also": "also {{ formats }}"
+    "also": "also {{ formats }}",
+    "hide_sold_out": "Hide sold out"
   },
   "home": {
     "latest": "Latest release",

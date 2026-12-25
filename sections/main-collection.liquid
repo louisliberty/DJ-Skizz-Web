@@ -21,8 +21,7 @@
     {%- else -%}
       <div class="chips-row">
         {%- render 'shop-chips' -%}
-        {%- assign note = collection.description | default: section.settings.text -%}
-        {%- render 'shop-note', text: note -%}
+        {%- render 'shop-hide-sold' -%}
         {%- render 'shop-sort' -%}
       </div>
     {%- endif -%}
@@ -55,9 +54,8 @@
   "name": "Collection",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
-    { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Shop" },
-    { "type": "text", "id": "text", "label": "Note beside the filters (when the collection has no description)", "default": "Small runs · sold-out titles stay listed" }
-  ],
+    { "type": "text", "id": "all_title", "label": "Title for the all-products page", "default": "Shop" }
+],
   "blocks": [
     {
       "type": "category",

@@ -15,7 +15,7 @@
   <div data-panel="physical" hidden>
     <div class="chips-row">
       {%- render 'shop-chips' -%}
-      {%- render 'shop-note', text: section.settings.physical_note -%}
+      {%- render 'shop-hide-sold' -%}
         {%- render 'shop-sort' -%}
     </div>
     <div class="grid-store" data-chips-grid>
@@ -32,8 +32,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop" },
     { "type": "collection", "id": "kits", "label": "Drum kits collection", "info": "Defaults to the collection with the handle drum-kits." },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
-    { "type": "text", "id": "physical_note", "label": "Note beside the Physical filters", "default": "Small runs · sold-out titles stay listed" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" }
   ]
 }
 {% endschema %}
