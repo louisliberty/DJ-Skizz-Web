@@ -4,11 +4,12 @@
   sound count line, price and Add to cart.
   Card text comes from the product: artist (custom.artist), "Short description" metafield
   custom.summary (else the first sentence of the description), and custom.sounds_line.
+  Phones show only the title, the first part of the sounds line (e.g. "438 sounds"), price and button.
 {%- endcomment -%}
 {%- assign kits = section.settings.collection | default: collections['drum-kits'] -%}
 <section class="wrap sec dk">
   <div class="dk-intro">
-    <p class="m idx">{{ section.settings.eyebrow }}</p>
+    {%- if section.settings.eyebrow != blank -%}<p class="m idx dk-eb">{{ section.settings.eyebrow }}</p>{%- endif -%}
     <h2 class="d h2">{{ section.settings.heading }}</h2>
     {%- if section.settings.text != blank -%}<p class="dk-tx">{{ section.settings.text }}</p>{%- endif -%}
     {%- comment -%} The category link only shows when the collection has more kits than this section shows. {%- endcomment -%}
@@ -30,10 +31,13 @@
           {%- if p.featured_media != blank -%}{{ p.featured_media | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300, 450, 600', sizes: '240px' }}{%- endif -%}
         </a>
         <div class="dk-t">
-          {%- if artist != blank -%}<span class="m">{{ artist }}</span>{%- endif -%}
+          {%- if artist != blank -%}<span class="m dk-ar">{{ artist }}</span>{%- endif -%}
           <h3><a href="{{ p.url }}">{{ t }}</a></h3>
           <span class="dk-d">{{ summary }}</span>
-          {%- if p.metafields.custom.sounds_line != blank -%}<span class="m">{{ p.metafields.custom.sounds_line.value }}</span>{%- endif -%}
+          {%- if p.metafields.custom.sounds_line != blank -%}
+            {%- assign sl = p.metafields.custom.sounds_line.value | split: ' · ' -%}
+            <span class="m dk-s">{{ sl.first }}{%- if sl.size > 1 -%}<span class="dk-s-x"> · {{ p.metafields.custom.sounds_line.value | remove_first: sl.first | remove_first: ' · ' }}</span>{%- endif -%}</span>
+          {%- endif -%}
           <div class="dk-b">
             <span class="m">{{ p.price | money_without_trailing_zeros }}</span>
             {%- if p.available -%}
