@@ -933,3 +933,11 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .b-sep{display:none}
   .cat .big .cap{margin-top:10px}
 }
+
+/* Filters / Sort labels: one font and size; the sort menu gets a thin box */
+.shop-chips::before{font:500 15px Inter,sans-serif;color:var(--txt2);margin-right:4px}
+.shop-sort{font:500 15px Inter,sans-serif;color:var(--txt2);gap:10px}
+.shop-sort select{-webkit-appearance:none;appearance:none;border-radius:0;border:1px solid var(--line2);min-height:38px;padding:0 34px 0 12px;font:500 15px Inter,sans-serif;color:var(--cream);background-color:#FBFAF7;background-position:right 12px center}
+.shop-sort select:hover{border-color:var(--muted)}
+.shop-sort select:focus-visible{outline:none;border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}
+@media (max-width:900px){.shop-sort,.shop-sort select{font-size:14px}.shop-sort select{min-height:36px}}
