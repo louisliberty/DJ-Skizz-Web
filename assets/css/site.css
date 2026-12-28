@@ -940,3 +940,5 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 
 /* featured release on phones: cover at about three-quarters width so prices show on the first screen */
 @media (max-width:900px){.lr-cov{width:74%}.lr{gap:14px}}
+/* drum kit artwork on phones: three-quarter width, like the featured release */
+@media (max-width:900px){.dk-art{width:74%}}
