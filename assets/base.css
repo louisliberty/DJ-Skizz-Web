@@ -969,3 +969,6 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .dk-t h3{font-size:20px}
   .dk-b{margin-top:10px}
 }
+
+/* featured release on phones: cover at about three-quarters width so prices show on the first screen */
+@media (max-width:900px){.lr-cov{width:74%}.lr{gap:14px}}
