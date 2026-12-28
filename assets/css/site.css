@@ -824,7 +824,7 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
   .ftr-in{padding-top:32px;gap:24px}
 }
 .cat>:nth-child(n+6){display:none}
-@media (max-width:900px){.cat>:nth-child(6){display:block}.cat>:nth-child(n+7){display:none}.cat .big{order:9}.cat>:nth-child(6){order:10}}
+@media (max-width:900px){.cat>:nth-child(6){display:flex}.cat>:nth-child(n+7){display:none}.cat .big{order:9}.cat>:nth-child(6){order:10}}
 
 /* featured release: price rows link to the album page with that format chosen */
 .lr-fmts a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--cream)}
@@ -920,3 +920,10 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 .so-tog:hover input:not(:checked){border-color:var(--muted)}
 .hide-so>.pc-so,.hide-so>.dc-wrap:has(.pc-so){display:none}
 @media (max-width:900px){.so-tog{margin-left:0;font-size:14px}}
+
+/* prices line up across a row even when a title or artist wraps: the price line sits at the card's foot */
+.cat>a{display:flex;flex-direction:column}
+.cat>a .cap{flex:1;grid-template-rows:auto auto 1fr;align-content:stretch}
+.cat .cap .buy{align-self:end}
+.pc-b{margin-top:auto;padding-top:10px}
+.pc-b{align-items:flex-end}@media (max-width:900px){.pc-b{align-items:flex-start}}
