@@ -28,7 +28,7 @@
       -%}
       <article class="dk-card">
         <a class="dk-art" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
-          {%- if p.featured_media != blank -%}{{ p.featured_media | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300, 450, 600', sizes: '240px' }}{%- endif -%}
+          {%- if p.featured_media != blank -%}{{ p.featured_media | image_url: width: 1100 | image_tag: alt: '', loading: 'lazy', widths: '320, 480, 640, 800, 1100', sizes: '(max-width: 900px) 92vw, 320px' }}{%- endif -%}
         </a>
         <div class="dk-t">
           {%- if artist != blank -%}<span class="m dk-ar">{{ artist }}</span>{%- endif -%}
