@@ -482,7 +482,8 @@
     "shoosh": {
       "type": "promo-strip",
       "settings": {
-        "button_link": "https://shooshaudio.com/"
+        "button_link": "https://shooshaudio.com/",
+        "heading": "Make any song radio-ready."
       }
     },
     "merch_row": {
