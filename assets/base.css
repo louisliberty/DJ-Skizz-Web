@@ -974,3 +974,13 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 @media (max-width:900px){.lr-cov{width:74%}.lr{gap:14px}}
 /* drum kit artwork on phones: three-quarter width, like the featured release */
 @media (max-width:900px){.dk-art{width:74%}}
+
+/* About tabs: Bio · DWMG · Discography · Credits (About, Discography and Credits pages) */
+.subnav-w{padding-top:40px}
+.subnav{display:flex;gap:28px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid transparent;font:600 15px Inter,sans-serif;color:var(--txt2);text-decoration:none}
+.subnav a:hover{color:var(--cream)}
+.subnav a[aria-current=page]{color:var(--cream);border-bottom-color:var(--cream)}
+.subnav-w+section.wrap,.shopify-section:has(.subnav-w)+.shopify-section>section.wrap{padding-top:44px}
+#dwmg.label-hero{padding-bottom:40px}
+@media (max-width:900px){.subnav-w{padding-top:22px}.subnav{gap:22px}.subnav a{font-size:14px}.subnav-w+section.wrap,.shopify-section:has(.subnav-w)+.shopify-section>section.wrap{padding-top:28px}}

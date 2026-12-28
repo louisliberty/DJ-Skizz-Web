@@ -85,6 +85,13 @@
             "label": "Privacy",
             "url": "/policies/privacy-policy"
           }
+        },
+        "dw": {
+          "type": "link",
+          "settings": {
+            "label": "DWMG",
+            "url": "/pages/about#dwmg"
+          }
         }
       },
       "block_order": [
@@ -95,6 +102,7 @@
         "s4",
         "d1",
         "d2",
+        "dw",
         "c1",
         "r1",
         "t1",

@@ -14,8 +14,7 @@ This is the `shopify-theme` branch: the production version of the DJ Skizz site,
 | Discography | `page.discography.json` | Theme editor: one block per release |
 | Production credits | `page.credits.json` | Theme editor: one block per credit |
 | Videos | `page.videos.json` | Theme editor: one block per video (YouTube link and thumbnail) |
-| About | `page.about.json` | Theme editor |
-| DWMG (label) | `page.dwmg.json` | Theme editor: intro, facts, releases, artists, story, contact |
+| About | `page.about.json` | Theme editor: tabs (Bio · DWMG · Discography · Credits), bio, then the DWMG label section (intro, facts, story, artists, contact) |
 | Contact | `page.contact.json` | Contact form (name, email, phone, topic, message). Messages go to the store's sender email |
 | Shop pages | `collection.json` | Shopify products and collections, with the Physical · Digital switch and category chips (Physical: All · Vinyl · CDs · Cassettes · Merch; Digital: All · Albums · EPs · Singles · Drum Kits) |
 | Release / product | `product.json` | Product details plus metafields (see below) |
@@ -43,7 +42,6 @@ Go to **Online Store → Pages**. Create each page below and pick its template i
 | Credits | `credits` | `page.credits` |
 | Videos | `videos` | `page.videos` |
 | About | `about` | `page.about` |
-| DWMG | `dwmg` | `page.dwmg` |
 
 ### 3. Set up the shop: product types and collections
 
@@ -81,11 +79,10 @@ Go to **Online Store → Navigation → Main menu** and add these links:
 - Merch → `/collections/merch`
 - Videos → `/pages/videos`
 - About → `/pages/about`
-- DWMG → `/pages/dwmg`
 
-Keep this order: the first four links sit left of the centered wordmark, the last two on the right (next to Cart).
+Keep this order: the first four links sit left of the centered wordmark, About on the right (next to Cart). The DWMG logo in the header goes to the DWMG section of About (`/pages/about#dwmg`).
 
-Discography and Credits are linked from the footer (Customize → Footer).
+Discography, Credits and DWMG are linked from the About tabs and the footer (Customize → Footer). There is no separate DWMG page: if one exists from an earlier setup, delete it and import `setup/redirects.csv`, which sends `/pages/dwmg` to `/pages/about#dwmg`.
 
 ### 5. Add product metafields (optional, for release pages)
 

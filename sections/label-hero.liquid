@@ -1,4 +1,9 @@
-<section class="wrap pg-top label-hero">
+{%- comment -%}
+  Label intro. On its own page it's the page title (h1); with "Show as a section" on (the About page)
+  it uses an h2, sits in the page's rhythm and can carry an anchor (e.g. dwmg for /pages/about#dwmg).
+{%- endcomment -%}
+{%- assign tag = 'h1' -%}{%- if section.settings.as_section -%}{%- assign tag = 'h2' -%}{%- endif -%}
+<section class="wrap {% if section.settings.as_section %}sec{% else %}pg-top{% endif %} label-hero"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   {%- if section.settings.logo != blank -%}
     {{ section.settings.logo | image_url: width: 840 | image_tag: alt: section.settings.heading, class: 'label-logo' }}
   {%- else -%}
@@ -6,8 +11,9 @@
   {%- endif -%}
   <div class="label-hero-txt">
     {%- if section.settings.eyebrow != blank -%}<p class="m eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
-    <h1 class="d h1">{{ section.settings.heading }}</h1>
+    <{{ tag }} class="d {% if section.settings.as_section %}h2{% else %}h1{% endif %}">{{ section.settings.heading }}</{{ tag }}>
     {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    {%- if section.settings.body != blank -%}<div class="body">{{ section.settings.body }}</div>{%- endif -%}
     <div class="ctas">
       {%- if section.settings.btn1_label != blank -%}<a class="btn btn-p" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>{%- endif -%}
       {%- if section.settings.btn2_label != blank -%}<a class="btn btn-s" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>{%- endif -%}
@@ -33,6 +39,9 @@
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Independent hip-hop label · Brooklyn, NY" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Different Worlds Music Group" },
     { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "richtext", "id": "body", "label": "More text (optional)" },
+    { "type": "checkbox", "id": "as_section", "label": "Show as a section of another page", "default": false, "info": "Uses a smaller heading, e.g. for the DWMG part of the About page." },
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "e.g. dwmg, so links can jump to /pages/about#dwmg." },
     { "type": "text", "id": "btn1_label", "label": "Main button label", "default": "Shop the DWMG store" },
     { "type": "url", "id": "btn1_link", "label": "Main button link", "default": "/collections/all" },
     { "type": "text", "id": "btn2_label", "label": "Second button label", "default": "Releases" },

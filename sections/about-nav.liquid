@@ -1,0 +1,32 @@
+{%- comment -%}
+  Small tabs at the top of About, Discography and Credits: Bio · DWMG · Discography · Credits.
+  The link whose page is open is marked as current (links with a #anchor are never marked).
+{%- endcomment -%}
+<nav class="wrap pg-top subnav-w" aria-label="{{ section.settings.label | escape }}">
+  <div class="subnav">
+    {%- for block in section.blocks -%}
+      {%- assign u = block.settings.url -%}
+      {%- assign path = u | split: '#' | first | split: '?' | first -%}
+      {%- assign cur = false -%}
+      {%- unless u contains '#' -%}{%- if path == request.path -%}{%- assign cur = true -%}{%- endif -%}{%- endunless -%}
+      <a href="{{ u }}"{% if cur %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.title }}</a>
+    {%- endfor -%}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "About tabs",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "About" }
+  ],
+  "blocks": [
+    { "type": "tab", "name": "Tab", "settings": [
+      { "type": "text", "id": "title", "label": "Label", "default": "Bio" },
+      { "type": "url", "id": "url", "label": "Link", "default": "/pages/about" }
+    ] }
+  ],
+  "presets": [{ "name": "About tabs", "blocks": [{ "type": "tab" }] }]
+}
+{% endschema %}

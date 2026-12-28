@@ -1,5 +1,45 @@
 {
   "sections": {
+    "nav": {
+      "type": "about-nav",
+      "blocks": {
+        "t1": {
+          "type": "tab",
+          "settings": {
+            "title": "Bio",
+            "url": "/pages/about"
+          }
+        },
+        "t2": {
+          "type": "tab",
+          "settings": {
+            "title": "DWMG",
+            "url": "/pages/about#dwmg"
+          }
+        },
+        "t3": {
+          "type": "tab",
+          "settings": {
+            "title": "Discography",
+            "url": "/pages/discography"
+          }
+        },
+        "t4": {
+          "type": "tab",
+          "settings": {
+            "title": "Credits",
+            "url": "/pages/credits"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {}
+    },
     "disco": {
       "type": "discography",
       "blocks": {
@@ -280,6 +320,7 @@
     }
   },
   "order": [
+    "nav",
     "disco"
   ]
 }
