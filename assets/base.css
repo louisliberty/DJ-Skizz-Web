@@ -984,3 +984,9 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 .subnav-w+section.wrap,.shopify-section:has(.subnav-w)+.shopify-section>section.wrap{padding-top:44px}
 #dwmg.label-hero{padding-bottom:40px}
 @media (max-width:900px){.subnav-w{padding-top:22px}.subnav{gap:22px}.subnav a{font-size:14px}.subnav-w+section.wrap,.shopify-section:has(.subnav-w)+.shopify-section>section.wrap{padding-top:28px}}
+
+/* wordmark: logo option 3, "The Signature" (Bodoni Moda, wide-tracked caps) */
+.brand-name{font-family:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:30px;line-height:1}
+.ftr .brand-name{font-size:24px}
+@media (min-width:901px) and (max-width:1240px){.hdr .brand-name{font-size:25px}}
+@media (max-width:900px){.brand-name,.hdr .brand-name{font-size:19px;letter-spacing:.05em}.ftr .brand-name{font-size:20px}}
