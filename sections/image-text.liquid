@@ -13,13 +13,14 @@
       <{{ htag }} class="d h2">{{ section.settings.heading }}</{{ htag }}>
       <div class="body rte">{{ section.settings.text }}</div>
       {%- if section.settings.button_label != blank -%}<a class="btn btn-s" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
-      {%- if section.settings.image_2 != blank or section.settings.show_bundled_pair -%}
-        <div class="pair">
-          {% render 'img', image: section.settings.image_2, asset: 'dj-skizz-mpc.jpg', alt: 'DJ Skizz at his MPC', width: 900 %}
-          {% render 'img', image: section.settings.image_3, asset: 'dj-skizz-mpc-hands.jpg', alt: 'Hands on the MPC pads', width: 900 %}
-        </div>
-      {%- endif -%}
     </div>
+    {%- comment -%} The two extra photos sit under the main photo on desktop, after the text on phones. {%- endcomment -%}
+    {%- if section.settings.image_2 != blank or section.settings.show_bundled_pair -%}
+      <div class="pair">
+        {% render 'img', image: section.settings.image_2, asset: 'dj-skizz-mpc.jpg', alt: 'DJ Skizz at his MPC', width: 900 %}
+        {% render 'img', image: section.settings.image_3, asset: 'dj-skizz-mpc-hands.jpg', alt: 'Hands on the MPC pads', width: 900 %}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -35,7 +36,7 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A Brooklyn and L.A. based DJ who started digging for records and never stopped.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "checkbox", "id": "show_bundled_pair", "label": "Show two studio photos under the text", "default": false },
+    { "type": "checkbox", "id": "show_bundled_pair", "label": "Show two studio photos under the main photo", "default": false },
     { "type": "image_picker", "id": "image_2", "label": "Studio photo 1" },
     { "type": "image_picker", "id": "image_3", "label": "Studio photo 2" },
     { "type": "checkbox", "id": "rule", "label": "Divider line above", "default": true },
