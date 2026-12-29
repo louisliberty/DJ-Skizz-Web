@@ -958,3 +958,10 @@ a{color:var(--cream)}a:hover{color:var(--cream)}
 .ftr .brand-name{font-size:24px}
 @media (min-width:901px) and (max-width:1240px){.hdr .brand-name{font-size:25px}}
 @media (max-width:900px){.brand-name,.hdr .brand-name{font-size:19px;letter-spacing:.05em}.ftr .brand-name{font-size:20px}}
+
+/* About: the two extra photos sit under the main photo (desktop); after the text on phones */
+.about:has(>.pair){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;grid-template-areas:"img txt" "pair txt";column-gap:56px;row-gap:12px}
+.about:has(>.pair)>.about-img{grid-area:img}
+.about:has(>.pair)>div:not(.pair){grid-area:txt}
+.about:has(>.pair)>.pair{grid-area:pair;margin-top:0;align-self:start}
+@media (max-width:900px){.about:has(>.pair){grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"img" "txt" "pair";row-gap:24px}}
